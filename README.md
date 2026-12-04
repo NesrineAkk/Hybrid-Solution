@@ -85,8 +85,8 @@ The default `results_suite/` output includes `summary.csv` with metrics for each
 
 ## Project reports
 
-- Compare all 24 instances by makespan, RPD, runtime, and search effort. [Benchmark comparison PDF](docs/HCSP_24_Instance_Report.pdf) · [LaTeX source](docs/HCSP_24_Instance_Report.tex)
-- Follow the implementation, worked examples, and complete source listings. [Code guide PDF](docs/HCSP_Code_Guide.pdf) · [LaTeX source](docs/HCSP_Code_Guide.tex)
+- Compare the tuned methods across all 24 instances, including the held-out time and evaluation-budget results. [Benchmark comparison PDF](docs/HCSP_24_Instance_Report.pdf) · [LaTeX source](docs/HCSP_24_Instance_Report.tex)
+- Follow the solvers, measurement and study code, worked examples, and complete source listings. [Code guide PDF](docs/HCSP_Code_Guide.pdf) · [LaTeX source](docs/HCSP_Code_Guide.tex)
 
 ## Search behavior and budget study
 

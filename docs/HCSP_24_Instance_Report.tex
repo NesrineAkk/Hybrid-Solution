@@ -1,5 +1,5 @@
 % Build from the repository root with tectonic docs/HCSP_24_Instance_Report.tex.
-% Source data are results_suite/summary.csv and results_suite/convergence.csv.
+% Source data are results_study CSV files and figures. Earlier results_suite/ outputs are historical.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
@@ -15,7 +15,7 @@
 \definecolor{ice}{HTML}{F1F6F8}
 \hypersetup{
   colorlinks=true, linkcolor=teal, urlcolor=teal,
-  pdftitle={Comparing three HCSP scheduling methods},
+  pdftitle={HCSP scheduling under matched search budgets},
   pdfsubject={Results on the 24-instance HCSP 1024 by 32 suite}
 }
 \pagestyle{fancy}
@@ -30,241 +30,356 @@
 \emergencystretch=2em
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\IfFileExists{../results_suite/summary.csv}{%
+\IfFileExists{../results_study/final_benchmark.csv}{%
   \newcommand{\projectroot}{../}%
 }{\newcommand{\projectroot}{}}
 
 \begin{document}
 {\large\bfseries\color{teal} OPERATIONS RESEARCH BENCHMARK REPORT\par}
 \vspace{0.32cm}
-{\color{ink}\fontsize{27}{32}\selectfont\bfseries Comparing three HCSP scheduling methods\par}
+{\raggedright\color{ink}\fontsize{27}{32}\selectfont\bfseries HCSP scheduling under matched search budgets\par}
 \vspace{0.2cm}
 {\large\color{slate} Min-Min, critical-machine Local Search, and Tabu Search\par}
 \vspace{0.28cm}
 {\color{teal}\rule{\linewidth}{1pt}\par}
+{\small Study exported 4 December 2026. Six tuning cases and 18 held-out cases.}
 
-\section{Overall findings}
+\section{Main findings}
 
-Both hybrids reduced the Min-Min makespan on all 24 instances. Tabu
-Search achieved a smaller final makespan than Local Search on 18 cases
-and tied on six. Its mean relative percentage deviation (RPD) from the
-published reference assignments was \textbf{7.50\%}, compared with
-\textbf{10.21\%} for Local Search.
+On the 18 held-out HCSP instances, the tuned Tabu Search hybrid finished
+with lower makespan than the Local Search hybrid in \textbf{16 cases}
+and tied in two under natural stopping (protocol A). Mean relative
+percentage deviation (RPD) was \textbf{5.78\%} for Tabu and
+\textbf{9.71\%} for Local Search, a paired mean gap of 3.92 percentage
+points. At the candidate ceiling matched to each case's natural Local
+Search effort, Tabu tied 17 cases and lost one. The natural-stop gains
+therefore accompany the opportunity to search beyond Local Search's
+stopping effort on this benchmark.
 
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
 \toprule
-\textbf{Method} & \textbf{Mean RPD} & \textbf{Median RPD} &
+\textbf{Method} & \textbf{Mean RPD} & \textbf{Median RPD} & \textbf{SD (pp)} &
 \textbf{Mean gain} & \textbf{Median time}\\
 \midrule
-Min-Min & 20.16\% & 18.23\% & 0.00\% & 0.091\,s\\
-Min-Min + Local Search & 10.21\% & 9.92\% & 7.99\% & 0.888\,s\\
-Min-Min + Tabu Search & 7.50\% & 7.89\% & 10.21\% & 3.618\,s\\
+Min-Min & 20.06\% & 18.54\% & 7.19 & 0.00\% & 0.072\,s\\
+Min-Min + Local Search & 9.71\% & 9.01\% & 3.36 & 8.35\% & 0.450\,s\\
+Min-Min + Tabu Search & 5.78\% & 5.57\% & 1.42 & 11.58\% & 5.546\,s\\
 \bottomrule
 \end{tabularx}
 
-Mean gain measures percentage makespan reduction relative to Min-Min.
-The 2.71 percentage-point difference in mean RPD between the hybrids
-describes their gaps to the reference schedules. On a per-instance
-basis, the mean makespan reduction from replacing Local Search with
-Tabu Search was 2.41\%, with a median of 1.64\%.
+The table reports unweighted case means, sample standard deviations of
+RPD, and the median of per-instance median total runtimes from two
+repetitions. Local and Tabu scored a mean of 57.33 million and 156.96
+million candidates per held-out instance, respectively. On all 24 cases,
+both hybrids improved on Min-Min every time. Tabu won 22, tied two,
+and had mean RPD 5.82\% against Local's 9.67\%.
 
-\section{Experimental design}
+\subsection{Paired inference on the held-out cases}
 
-Each HCSP instance has 1,024 tasks and 32 heterogeneous machines.
-The suite combines the Ali and Braun parameter sets, three
-consistency types, and four task/machine heterogeneity combinations.
-Both search methods start from the same Min-Min assignment and
-consider Moves and Swaps involving the current critical machine.
-They run serially, with up to 1,000 sweeps per method and tenure 7
-for Tabu Search.
+For the 18 protocol A pairs, the median Local-minus-Tabu RPD difference
+was 3.32 points (quartiles 0.77 and 6.48). With the two zero differences
+excluded and tied absolute differences given average ranks, the exact
+conditional two-sided Wilcoxon signed-rank test gave \(W=0\),
+\(p=0.00003052\), and a rank-biserial effect of \(+1.00\) in Tabu's
+favor. The exact two-sided sign test gave the same \(p\)-value.
+These are exploratory results for the natural-stop comparison.
+Interpretation assumes independent pairs and sign symmetry under the
+signed-rank null. The structured benchmark factors and the two timing
+repetitions limit generalization.
+\href{https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html}{Wilcoxon test and conditional inference}.
+
+\clearpage
+\section{Experimental design and parameter selection}
+
+Each of the 24 synthetic ETC matrices has 1,024 independent tasks and
+32 heterogeneous machines. The suite crosses the Ali and Braun
+parameter sets, three consistency types, and four task/machine
+heterogeneity combinations. Both methods start from the same Min-Min
+assignment in each repetition and score Moves and Swaps involving the
+current critical machine. Local Search accepts only strict improvements.
+Tabu can take equal or worsening steps, restricts return assignments
+for its configured tenure, and reports its best schedule visited.
 \href{https://github.com/chgogos/hcsp/tree/6bcdd85199b65fbeb591a4a795214ec026c4acc4/1024x32}{Pinned benchmark source}.
 
 Let \(C\) be the reported makespan, \(C_{\mathrm{ref}}\) the makespan
-of the published CPR assignment, and \(C_{\mathrm{MM}}\) the Min-Min
-makespan. The reference objective is recomputed from that assignment
-and its original ETC matrix at the precision of the file.
+recomputed from the published CPR assignment at the ETC file's
+hundredth-unit precision, and \(C_{\mathrm{MM}}\) the Min-Min makespan.
 \[
   \mathrm{RPD}=100\frac{C-C_{\mathrm{ref}}}{C_{\mathrm{ref}}},
   \qquad
   \mathrm{gain}=100\frac{C_{\mathrm{MM}}-C}{C_{\mathrm{MM}}}.
 \]
-The reported percentages weight all instances equally. This allows
-comparison across the different ETC scales. Each hybrid's total
-runtime includes the shared Min-Min timing and its own search timing.
-Loading, export, and plotting are outside the timed algorithm phases.
+RPD makes cases with different ETC scales comparable. Total algorithm time
+includes the shared Min-Min construction and the method's own search.
+File loading, export, plotting, and detailed fingerprint tracking
+are outside the timed comparison.
+
+\subsection{The tuning grid and held-out split}
+
+The tuning cases were \code{A.u_c_hihi}, \code{B.u_c_lolo},
+\code{A.u_i_hilo}, \code{B.u_i_lohi}, \code{A.u_s_lohi}, and
+\code{B.u_s_hilo}. The remaining 18 cases were reserved for evaluation.
+The split and selection rule were fixed before the grid was run.
+The grid crosses tenures 3, 5, 7, 10, 15, and 20 with caps of 100, 250,
+500, 1,000, and 2,000 sweeps. The 180 case-configuration observations
+come from prefixes of 36 maximum-cap searches.
+
+Eligible configurations were within 0.50 percentage points of the
+lowest mean tuning RPD. Among eligible settings the rule minimized
+median scored candidates, then median search time, then sweep cap,
+then tenure. The rule selected \textbf{tenure 20 with a 2,000-sweep
+cap}, giving 5.941\% mean tuning RPD and 165,065,210 median evaluations.
+Tenure 10 at the same cap attained the grid's minimum (5.928\%) and
+used 170,962,411 median evaluations. Tenure 7 at 1,000 sweeps gave
+7.534\% mean tuning RPD and fell outside the allowed tolerance.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{\projectroot results_study/figures/parameter_sensitivity_heatmaps.png}
+  \par\smallskip
+  {\small Tuning quality and measured search work across the parameter grid.}
+\end{center}
 
 \clearpage
-\section{Where the improvements occurred}
-
-In this suite, the inconsistent group showed the largest mean reduction
-in RPD when moving from Local Search to Tabu Search. Tabu improved all
-eight inconsistent cases, bringing their mean RPD from 8.71\% to
-4.39\%. The corresponding mean RPD reduction was 1.11 percentage
-points for consistent cases and 2.70 points for semiconsistent cases.
-
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
-\toprule
-\textbf{Consistency group} & \textbf{Min-Min} & \textbf{Local} & \textbf{Tabu} &
-\textbf{Tabu wins}\\
-\midrule
-Consistent (\(n=8\)) & 13.62\% & 9.23\% & 8.12\% & 5 of 8\\
-Inconsistent (\(n=8\)) & 26.56\% & 8.71\% & 4.39\% & 8 of 8\\
-Semiconsistent (\(n=8\)) & 20.29\% & 12.70\% & 9.99\% & 5 of 8\\
-\bottomrule
-\end{tabularx}
-
-The result also varies with heterogeneity. The first part of each
-instance suffix describes task heterogeneity and the second describes
-machine heterogeneity. Both low-task groups improved in every case.
-The high-task, high-machine group improved in two of six. The
-group comparisons are descriptive summaries of this suite.
-
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
-\toprule
-\textbf{Task / machine heterogeneity} & \textbf{Min-Min} &
-\textbf{Local} & \textbf{Tabu} & \textbf{Tabu wins}\\
-\midrule
-High / high (\code{hihi}) & 22.35\% & 7.95\% & 7.40\% & 2 of 6\\
-High / low (\code{hilo}) & 18.91\% & 9.10\% & 7.13\% & 4 of 6\\
-Low / high (\code{lohi}) & 20.19\% & 11.35\% & 8.21\% & 6 of 6\\
-Low / low (\code{lolo}) & 19.17\% & 12.45\% & 7.27\% & 6 of 6\\
-\bottomrule
-\end{tabularx}
-
-All method columns in these two tables report mean RPD. In the Ali
-parameter group, Tabu won eight of 12 cases and reduced mean RPD
-from 10.75\% to 7.80\%. In the Braun group, it won 10 of 12 and
-reduced mean RPD from 9.68\% to 7.20\%.
-
-\subsection{Three cases worth examining}
+\section{Three comparison protocols}
 
 \begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}Y@{}}
 \toprule
-\textbf{Instance} & \textbf{Observed result}\\
+\textbf{Protocol} & \textbf{Comparison design}\\
 \midrule
-\code{A.u_i_lolo} &
-Largest Tabu gain over Local Search. The makespan went from
-57.30 to 51.39, a 10.31\% reduction. The reference is 49.43.\\
-\code{B.u_i_hihi} &
-Largest improvement over Min-Min for both hybrids. Local Search
-reduced the makespan by 21.92\% and Tabu Search by 23.07\%.\\
-\code{A.u_s_lohi} &
-Largest remaining RPD for both hybrids. Tabu reduced the gap
-from 18.25\% to 12.71\%, so the case remained relatively difficult
-for both search policies.\\
+A. Natural stopping &
+Both searches use the selected 2,000-sweep cap and may stop earlier
+under their own rules. The 24 cases are reported descriptively and the
+18 held-out cases provide the paired comparison.\\
+B. Equal search time &
+Held-out runs share search-only deadlines of 0.5, 1, 2, 5, and 10
+seconds. Shorter deadlines are sampled from each of two independently
+timed trajectories with a 10-second ceiling. Quality uses the incumbent
+available by the deadline. Local Search can stop early.\\
+C. Equal evaluations &
+Held-out runs share ceilings of 1, 5, 10, and 25 million scored
+neighbors, plus each case's own Local Search evaluation count from A.
+A sweep needs room for its entire neighborhood. Consumption can fall
+below a ceiling.\\
 \bottomrule
 \end{tabularx}
 
+B and C use resource ceilings without the iteration cap from A.
+A timed run checks between destination batches and at acceptance.
+A final batch or return can extend wall time slightly past the
+deadline. A late edit is excluded from the incumbent. Shorter sampled
+deadlines count work through the last completed sweep. At 10 seconds,
+the recorded work can include scored candidates from an interrupted
+sweep. No restarts were used.
+An observed trajectory is reused for another protocol when its prefix
+supports the required stopping condition or candidate budget.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Held-out budget} & \textbf{Local mean RPD} &
+\textbf{Tabu mean RPD} & \textbf{Tabu W / T / L}\\
+\midrule
+B. 0.5 seconds & 11.48\% & 10.82\% & 8 / 0 / 10\\
+B. 1 second & 11.08\% & 9.66\% & 12 / 0 / 6\\
+B. 2 seconds & 10.55\% & 8.40\% & 12 / 0 / 6\\
+B. 5 seconds & 9.85\% & 6.42\% & 14 / 0 / 4\\
+B. 10 seconds & 9.67\% & 5.56\% & 17 / 0 / 1\\
+\midrule
+C. 1 million evaluations & 13.40\% & 13.26\% & 1 / 17 / 0\\
+C. 5 million evaluations & 12.11\% & 11.45\% & 7 / 11 / 0\\
+C. 10 million evaluations & 11.63\% & 10.47\% & 8 / 10 / 0\\
+C. 25 million evaluations & 11.15\% & 9.20\% & 11 / 7 / 0\\
+C. Natural Local count per case & 9.70716\% & 9.70762\% & 0 / 17 / 1\\
+\bottomrule
+\end{tabularx}
+
+The timed rows use per-case medians of two repetitions before aggregation.
+At a half second, Tabu won fewer cases than Local Search while attaining
+a lower mean RPD. At 25 million evaluations, the two methods consumed
+an average of 13.26 million (Local) and 24.94 million (Tabu), reflecting
+Local Search's early stops under the common ceiling.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{\projectroot results_study/figures/equal_budget_quality.png}
+  \par\smallskip
+  {\small Mean held-out RPD as the deadline or evaluation ceiling increases.}
+\end{center}
+
 \clearpage
-\section{The search budget changes the comparison}
+\section{Repeated exploration and observed escapes}
 
-Local Search stopped after finding no improving neighbor in 18
-instances. It reached the 1,000-sweep cap in the other six.
-Tabu reached the cap in all 24. The same six cases that used all
-1,000 Local Search sweeps were the six final ties. The 18 eventual
-Tabu wins occurred where Local Search stopped early.
+A scored neighbor is one Move or Swap, including a candidate rejected
+by Tabu memory. The detailed diagnostic runs used reproducible
+64-bit assignment fingerprints to count repeated candidates and
+accepted states. The counts estimate distinct states and may include
+rare hash collisions. A repeated candidate has been scored before.
+A repeated acceptance revisits any earlier accepted state or the
+initial assignment.
 
-To examine the budget effect, we also read the saved Tabu incumbent
-at each case's Local Search stopping sweep. Tabu accepted an edit
-on every recorded sweep, so its accepted-step index can be used
-for this comparison. At that point it matched the final Local
-Search makespan in 23 cases. In \code{B.u_i_lolo}, its incumbent
-was 533.66, compared with 533.62 for Local Search. In the 18
-eventual wins, the first smaller Tabu makespan appeared one sweep
-after the Local Search stop in 15 cases and two sweeps after it in
-three cases.
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+\textbf{Held-out protocol A diagnostic} & \textbf{Local} & \textbf{Tabu}\\
+\midrule
+Scored candidates & 1,032,014,678 & 2,825,212,820\\
+Repeated candidate scores & 74,200 (0.0072\%) & 866,732 (0.0307\%)\\
+Repeated accepted states & 0 & 0\\
+Improving accepted steps & 11,638 & 29,474\\
+Equal / worsening accepted steps & 0 / 0 & 4,372 / 2,154\\
+Tabu rejections / aspiration activations & --- & 23,665,350 / 106,095\\
+Median fingerprint aggregation time & 0.390\,s & 6.524\,s\\
+\bottomrule
+\end{tabularx}
 
-Across the saved Tabu trajectories, 759 accepted steps increased
-current makespan and 2,650 left it equal. The final comparison
-uses the best schedule found by each run.
+Both policies recorded zero repeated accepted states across the 24
+natural-stop cases and scored some candidates more than once.
+The aspiration count covers candidate admissions under the incumbent
+threshold, including candidates that were subsequently passed over.
+The separate aggregation times reflect the diagnostic cost, while
+the quality-runtime comparison uses runs without fingerprint collection.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{\projectroot docs/figures/hcsp_suite_runtime_tradeoff.pdf}
-  \caption{Final makespan reduction and measured total runtime per case.
-  Points above zero favor Tabu on makespan. Points to the right of 1
-  took longer with Tabu Search. The horizontal axis uses a log scale.}
-  \label{fig:tradeoff}
-\end{figure}
+\subsection{Examples from held-out trajectories}
 
-Tabu took longer in 23 of the 24 recorded comparisons. The median
-of the per-case Tabu-to-Local runtime ratios was 3.91. The ratio
-was 13.49 at the median of the 18 early-stop cases and 1.45 at
-the median of the six cases where both searches reached the cap.
+On \code{A.u_i_lolo}, Local stopped at 57.30. Tabu accepted an equal
+step at 57.30 on sweep 5, reached 57.27 on sweep 6, and finished with
+an incumbent of 51.40. On \code{A.u_i_hihi}, Tabu moved from a current
+makespan of 5,372,212.00 to 5,381,421.73 on sweep 589. Its incumbent
+stayed at 5,372,212.00 until sweep 591, when it reached 5,372,094.91
+and beat Local Search's stopping result.
 
-These measurements describe one recorded run per instance. They
-compare the implemented stopping policies. The matched-sweep
-check compares schedule quality at saved trajectory points, and
-different sweeps can have different candidate counts and runtime.
-Equal-time superiority and behavior on other dataset sizes remain
-open questions.
+There were 16 held-out crossings below a naturally terminated Local
+Search makespan. The traces document a sequence that led to improvement.
+An experiment that removes individual steps or varies tenure alone
+would be needed to establish their isolated effects.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{\projectroot results_study/figures/convergence_A.u_i_lolo.png}
+  \par\smallskip
+  {\small Local Search and the current and best Tabu RPD on \code{A.u_i_lolo},
+  shown by sweep, elapsed time, and counted evaluations.}
+\end{center}
+
+\clearpage
+\section{Patterns across the suite}
+
+Among the held-out cases, the inconsistent group had the largest mean
+RPD reduction from Local to Tabu Search. Tabu won every low-task
+heterogeneity case. The groups overlap and each sample is small, so
+these are descriptive comparisons.
+
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{Held-out group} & \textbf{Min-Min} & \textbf{Local} & \textbf{Tabu} &
+\textbf{Tabu wins}\\
+\midrule
+Consistent (\(n=6\)) & 13.19\% & 8.82\% & 6.61\% & 4 of 6\\
+Inconsistent (\(n=6\)) & 26.74\% & 9.86\% & 4.20\% & 6 of 6\\
+Semiconsistent (\(n=6\)) & 20.25\% & 10.44\% & 6.54\% & 6 of 6\\
+\midrule
+High task heterogeneity (\(n=9\)) & 19.90\% & 7.32\% & 5.81\% & 7 of 9\\
+Low task heterogeneity (\(n=9\)) & 20.22\% & 12.10\% & 5.76\% & 9 of 9\\
+\bottomrule
+\end{tabularx}
+
+Method columns report mean RPD. In the Ali and Braun held-out groups,
+Tabu won eight of nine cases each. Mean paired gaps were 4.12 and
+3.72 RPD points, respectively. Across all 24 cases, the two natural-stop
+ties were \code{A.u_c_hilo} and \code{B.u_c_hihi}, where both searches
+used the full 2,000-sweep allowance. Local stopped without an improving
+neighbor in the other 22 cases. All 24 Tabu runs reached the cap.
+
+\subsection{Historical comparison and limits}
+
+The earlier export dated 4 December 2026 (\code{results_suite/}) used
+tenure 7, a 1,000-sweep cap, and one recorded run per case. Its full-suite
+Tabu-versus-Local record was 18 wins and six ties, with mean RPD 7.50\%
+and 10.21\%, respectively. That export predates the tuning split and
+resource-controlled tests. Its results describe the former experiment
+and are separate from the tuned and held-out estimates in this report.
+
+The current conclusions concern synthetic ETC matrices of one size and
+these search operators, stopping rules, and resource ceilings. The
+published CPR assignments are quality references. Global optimality
+and transfer to deployed workloads remain unestablished. Recorded times
+reflect two repetitions on the execution environment, and the shorter
+time budgets share a trajectory within each repetition. Whole-sweep
+ceilings control scored moves and swaps while leaving actual
+consumption and processing cost free to differ.
+
+\begin{center}
+  \includegraphics[width=0.62\linewidth,height=0.32\textheight,keepaspectratio]{\projectroot results_study/figures/quality_vs_runtime.png}
+  \par\smallskip
+  {\small Natural-stop quality and runtime from the current study.}
+\end{center}
 
 \clearpage
 \section{RPD across all 24 instances}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{\projectroot results_suite/rpd_comparison.png}
-  \caption{RPD by method and instance from the saved suite results.
-  A shorter bar indicates a smaller gap to the published case-specific
-  reference. The plotted RPD is positive for all three methods on
-  every instance.}
-\end{figure}
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.79\textheight,keepaspectratio]{\projectroot results_study/figures/rpd_comparison.png}
+  \par\smallskip
+  {\small Protocol A RPD under the selected 20-tenure, 2,000-sweep setting.
+  Each group uses the corresponding published reference makespan.}
+\end{center}
 
 \clearpage
 \section{Complete per-instance results}
 
-Makespans are in ETC units. \emph{Tabu gain} is
-\(100(C_{\mathrm{Local}}-C_{\mathrm{Tabu}})/C_{\mathrm{Local}}\).
-The sweep count is the number attempted by Local Search, including a
-terminal unsuccessful sweep when present. Tabu attempted 1,000 in
-every case.
+Makespans come from \code{results_study/final_benchmark.csv} and are in
+ETC units. T marks the tuning set and H the held-out set.
+\emph{Tabu gain} is \(100(C_{\mathrm{Local}}-C_{\mathrm{Tabu}})/C_{\mathrm{Local}}\).
+Local counts attempted sweeps, including a terminal unsuccessful sweep
+when one occurs. Tabu attempted 2,000 sweeps in every case.
 
-{\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrrrrrr@{}}
 \toprule
-\textbf{Instance} & \textbf{Reference} & \textbf{Min-Min} & \textbf{Local} &
-\textbf{Tabu} & \textbf{Tabu gain \%} & \textbf{Local sweeps}\\
+\textbf{Instance} & \textbf{Set} & \textbf{Reference} & \textbf{Min-Min} &
+\textbf{Local} & \textbf{Tabu} & \shortstack{\textbf{Tabu}\\\textbf{gain (\%)}} &
+\shortstack{\textbf{Local}\\\textbf{sweeps}}\\
 \midrule
-\code{A.u_c_hihi} & 19,517,000.91 & 22,508,062.40 & 20,971,596.88 & 20,971,596.88 & 0.00 & 1000\\
-\code{A.u_c_hilo} & 1,958,623.47 & 2,255,966.00 & 2,145,376.86 & 2,145,376.86 & 0.00 & 1000\\
-\code{A.u_c_lohi} & 1,872.64 & 2,154.95 & 2,096.32 & 2,048.55 & 2.28 & 19\\
-\code{A.u_c_lolo} & 199.58 & 225.87 & 217.76 & 215.41 & 1.08 & 9\\
-\code{A.u_i_hihi} & 5,052,796.96 & 6,367,767.57 & 5,372,212.00 & 5,285,371.45 & 1.62 & 589\\
-\code{A.u_i_hilo} & 477,555.60 & 641,438.41 & 503,435.03 & 496,437.76 & 1.39 & 424\\
-\code{A.u_i_lohi} & 507.13 & 664.71 & 559.96 & 532.08 & 4.98 & 123\\
-\code{A.u_i_lolo} & 49.43 & 63.72 & 57.30 & 51.39 & 10.31 & 5\\
-\code{A.u_s_hihi} & 11,674,835.24 & 14,125,881.63 & 12,777,536.06 & 12,777,536.06 & 0.00 & 1000\\
-\code{A.u_s_hilo} & 1,135,426.11 & 1,319,050.56 & 1,235,649.63 & 1,235,649.63 & 0.00 & 1000\\
-\code{A.u_s_lohi} & 1,130.94 & 1,380.54 & 1,337.29 & 1,274.71 & 4.68 & 29\\
-\code{A.u_s_lolo} & 117.49 & 140.56 & 136.67 & 130.28 & 4.68 & 13\\
-\code{B.u_c_hihi} & 6,002,312.34 & 6,708,228.52 & 6,413,015.61 & 6,413,015.61 & 0.00 & 1000\\
-\code{B.u_c_hilo} & 59,127.71 & 66,684.48 & 65,226.10 & 63,825.37 & 2.15 & 70\\
-\code{B.u_c_lohi} & 208,678.18 & 232,011.77 & 225,426.48 & 223,428.36 & 0.89 & 378\\
-\code{B.u_c_lolo} & 2,085.00 & 2,386.28 & 2,305.86 & 2,267.69 & 1.66 & 46\\
-\code{B.u_i_hihi} & 1,582,264.55 & 2,164,576.68 & 1,690,203.23 & 1,665,174.35 & 1.48 & 432\\
-\code{B.u_i_hilo} & 14,698.09 & 17,083.14 & 16,008.48 & 15,319.73 & 4.30 & 70\\
-\code{B.u_i_lohi} & 48,096.56 & 56,601.21 & 50,556.89 & 50,028.58 & 1.04 & 451\\
-\code{B.u_i_lolo} & 481.75 & 584.96 & 533.62 & 502.13 & 5.90 & 44\\
-\code{B.u_s_hihi} & 3,220,439.40 & 3,967,265.87 & 3,568,115.20 & 3,568,115.20 & 0.00 & 1000\\
-\code{B.u_s_hilo} & 34,260.90 & 40,691.59 & 38,225.12 & 37,106.44 & 2.93 & 337\\
-\code{B.u_s_lohi} & 109,311.27 & 135,624.57 & 125,023.12 & 121,496.58 & 2.82 & 320\\
-\code{B.u_s_lolo} & 1,135.24 & 1,333.21 & 1,271.46 & 1,224.23 & 3.71 & 69\\
+\code{A.u_c_hihi} & T & 19,517,000.91 & 22,508,062.40 & 20,790,122.45 & 20,769,674.71 & 0.098 & 1631 \\
+\code{A.u_c_hilo} & H & 1,958,623.47 & 2,255,966.00 & 2,117,554.89 & 2,117,554.89 & 0.000 & 2000 \\
+\code{A.u_c_lohi} & H & 1,872.64 & 2,154.95 & 2,096.32 & 2,017.01 & 3.783 & 19 \\
+\code{A.u_c_lolo} & H & 199.58 & 225.87 & 217.76 & 212.20 & 2.553 & 9 \\
+\code{A.u_i_hihi} & H & 5,052,796.96 & 6,367,767.57 & 5,372,212.00 & 5,263,469.04 & 2.024 & 589 \\
+\code{A.u_i_hilo} & T & 477,555.60 & 641,438.41 & 503,435.03 & 494,869.69 & 1.701 & 424 \\
+\code{A.u_i_lohi} & H & 507.13 & 664.71 & 559.96 & 529.19 & 5.495 & 123 \\
+\code{A.u_i_lolo} & H & 49.43 & 63.72 & 57.30 & 51.40 & 10.297 & 5 \\
+\code{A.u_s_hihi} & H & 11,674,835.24 & 14,125,881.63 & 12,451,399.03 & 12,410,252.76 & 0.330 & 1666 \\
+\code{A.u_s_hilo} & H & 1,135,426.11 & 1,319,050.56 & 1,197,783.39 & 1,197,735.10 & 0.004 & 1998 \\
+\code{A.u_s_lohi} & T & 1,130.94 & 1,380.54 & 1,337.29 & 1,232.81 & 7.813 & 29 \\
+\code{A.u_s_lolo} & H & 117.49 & 140.56 & 136.67 & 125.41 & 8.239 & 13 \\
+\code{B.u_c_hihi} & H & 6,002,312.34 & 6,708,228.52 & 6,327,172.43 & 6,327,172.43 & 0.000 & 2000 \\
+\code{B.u_c_hilo} & H & 59,127.71 & 66,684.48 & 65,226.10 & 62,948.72 & 3.492 & 70 \\
+\code{B.u_c_lohi} & H & 208,678.18 & 232,011.77 & 225,426.48 & 220,490.11 & 2.190 & 378 \\
+\code{B.u_c_lolo} & T & 2,085.00 & 2,386.28 & 2,305.86 & 2,232.59 & 3.178 & 46 \\
+\code{B.u_i_hihi} & H & 1,582,264.55 & 2,164,576.68 & 1,690,203.23 & 1,658,099.34 & 1.899 & 432 \\
+\code{B.u_i_hilo} & H & 14,698.09 & 17,083.14 & 16,008.48 & 15,257.82 & 4.689 & 70 \\
+\code{B.u_i_lohi} & T & 48,096.56 & 56,601.21 & 50,556.89 & 49,824.72 & 1.448 & 451 \\
+\code{B.u_i_lolo} & H & 481.75 & 584.96 & 533.62 & 501.40 & 6.038 & 44 \\
+\code{B.u_s_hihi} & H & 3,220,439.40 & 3,967,265.87 & 3,471,726.47 & 3,468,415.30 & 0.095 & 1849 \\
+\code{B.u_s_hilo} & T & 34,260.90 & 40,691.59 & 38,225.12 & 36,290.00 & 5.062 & 337 \\
+\code{B.u_s_lohi} & H & 109,311.27 & 135,624.57 & 125,023.12 & 117,637.91 & 5.907 & 320 \\
+\code{B.u_s_lolo} & H & 1,135.24 & 1,333.21 & 1,271.46 & 1,196.35 & 5.907 & 69 \\
 \bottomrule
 \end{tabular}
 }
 
-\subsection{Sources and reproduction}
+\subsection{Reproduction and source files}
 
-The results come from \code{results_suite/summary.csv}, with
-matched-sweep results read from \code{results_suite/convergence.csv}.
-The exported schedules and loads were audited against the original
-ETC values using exact hundredths, and all 24 references were
-recomputed from their published assignments.
-Use \code{python -B batch_experiment.py} from the project root to
-repeat the suite with the same default settings.
-The \href{HCSP_Code_Guide.pdf}{companion code guide} explains the
-algorithms, implementation, and validation tests.
+\begin{verbatim}
+python -B -m unittest -v
+python -B run_hcsp_study.py --stage tune
+python -B run_hcsp_study.py --stage evaluate --repeats 2
+python -B run_hcsp_study.py --stage analyze
+\end{verbatim}
+
+The \code{results_study/} directory contains the tuning grid, per-case
+outcomes and timing repetitions, equal-budget rows, behavior counters,
+escape records, and statistical summaries. Its \code{figures/} directory
+contains the plotted comparisons. The
+\href{HCSP_Code_Guide.pdf}{companion code guide} explains the core models
+and implementation. The project \code{README.md} describes the study-specific
+measurement and reporting workflow.
 
 \end{document}

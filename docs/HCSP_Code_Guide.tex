@@ -107,7 +107,7 @@
   \begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}Y@{}}
   \toprule
   \textbf{Default experiment} & \code{B.u_c_lolo}, with 1,024 tasks and 32 machines\\
-  \textbf{Suite experiment} & 24 HCSP instances of the same dimensions\\
+  \textbf{Search study} & 24 HCSP instances, with six for tuning and eighteen held out\\
   \textbf{Reading path} & Model, file-by-file walkthrough, test cases, recorded results, complete Python listings\\
   \bottomrule
   \end{tabularx}
@@ -137,6 +137,9 @@ The default experiment builds Min-Min once. Local Search and Tabu Search each
 receive that same starting assignment and make their own working copy. They run
 one after the other in one process, with a separate time measurement for each
 phase. The combined report is written to \code{results_comparison/}.
+Run \code{python -B run_hcsp_study.py} for the separate parameter and
+budget study described in Section~\ref{sec:study}. Its outputs go to
+\code{results_study/}.
 
 \begin{center}
 \begin{tabular}{@{}c@{}}
@@ -154,7 +157,7 @@ phase. The combined report is written to \code{results_comparison/}.
 The following map covers the Python source and the repository files a reader
 uses to run the experiments. The appendix includes every Python file in full.
 
-\begin{longtable}{@{}p{0.30\linewidth}p{0.66\linewidth}@{}}
+\begin{longtable}{@{}P{0.34\linewidth}P{0.62\linewidth}@{}}
 \toprule
 \textbf{File or location} & \textbf{Responsibility}\\
 \midrule
@@ -165,22 +168,27 @@ uses to run the experiments. The appendix includes every Python file in full.
 \endhead
 \secfile{main.py} & Command-line entry point for one benchmark and one or both searches.\\
 \secfile{batch_experiment.py} & Full-suite or subset experiments, result validation, and the combined CSV schema.\\
+\secfile{run_hcsp_study.py} & Staged command-line runner for tuning, evaluation, and analysis.\\
+\secfile{study_experiments.py} & Frozen tuning split, parameter selection, and the natural, time, and evaluation-budget protocols.\\
+\secfile{study_analysis.py} & Paired comparisons, grouped metrics, escape evidence, and study figures.\\
 \secfile{hybrid.py} & Calls construction and search functions in the required order.\\
 \secfile{loader.py} & Parses and validates an ETC matrix.\\
 \secfile{evaluation.py} & Schedule data model and shared numerical helpers.\\
 \secfile{min_min.py} & Constructs an assignment from empty machine loads.\\
 \secfile{local_search.py} & Shared Move and Swap operations and strictly improving search.\\
 \secfile{tabu_search.py} & Tabu memory, aspiration, and best-so-far schedule tracking.\\
+\secfile{search_measurement.py} & Search checkpoints, budget enforcement, and optional assignment fingerprints.\\
 \secfile{visualization.py} & Writes CSV files and draws the experiment figures.\\
 \secfile{test_scheduling.py} & Hand-calculated checks for the baseline, shared start, and neighborhood operations.\\
 \secfile{test_tabu_search.py} & Checks worsening steps, aspiration, tenure, stopping, and load accuracy.\\
+\secfile{test_search_measurement.py} & Checks budget enforcement, candidate counts, independent prefixes, and signed-rank arithmetic.\\
 \secfile{scheduling.py} & Compatibility imports for the original scheduling module.\\
 \secfile{run_experiment.py} & Compatibility entry point for the earlier single-search command.\\
 \secfile{requirements.txt} & Minimum versions of NumPy and Matplotlib.\\
 \secfile{README.md} & Setup, commands, benchmark provenance, formulas, and function index.\\
 \secfile{.gitattributes} & Marks the benchmark paths as \code{-text} so Git preserves upstream bytes during checkout.\\
 \secfile{data/} & Original ETC files, published reference assignments, source revision, and upstream license.\\
-\secfile{results*/} & Generated CSV and PNG outputs. See Section~\ref{sec:outputs} for the four layouts.\\
+\secfile{results*/} & Generated study and benchmark outputs. Sections~\ref{sec:outputs} and~\ref{sec:study} describe the formats.\\
 \bottomrule
 \end{longtable}
 
@@ -413,7 +421,7 @@ Write \(U_{cd}=\max_{j\notin\{c,d\}}L_j\), using 0 when there are no
 untouched machines. This term matters because a load left unchanged
 can still be the largest after an edit.
 
-\role{\code{move_makespans}}{Lines 27--31}
+\role{\code{move_makespans}}{Lines 28--32}
 For a Move of task \(i\) from \(c\) to \(d\), remove \(p_{ic}\) from
 the source and add \(p_{id}\) to the destination.
 \[
@@ -424,7 +432,7 @@ the source and add \(p_{id}\) to the destination.
 score per source task for a fixed destination. A destination with no
 assigned tasks is a valid Move target.
 
-\role{\code{swap_makespans}}{Lines 34--47}
+\role{\code{swap_makespans}}{Lines 35--48}
 For a Swap of \(i\) on \(c\) with \(k\) on \(d\), apply both transfers.
 \[
  L'_c=L_c-p_{ic}+p_{kc},\qquad
@@ -437,23 +445,25 @@ it into a column. NumPy broadcasts that column with the one-dimensional
 destination vector to obtain every pair. The search skips the empty
 Swap array when there are no destination tasks.
 
-\role{\code{critical_neighborhoods}}{Lines 50--68}
+\role{\code{critical_neighborhoods}}{Lines 51--73}
 \code{np.flatnonzero(assignment == critical)} gives the source task
 indices in ascending order. For each other machine, the generator
 computes \(U_{cd}\), gathers the task indices at the destination, and
 yields the destination, both task lists, and their Move and Swap
 scores. Only one destination's score arrays need to be examined at a
 time. An empty critical task list ends the generator immediately.
+Optional control checks the deadline before the next destination and
+records the full batch once its Move and Swap scores have been computed.
 
 \subsection{Selecting and applying a candidate}
 
-\role{\code{LocalSearchResult}}{Lines 16--24}
+\role{\code{LocalSearchResult}}{Lines 17--25}
 This dataclass pairs a schedule with measurements from a search.
 Its counters describe the whole run and its history includes the
 initial makespan. \code{TabuSearchResult} extends the same fields
 with the best-so-far trajectory and tenure.
 
-\role{\code{improvement_threshold(makespan, task_count)}}{Lines 71--73}
+\role{\code{improvement_threshold(makespan, task_count)}}{\code{search_measurement.py}, lines 32--34}
 The threshold is \(C-\epsilon n C\), where \(\epsilon\) is the
 machine epsilon for \code{float}. A candidate must score strictly
 below that threshold to count as an improvement. The margin helps
@@ -485,7 +495,7 @@ machine indices leaves every task assigned exactly once. Only the
 selected edit changes the schedule. The trial scores considered
 earlier leave these arrays untouched.
 
-\role{\code{critical_machine_local_search}}{Lines 109--139}
+\role{\code{critical_machine_local_search}}{Lines 109--172}
 After validating the matrix and sweep limit, the function starts timing,
 copies the caller's assignment, calculates its loads, and records the
 starting makespan in \code{history}. On every sweep it selects
@@ -496,6 +506,9 @@ it if one exists. A terminal unsuccessful sweep sets
 contains the final \code{Schedule}, accepted Move and Swap counts,
 attempted sweeps, history, and stop reason. A zero sweep limit preserves
 the starting assignment and records just the initial makespan.
+When a deadline expires during an edit, the driver restores the
+previous assignment entries and loads. A candidate-count ceiling can
+prevent a full sweep from starting. Both limits are optional.
 
 \subsection{A Swap that Min-Min leaves available}
 
@@ -544,7 +557,7 @@ standard Tabu Search ideas.\cite{glover}
 
 \subsection{Read the current state and the incumbent separately}
 
-\role{\code{TabuSearchResult}}{Lines 23--27}
+\role{\code{TabuSearchResult}}{Lines 24--28}
 This dataclass inherits the operation counters, sweeps, stop reason,
 and \code{history} fields from \code{LocalSearchResult}. The inherited
 \code{history} records the current makespan after each accepted edit.
@@ -552,7 +565,7 @@ and \code{history} fields from \code{LocalSearchResult}. The inherited
 \code{schedule} holds the incumbent assignment and loads, and
 \code{tabu_tenure} records the configured memory duration.
 
-\role{\code{find_best_admissible_neighbor}}{Lines 30--55}
+\role{\code{find_best_admissible_neighbor}}{Lines 31--64}
 The function computes the aspiration cutoff from the best makespan
 seen so far. The best admissible score starts at infinity, so an
 admissible candidate can win even when its score exceeds the current
@@ -567,9 +580,11 @@ score falls below the aspiration cutoff. \code{np.where} replaces
 every forbidden score with infinity. This keeps the same numerical
 minimum-selection logic for both candidate types. If every candidate
 is forbidden and none qualifies for aspiration, the sweep returns
-\code{None}.
+\code{None}. With measurement enabled, scored tabu candidates contribute
+either to the rejection counter or, when aspiration admits them, to
+the aspiration counter.
 
-\role{\code{tabu_search}}{Lines 58--114}
+\role{\code{tabu_search}}{Lines 67--148}
 The driver validates a nonnegative sweep limit and a positive tenure.
 It copies the input assignment, computes current loads, saves an
 independent copy as the initial incumbent, and initializes both histories
@@ -592,7 +607,10 @@ When that makespan improves the incumbent by the same
 floating-point margin, it copies the current assignment and the loads
 and updates \code{best_history}. This independent copy survives later
 worsening edits. The search ends at the sweep cap or with
-\code{no_admissible_neighbor}. The default tenure is 7. The search
+\code{no_admissible_neighbor} under natural stopping, and can also
+stop at an optional time or candidate ceiling. A timed edit that
+finishes after the cutoff cannot replace the incumbent. The default
+tenure is 7. The study passes its selected tenure explicitly. The search
 can return the Min-Min starting schedule when that is the best one
 visited.
 
@@ -645,6 +663,208 @@ edits. Both searches record one history point at step 0 and one
 after each accepted edit. Attempted sweeps include a terminal
 unsuccessful sweep when it occurs. The cap limits sweeps independently
 for each method.
+
+\clearpage
+\section{Budgets and search measurement}\label{sec:measurement}
+
+\secfile{search_measurement.py} gives both solvers the same optional
+interface for recording work and enforcing limits. Calls without a
+measurement or an extra budget use the ordinary search path.
+Instrumentation observes candidates and accepted edits without deciding
+which assignment to accept.
+
+\subsection{Checkpointing work and quality}
+
+\role{\code{SearchCheckpoint} and \code{SweepMeasurement}}{Lines 12--29}
+A checkpoint starts at sweep zero and is repeated after each accepted
+edit. It records elapsed seconds, total scored neighbors, the current
+makespan, and the incumbent makespan. A sweep record also accounts for
+an opened sweep that terminates without accepting a candidate. Its
+\code{accepted} and \code{stop_reason} fields help distinguish a final
+failed scan from an accepted step.
+
+\role{\code{SearchMeasurement}}{Lines 37--138}
+\code{_start} initializes one fresh measurement. \code{_accept} compares
+the new current makespan to the previous current value with the
+floating-point threshold. This classifies the accepted edit as
+improving, equal, or worsening. It separately records the first sweep
+that attained the final best value. The counters for scored, rejected,
+and aspirational candidates describe candidate events, including
+candidates that never become the chosen edit.
+
+\subsection{Candidate fingerprints and repeated accepted states}
+
+With \code{track_signatures=True}, a fixed PCG64 seed creates one
+64-bit token \(z_{ij}\) per task/machine pair. A schedule \(a\) has
+fingerprint
+\[
+  H(a)=\bigoplus_{i=0}^{n-1}z_{i,a_i}.
+\]
+For a Move of task \(i\) from \(c\) to \(d\), \code{_record_batch}
+derives the candidate fingerprint by XORing the old fingerprint with
+\(z_{ic}\) and \(z_{id}\). For a Swap it also XORs the two changed
+tokens of the other task. A packed array stores one number per scored
+occurrence. The seed stabilizes bookkeeping and leaves all search
+decisions deterministic.
+
+\begin{tabularx}{\linewidth}{@{}P{0.30\linewidth}Y@{}}
+\toprule
+\textbf{Counter} & \textbf{Meaning}\\
+\midrule
+Evaluated neighbors & Every scored Move or Swap, including scored candidates excluded by a tabu restriction.\\
+Unique candidates & Distinct candidate fingerprints after sorting the packed array and counting adjacent changes.\\
+Repeated candidate evaluations & Evaluated neighbors minus unique candidate fingerprints.\\
+Repeated accepted states & Accepted fingerprints already seen in the accepted-state set, which starts with the initial assignment.\\
+Tabu rejections and aspiration activations & Forbidden scored candidates that fail aspiration, and forbidden scored candidates that pass it. Passing aspiration makes a candidate eligible for selection.\\
+\bottomrule
+\end{tabularx}
+
+The two repeat counters have different denominators and answer different
+questions. Strict improvement prevents an identical assignment from
+reappearing as an accepted Local Search state because its objective is
+fixed. A rejected candidate can appear in several neighborhoods. Tabu's
+short-term memory discourages reversals and allows a sufficiently old
+assignment to reappear. A finite fingerprint can collide, so the
+reported unique counts are fingerprint-based estimates. The packed
+buffer is released after the distinct count is computed.
+
+\role{\code{SearchControl} and \code{make_search_control}}{Lines 141--241}
+The control uses the search's wall clock, relays batch and sweep events,
+and checks optional deadlines. If the critical machine holds \(k\)
+tasks, opening a complete sweep needs \(k(m-1+n-k)\) evaluations.
+The evaluation ceiling is tested against that whole amount before the
+sweep starts. Time is checked between destination batches and before
+an edit becomes an accepted checkpoint. The returned best state
+therefore precedes the deadline, while the measured wall time can
+extend slightly past it when a destination batch finishes or the
+function returns. Local Search restores its previous values after a
+late edit. Tabu Search returns its saved incumbent.
+
+\note{Keep timing and signatures separate}{Lightweight timing runs
+record elapsed time and evaluated neighbors. The study repeats the
+natural search with detailed fingerprints to collect repeat counts.
+It stores the instrumented search time and fingerprint aggregation
+time apart from the timing comparisons.}
+
+\clearpage
+\section{Running the three-protocol study}\label{sec:study}
+
+\subsection{Command-line stages and the frozen configuration}
+
+\secfile{run_hcsp_study.py} dispatches the three stages. Its
+\code{save_configuration} helper writes a temporary JSON file and then
+replaces the configuration. The evaluation stage reads the saved
+tenure and sweep limit, and records the timing repetitions and budgets.
+The analysis stage consumes the completed CSVs.
+
+\begin{lstlisting}[style=plaincode]
+python -B -m unittest -v
+python -B run_hcsp_study.py --stage tune
+python -B run_hcsp_study.py --stage evaluate --repeats 2
+python -B run_hcsp_study.py --stage analyze
+\end{lstlisting}
+
+\code{--stage all} runs those study stages in order.
+\code{--output-dir} chooses the results location.
+\code{--time-budgets} and \code{--evaluation-budgets} specify
+alternative resource ceilings for evaluation. The default single-case
+application and the original suite runner remain available for the
+7-tenure, 1,000-sweep workflow.
+
+\subsection{Tuning and evaluation in the experiment module}
+
+\secfile{study_experiments.py} records the predefined six tuning
+instances and the remaining eighteen held-out cases. The tuning cases
+are \code{A.u_c_hihi}, \code{B.u_c_lolo}, \code{A.u_i_hilo},
+\code{B.u_i_lohi}, \code{A.u_s_lohi}, and \code{B.u_s_hilo}.
+
+\role{\code{run_sensitivity} and \code{_choose_configuration}}{Lines 134--176}
+Each of six tenures is run on the six cases up to 2,000 sweeps.
+The shorter caps are taken from deterministic prefixes. This gives
+180 parameter/case observations from 36 trajectories.
+A setting is eligible within 0.50 percentage points of the lowest mean
+tuning RPD. The selection first minimizes median scored neighbors,
+then median search time, then sweep limit and tenure. The rule selected
+tenure 20 and 2,000 sweeps. Held-out results enter only after selection.
+
+\role{\code{MeasuredSearch}, \code{Snapshot}, and prefix helpers}{Lines 48--131, 193--244}
+\code{MeasuredSearch} pairs a solver result with its counters.
+A \code{Snapshot} identifies the incumbent at a sweep or resource
+ceiling and records both the charged runtime and the recorded checkpoint
+time. \code{_by_sweep} uses a shorter deterministic run prefix.
+\code{_by_time} keeps accepted states available by a time deadline.
+\code{_by_evaluations} keeps the full sweeps that fit in the candidate
+ceiling. Coverage tests allow reuse when an existing run contains the
+needed prefix.
+
+\begin{tabularx}{\linewidth}{@{}P{0.25\linewidth}Y@{}}
+\toprule
+\textbf{Protocol} & \textbf{What is limited and reported}\\
+\midrule
+A. Natural stopping & Both hybrids use the selected sweep cap and their own natural stopping rules. All 24 cases are included, with the held-out group summarized separately.\\
+B. Equal search time & Two timing repetitions per held-out case. The 10-second run supplies smaller deadline prefixes at 0.5, 1, 2, and 5 seconds. Min-Min is timed separately. A natural early stop retains its observed runtime.\\
+C. Equal evaluation ceiling & Held-out cases use 1, 5, 10, and 25 million scores, plus a case-specific ceiling equal to the Local Search work in A. The comparison reports the actual work used as whole sweeps may leave part of the ceiling unused.\\
+\bottomrule
+\end{tabularx}
+
+B and C use their resource limits without the configured A sweep cap.
+In B, the longest run can record scored work from an interrupted sweep.
+Shorter prefixes report the last completed sweep's count and keep
+both the checkpoint and ceiling information.
+
+\role{\code{_check_schedule}, \code{_study_case}, and \code{run_evaluation}}{Lines 247--386}
+The controller builds one Min-Min assignment per repetition and uses it
+for both searches. The natural comparison retains the median of observed
+timing repetitions. Detailed diagnostic runs independently check
+returned schedules through recomputed loads and match natural makespan
+and work counts. The controller writes the benchmark, measurement,
+resource-budget, convergence, workload, and timing tables. Convergence
+quality comes from the detailed trajectory while elapsed time uses the
+first lightweight timing trajectory.
+
+\subsection{Statistical analysis and plotting}
+
+\secfile{study_analysis.py} reads the exported CSVs and requires a
+complete 24-case evaluation before generating the results.
+
+\begin{longtable}{@{}P{0.33\linewidth}P{0.63\linewidth}@{}}
+\toprule
+\textbf{Functions and source lines} & \textbf{Purpose}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Functions and source lines} & \textbf{Purpose}\\
+\midrule
+\endhead
+CSV input, grouping and summaries (28--84) &
+Read result rows, interpret benchmark factors, and compute means,
+medians, sample RPD deviation, gain range, time, and evaluation counts.\\
+Paired results and exact tests (87--177) &
+Subtract Tabu RPD from Local RPD on the same case.
+Use rational differences, handle tied ranks and zero paired differences,
+and report the exact signed-rank statistic and matched rank-biserial
+effect. Collapse timing repetitions by median.\\
+\code{statistics} (180--226) &
+Save per-method aggregates and paired results by cohort, protocol,
+and benchmark factors. Run the exploratory test on the held-out
+natural-stop comparison.\\
+\code{find_escapes} (229--259) &
+Find where the Tabu incumbent first crosses the natural Local
+Search stopping makespan and record prior equal or worsening steps.\\
+Plot functions (262--520) &
+Show quality versus time, sensitivity, repeats, accepted step types,
+grouped results, resource ceilings, convergence, and workload.\\
+\code{analyze} (523--559) &
+Check completeness, export analysis and escape files,
+then save the figures in \code{results_study/figures/}.\\
+\bottomrule
+\end{longtable}
+
+The study CSVs under \code{results_study/} include the tuning grid,
+the three comparison protocols, separate timing repetitions, search
+behavior, and trajectories and statistics. They sit alongside the
+earlier experiment files. The \href{HCSP_24_Instance_Report.pdf}{benchmark
+report} explains the outcomes and statistical limitations.
 
 \clearpage
 \section{How the experiment enters and leaves the solvers}\label{sec:orchestration}
@@ -899,7 +1119,7 @@ is the best schedule found.
 \clearpage
 \section{Validation by hand and in the test suite}\label{sec:tests}
 
-Run \code{python -B -m unittest -v} to discover the 11 tests. They
+Run \code{python -B -m unittest -v} to discover the 20 tests. They
 use small ETC matrices with expected outcomes derived in advance.
 \code{numpy.testing.assert_array_equal} compares the task
 assignments and load arrays element by element. The usual
@@ -975,6 +1195,51 @@ loads and makespan agree with a fresh evaluation of its assignment.\\
 \bottomrule
 \end{tabularx}
 
+\subsection{Measurement, limits, and statistical tests}
+
+\secfile{test_search_measurement.py} adds nine tests for the study.
+They use small matrices and known results, including a mocked clock
+for the deadline boundary.
+
+\begin{longtable}{@{}P{0.28\linewidth}P{0.68\linewidth}@{}}
+\toprule
+\textbf{Test focus} & \textbf{Expected behavior}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test focus} & \textbf{Expected behavior}\\
+\midrule
+\endhead
+Candidate scores, lines 20--42 &
+Rebuild each toy Move and Swap independently and check the
+resulting loads and makespan. Includes an empty destination.\\
+Local repeats, lines 44--55 &
+Find 10 distinct candidates among 12 scored occurrences.
+The two repeated candidate evaluations coexist with zero accepted repeats.\\
+Tabu revisits, lines 57--69 &
+A one-task example has seven repeat evaluations and three
+accepted revisits. It also records four tabu rejections.\\
+Evaluation caps, lines 71--83 &
+Budget 5 blocks a six-candidate sweep. Budgets 6 and 7 allow
+one full sweep for either search.\\
+Aspiration counters, lines 85--94 &
+Verify one activation, the first attainment of the incumbent,
+and one improving, equal, and worsening step each.\\
+Deadline rollback, lines 96--112 &
+Advance a mocked clock past the cutoff during an edit. Both
+hybrids preserve the prior accepted state, with the scored work counted.\\
+Evaluation prefixes, lines 114--124 &
+Compare sampled prefixes with independent runs at the same
+candidate ceiling, using both costs and evaluation counts.\\
+Tuning prefixes, lines 126--137 &
+Compare shorter sweep prefixes of one Tabu trajectory with
+fresh Tabu runs at the corresponding sweep caps.\\
+Conditional signed rank, lines 139--143 &
+Check an exact paired calculation with a zero difference and tied
+absolute magnitudes.\\
+\bottomrule
+\end{longtable}
+
 Together these tests distinguish three levels of correctness. The assignment
 must stay feasible, the score must describe the assignment, and the search
 must choose or reject candidates according to its policy. The suite exporter
@@ -995,9 +1260,9 @@ The published reference assignment gives a makespan of 2085.00.
 \textbf{Method} & \textbf{Makespan} & \textbf{RPD} & \textbf{Gain} &
 \textbf{Total s} & \textbf{Search s}\\
 \midrule
-Min-Min & 2386.28 & 14.45\% & 0.00\% & 0.106 & 0.000\\
-Min-Min + Local Search & 2305.86 & 10.59\% & 3.37\% & 0.369 & 0.264\\
-Min-Min + Tabu Search & 2267.69 & 8.76\% & 4.97\% & 6.507 & 6.401\\
+Min-Min & 2386.28 & 14.45\% & 0.00\% & 0.062 & 0.000\\
+Min-Min + Local Search & 2305.86 & 10.59\% & 3.37\% & 0.204 & 0.142\\
+Min-Min + Tabu Search & 2267.69 & 8.76\% & 4.97\% & 2.342 & 2.279\\
 \bottomrule
 \end{tabularx}
 
@@ -1025,9 +1290,10 @@ accepted step 1,000 in this recorded run.
   \label{fig:loads}
 \end{figure}
 
-\subsection{The full 24-instance suite}
+\subsection{The earlier 24-instance suite}
 
-\code{results_suite/summary.csv} contains 72 method rows. The table
+\code{results_suite/summary.csv} contains 72 method rows from tenure 7
+and 1,000 sweeps. The table
 uses the same 24 instances for all methods. The mean RPD
 and mean improvement are unweighted means of the per-instance
 percentages. The runtime column is the median of the recorded total
@@ -1062,7 +1328,7 @@ search budgets.
 \end{figure}
 
 \clearpage
-\subsection{Case-by-case makespans}
+\subsection{Case-by-case makespans for the earlier suite}
 
 All values below come from the saved suite summary. The \emph{Local} and
 \emph{Tabu} columns show the Min-Min hybrids' makespans. Makespans are in
@@ -1109,6 +1375,47 @@ ETC units. The final column is the Tabu schedule's RPD.
 \code{B.u_s_lolo} & 1,135.24 & 1,333.21 & 1,271.46 & 1,224.23 & 7.84\\
 \end{longtable}
 }
+
+\subsection{The tuned study and its held-out results}
+
+The study's natural-stop comparison uses tenure 20 and 2,000 sweeps.
+The six tuning instances support parameter selection and the other
+eighteen support the held-out comparison.
+
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Mean RPD} & \textbf{Median RPD} &
+\textbf{Mean gain} & \textbf{Median total s}\\
+\midrule
+Min-Min & 20.06\% & 18.54\% & 0.00\% & 0.072\\
+Min-Min + Local Search & 9.71\% & 9.01\% & 8.35\% & 0.450\\
+Min-Min + Tabu Search & 5.78\% & 5.57\% & 11.58\% & 5.546\\
+\bottomrule
+\end{tabularx}
+
+Tabu won 16 and tied two under natural stopping. With each case's
+evaluation ceiling set to Local Search's used work, Tabu tied 17
+and lost one. The contrast between these two settings helps
+separate the natural stopping behavior from the effect of allowing
+more search work. On \code{A.u_i_lolo}, Tabu accepted an equal
+step at 57.30, reached 57.27 on the following sweep, and later reached
+51.40. Local Search stopped at 57.30.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\projectroot results_study/figures/convergence_A.u_i_lolo.png}
+  \caption{Observed held-out escape on \code{A.u_i_lolo}. The same
+  solution-quality trajectories are shown by accepted sweep, elapsed
+  search time, and evaluated neighbors. The horizontal marker gives
+  Local Search's final RPD.}
+  \label{fig:study-escape}
+\end{figure}
+
+Neither hybrid repeated an accepted state in the natural-stop study.
+Both repeatedly scored candidates. The small cyclic Tabu test shows
+how a return is possible after tenure expires. Full behavior counts,
+exact paired-statistical results, and all three protocols are detailed
+in the \href{HCSP_24_Instance_Report.pdf}{updated benchmark report}.
 
 \subsection{Reading a result back into the model}
 
@@ -1170,6 +1477,7 @@ purposes. The repository files remain the executable source.
 \sourcefile{main.py}
 \sourcefile{batch_experiment.py}
 \sourcefile{hybrid.py}
+\sourcefile{run_hcsp_study.py}
 
 \subsection{Input and evaluation}
 \sourcefile{loader.py}
@@ -1179,6 +1487,11 @@ purposes. The repository files remain the executable source.
 \sourcefile{min_min.py}
 \sourcefile{local_search.py}
 \sourcefile{tabu_search.py}
+\sourcefile{search_measurement.py}
+
+\subsection{Study experiments and analysis}
+\sourcefile{study_experiments.py}
+\sourcefile{study_analysis.py}
 
 \subsection{Reporting and compatibility}
 \sourcefile{visualization.py}
@@ -1188,5 +1501,6 @@ purposes. The repository files remain the executable source.
 \subsection{Tests}
 \sourcefile{test_scheduling.py}
 \sourcefile{test_tabu_search.py}
+\sourcefile{test_search_measurement.py}
 
 \end{document}
