@@ -47,16 +47,11 @@ def swap_makespans(
     return np.maximum(np.maximum(new_source, new_destination), unchanged_max)
 
 
-def find_best_neighbor(etc, assignment, loads, critical):
-    """Return (destination, task, exchange task, makespan) for the best improvement."""
-    current_makespan = float(loads[critical])
-    # Summing decimal ETC entries can give different floats for the same true load.
-    rounding_margin = np.finfo(float).eps * assignment.size * current_makespan
-    best_makespan = current_makespan - rounding_margin
-    best = None
+def critical_neighborhoods(etc, assignment, loads, critical):
+    """Yield each destination, its task lists, and all Move and Swap scores."""
     source_tasks = np.flatnonzero(assignment == critical)
     if not source_tasks.size:
-        return best
+        return
 
     machines = np.arange(loads.size)
     for destination in machines:
@@ -65,22 +60,50 @@ def find_best_neighbor(etc, assignment, loads, critical):
         unchanged_max = loads[(machines != critical) & (machines != destination)].max(
             initial=0.0
         )
+        destination_tasks = np.flatnonzero(assignment == destination)
         moves = move_makespans(etc, loads, critical, destination, source_tasks, unchanged_max)
+        swaps = swap_makespans(
+            etc, loads, critical, destination, source_tasks, destination_tasks, unchanged_max
+        )
+        yield destination, source_tasks, destination_tasks, moves, swaps
+
+
+def improvement_threshold(makespan, task_count):
+    """Return the cutoff for a strict improvement after floating-point roundoff."""
+    return makespan - np.finfo(float).eps * task_count * makespan
+
+
+def find_best_neighbor(etc, assignment, loads, critical):
+    """Return (destination, task, exchange task, makespan) for the best improvement."""
+    best_makespan = improvement_threshold(float(loads[critical]), assignment.size)
+    best = None
+
+    for destination, source_tasks, destination_tasks, moves, swaps in critical_neighborhoods(
+        etc, assignment, loads, critical
+    ):
         move_index = moves.argmin()
         if moves[move_index] < best_makespan:
             best_makespan = float(moves[move_index])
             best = (destination, source_tasks[move_index], None, best_makespan)
 
-        destination_tasks = np.flatnonzero(assignment == destination)
-        if destination_tasks.size:
-            swaps = swap_makespans(
-                etc, loads, critical, destination, source_tasks, destination_tasks, unchanged_max
-            )
+        if swaps.size:
             row, column = np.unravel_index(swaps.argmin(), swaps.shape)
             if swaps[row, column] < best_makespan:
                 best_makespan = float(swaps[row, column])
                 best = (destination, source_tasks[row], destination_tasks[column], best_makespan)
     return best
+
+
+def apply_neighbor(etc, assignment, loads, critical, neighbor):
+    """Apply one scored Move or Swap to the assignment and the two affected loads."""
+    destination, task, exchange_task, _ = neighbor
+    loads[critical] -= etc[task, critical]
+    if exchange_task is not None:
+        loads[destination] -= etc[exchange_task, destination]
+        loads[critical] += etc[exchange_task, critical]
+        assignment[exchange_task] = critical
+    loads[destination] += etc[task, destination]
+    assignment[task] = destination
 
 
 def critical_machine_local_search(etc, initial_assignment, max_iterations=DEFAULT_MAX_ITERATIONS):
@@ -104,17 +127,12 @@ def critical_machine_local_search(etc, initial_assignment, max_iterations=DEFAUL
             stop_reason = "no_improving_neighbor"
             break
 
-        destination, task, exchange_task, makespan = best
-        loads[critical] -= etc[task, critical]
+        _, _, exchange_task, makespan = best
+        apply_neighbor(etc, assignment, loads, critical, best)
         if exchange_task is None:
             accepted_moves += 1
         else:
-            loads[destination] -= etc[exchange_task, destination]
-            loads[critical] += etc[exchange_task, critical]
-            assignment[exchange_task] = critical
             accepted_swaps += 1
-        loads[destination] += etc[task, destination]
-        assignment[task] = destination
         history.append(makespan)
 
     schedule = Schedule(assignment, loads, history[-1], perf_counter() - start)

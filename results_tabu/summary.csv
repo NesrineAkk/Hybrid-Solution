@@ -1,0 +1,3 @@
+algorithm,makespan,runtime_seconds,local_search_runtime_seconds,reference_makespan,rpd_percent,improvement_percent,accepted_moves,accepted_swaps,local_search_iterations,stop_reason,tabu_tenure
+Min-Min,2386.28,0.08363229990936816,0,2085.0,14.449880095923271,0,0,0,0,,
+Min-Min + Tabu Search,2267.6899999999996,12.564873599912971,12.481241300003603,2085.0,8.76211031175058,4.969659889032326,634,366,1000,iteration_limit,7

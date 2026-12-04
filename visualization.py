@@ -5,6 +5,8 @@ import csv
 import matplotlib
 import numpy as np
 
+from tabu_search import TabuSearchResult
+
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.ticker import MaxNLocator
@@ -26,39 +28,46 @@ def write_csv(path, header, rows):
 def export_results(output_dir, initial, search):
     """Export the comparison, machine loads, convergence and both assignments."""
     final = search.schedule
+    is_tabu = isinstance(search, TabuSearchResult)
+    hybrid_name = "Min-Min + Tabu Search" if is_tabu else "Hybrid"
     initial_rpd = 100 * (initial.makespan - REFERENCE_MAKESPAN) / REFERENCE_MAKESPAN
     final_rpd = 100 * (final.makespan - REFERENCE_MAKESPAN) / REFERENCE_MAKESPAN
     improvement = None
     if initial.makespan:
         improvement = 100 * (initial.makespan - final.makespan) / initial.makespan
 
-    write_csv(
-        output_dir / "summary.csv",
-        (
-            "algorithm", "makespan", "runtime_seconds", "local_search_runtime_seconds",
-            "reference_makespan", "rpd_percent", "improvement_percent", "accepted_moves",
-            "accepted_swaps", "local_search_iterations", "stop_reason",
-        ),
-        [
-            (
-                "Min-Min", initial.makespan, initial.runtime_seconds, 0,
-                REFERENCE_MAKESPAN, initial_rpd, 0, 0, 0, 0, "",
-            ),
-            (
-                "Hybrid", final.makespan, initial.runtime_seconds + final.runtime_seconds,
-                final.runtime_seconds, REFERENCE_MAKESPAN, final_rpd, improvement,
-                search.accepted_moves, search.accepted_swaps, search.iterations, search.stop_reason,
-            ),
-        ],
-    )
+    summary_header = [
+        "algorithm", "makespan", "runtime_seconds", "local_search_runtime_seconds",
+        "reference_makespan", "rpd_percent", "improvement_percent", "accepted_moves",
+        "accepted_swaps", "local_search_iterations", "stop_reason",
+    ]
+    initial_row = [
+        "Min-Min", initial.makespan, initial.runtime_seconds, 0,
+        REFERENCE_MAKESPAN, initial_rpd, 0, 0, 0, 0, "",
+    ]
+    hybrid_row = [
+        hybrid_name, final.makespan, initial.runtime_seconds + final.runtime_seconds,
+        final.runtime_seconds, REFERENCE_MAKESPAN, final_rpd, improvement,
+        search.accepted_moves, search.accepted_swaps, search.iterations, search.stop_reason,
+    ]
+    if is_tabu:
+        summary_header.append("tabu_tenure")
+        initial_row.append(None)
+        hybrid_row.append(search.tabu_tenure)
+    write_csv(output_dir / "summary.csv", summary_header, [initial_row, hybrid_row])
     write_csv(
         output_dir / "machine_loads.csv",
         ("machine", "min_min_load", "hybrid_load"),
         zip(range(initial.loads.size), initial.loads, final.loads),
     )
-    write_csv(
-        output_dir / "convergence.csv", ("accepted_step", "makespan"), enumerate(search.history)
-    )
+    convergence_path = output_dir / "convergence.csv"
+    if is_tabu:
+        write_csv(
+            convergence_path, ("accepted_step", "current_makespan", "best_makespan"),
+            zip(range(len(search.history)), search.history, search.best_history),
+        )
+    else:
+        write_csv(convergence_path, ("accepted_step", "makespan"), enumerate(search.history))
     write_csv(
         output_dir / "assignments.csv",
         ("task", "min_min_machine", "hybrid_machine"),
@@ -69,9 +78,11 @@ def export_results(output_dir, initial, search):
 def plot_results(output_dir, initial, search):
     """Save the makespan comparison, paired machine loads and convergence as PNGs."""
     final = search.schedule
+    is_tabu = isinstance(search, TabuSearchResult)
+    hybrid_name = "Min-Min + Tabu Search" if is_tabu else "Hybrid"
     figure, ax = plt.subplots(figsize=(6, 4.5), layout="constrained")
     bars = ax.bar(
-        ["Min-Min", "Hybrid"], [initial.makespan, final.makespan],
+        ["Min-Min", hybrid_name], [initial.makespan, final.makespan],
         color=[MIN_MIN_COLOR, HYBRID_COLOR], width=0.55,
     )
     ax.bar_label(bars, fmt="%.2f", padding=4)
@@ -88,9 +99,10 @@ def plot_results(output_dir, initial, search):
     figure, ax = plt.subplots(figsize=(12, 4.5), layout="constrained")
     machines = np.arange(initial.loads.size)
     ax.bar(machines - 0.2, initial.loads, width=0.4, label="Min-Min", color=MIN_MIN_COLOR)
-    ax.bar(machines + 0.2, final.loads, width=0.4, label="Hybrid", color=HYBRID_COLOR)
+    ax.bar(machines + 0.2, final.loads, width=0.4, label=hybrid_name, color=HYBRID_COLOR)
     ax.set(
-        title="Machine loads before and after local search", xlabel="Machine index",
+        title=f"Machine loads before and after {'Tabu Search' if is_tabu else 'local search'}",
+        xlabel="Machine index",
         ylabel="Load (ETC units)", xticks=machines,
     )
     ax.legend()
@@ -98,14 +110,16 @@ def plot_results(output_dir, initial, search):
     plt.close(figure)
 
     figure, ax = plt.subplots(figsize=(7, 4.5), layout="constrained")
-    ax.plot(
-        range(len(search.history)), search.history, color=HYBRID_COLOR,
-        marker="o", markersize=3, linewidth=1.5,
-    )
-    ax.set(
-        title="Local search convergence", xlabel="Accepted local search steps",
-        ylabel="Makespan (ETC units)",
-    )
+    steps = range(len(search.history))
+    if is_tabu:
+        ax.plot(steps, search.history, color=MIN_MIN_COLOR, alpha=0.65, label="Current schedule")
+        ax.step(steps, search.best_history, where="post", color=HYBRID_COLOR, label="Best so far")
+        ax.set(title="Tabu Search convergence", xlabel="Accepted Tabu Search steps")
+        ax.legend()
+    else:
+        ax.plot(steps, search.history, color=HYBRID_COLOR, marker="o", markersize=3, linewidth=1.5)
+        ax.set(title="Local search convergence", xlabel="Accepted local search steps")
+    ax.set_ylabel("Makespan (ETC units)")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.grid(axis="y", alpha=0.3)
     figure.savefig(output_dir / "convergence.png", dpi=160)

@@ -1,4 +1,4 @@
-# Min-Min with critical-machine local search
+# Min-Min with critical-machine search
 
 This Python project solves the static scheduling problem `R||Cmax`. Each row of the expected time to compute (ETC) matrix represents an independent task and each column represents a machine. `assignment[i]` is the zero-based machine index for task `i`. Since all tasks are available at the start and run without preemption, each machine can execute its assigned tasks consecutively, one at a time. Its load is the sum of their ETC entries. The makespan is the maximum load.
 
@@ -11,11 +11,14 @@ Hybrid_HCSP/
 ├── evaluation.py
 ├── min_min.py
 ├── local_search.py
+├── tabu_search.py
 ├── hybrid.py
 ├── visualization.py
 ├── main.py
 ├── results/
+├── results_tabu/
 ├── test_scheduling.py
+├── test_tabu_search.py
 ├── requirements.txt
 └── README.md
 ```
@@ -32,10 +35,14 @@ python -B -m unittest -v
 python -B main.py
 ```
 
-`--max-iterations` sets the local search limit, which defaults to 1,000 sweeps. A limit of zero reports the Min-Min schedule unchanged. Outputs go into `results/` by default. Use `--output-dir` for a different destination and `--instance` to point to another copy of the original benchmark file.
+`python -B main.py` runs Min-Min with critical-machine local search and writes to `results/`. Use `--search tabu` to run Min-Min with Tabu Search and write to `results_tabu/`. `--tabu-tenure` controls how many sweeps a return assignment stays tabu and defaults to 7.
+
+`--max-iterations` defaults to 1,000 sweeps for either search. A limit of zero reports the Min-Min schedule unchanged. Use `--output-dir` for a different destination and `--instance` to point to another copy of the original benchmark file.
 
 ```powershell
 python -B main.py --max-iterations 20 --output-dir results_limit20
+python -B main.py --search tabu
+python -B main.py --search tabu --tabu-tenure 5 --max-iterations 100 --output-dir results_tabu_100
 ```
 
 ## Benchmark
@@ -46,12 +53,15 @@ The bundled [instance file](data/B.u_c_lolo) is a byte-for-byte copy from HCSP. 
 
 The instance SHA-256 is `3eaf21fe2eefcfb1c15759241c1c23207896c587e53d68983ed39473016488df`. The HCSP repository publishes an assignment with reference makespan **2085**. [Published reference assignment](https://github.com/chgogos/hcsp/blob/master/1024x32/B.u_c_lolo_CPR_2085%2C0.sol)
 
-## How the hybrid works
+## How the searches work
 
-1. **Min-Min** starts with zero loads. For each remaining task, it computes `ECT[i, j] = load[j] + ETC[i, j]` and finds the machine that finishes it earliest. It commits the earliest of those task-machine pairs and updates that machine's load. Ties use the lowest machine index for a task and the lowest task index among equal earliest finishes.
-2. **Critical-machine local search** starts from the Min-Min assignment. Each sweep chooses the lowest-index machine with the maximum load. For every other machine, it considers moving each critical-machine task there and swapping each critical-machine task with each task already there. It accepts the candidate with the smallest strictly lower makespan. Repeated sweeps stop when there is no improvement or the sweep limit is reached. Equal candidate scores keep the first candidate in machine order, with Moves checked before Swaps for each destination and task indices considered in ascending order.
+Both modes use Min-Min to build the initial assignment and then run the selected search.
 
-For a Move of task `i` from source `s` to destination `d`, the two new loads are `load[s] - ETC[i, s]` and `load[d] + ETC[i, d]`. For a Swap with task `k` on `d`, the new loads are `load[s] - ETC[i, s] + ETC[k, s]` and `load[d] - ETC[k, d] + ETC[i, d]`. Each candidate's makespan is the maximum of those two loads and the largest untouched machine load. The search computes the untouched maximum once per destination and updates only the two affected loads when it commits a candidate. A floating-point margin of machine epsilon times the task count times the current makespan treats small rounding differences as ties when deciding whether a candidate improves the current schedule.
+- **Min-Min** starts with zero loads. For each remaining task, it computes `ECT[i, j] = load[j] + ETC[i, j]` and finds the machine that finishes it earliest. It commits the earliest of those task-machine pairs and updates that machine's load. Ties use the lowest machine index for a task and the lowest task index among equal earliest finishes.
+- **Critical-machine local search** starts from the Min-Min assignment. Each sweep chooses the lowest-index machine with the maximum load. For every other machine, it considers moving each critical-machine task there and swapping each critical-machine task with each task already there. It accepts the candidate with the smallest strictly lower makespan. Repeated sweeps stop when there is no improvement or the sweep limit is reached. Equal candidate scores keep the first candidate in machine order, with Moves checked before Swaps for each destination and task indices considered in ascending order.
+- **Tabu Search** uses the same critical-machine Moves, Swaps, and tie order. It chooses the admissible candidate with the smallest makespan, which can equal or exceed the current makespan. After a Move, returning the moved task to its former machine is tabu for the next `tabu_tenure` sweeps. A Swap makes both return assignments tabu. For example, a return assignment made tabu in sweep 1 with tenure 2 is tabu in sweeps 2 and 3 and eligible again in sweep 4. A candidate that uses any tabu assignment is admissible under aspiration if it strictly improves the best makespan seen so far. The search stops at the sweep limit or when it finds no admissible neighbor. It returns the best schedule seen, which is at least as good as the Min-Min start.
+
+For a Move of task `i` from source `s` to destination `d`, the two new loads are `load[s] - ETC[i, s]` and `load[d] + ETC[i, d]`. For a Swap with task `k` on `d`, the new loads are `load[s] - ETC[i, s] + ETC[k, s]` and `load[d] - ETC[k, d] + ETC[i, d]`. Each candidate's makespan is the maximum of those two loads and the largest untouched machine load. Each search computes the untouched maximum once per destination and updates only the two affected loads when it commits a candidate. A floating-point margin of machine epsilon times the task count times the makespan being compared treats small rounding differences as ties. Local search checks improvement against the current makespan. Tabu Search checks aspiration and incumbent updates against the best makespan seen.
 
 ## Functions
 
@@ -65,9 +75,15 @@ For a Move of task `i` from source `s` to destination `d`, the two new loads are
 | `min_min.py` | `min_min` | Builds the initial assignment and returns the assignment, loads, makespan, and runtime as a `Schedule`. |
 | `local_search.py` | `move_makespans` | Computes the makespan for moving each source task to one destination. |
 | `local_search.py` | `swap_makespans` | Computes a makespan for every source-task and destination-task pair. |
+| `local_search.py` | `critical_neighborhoods` | Supplies the Move and Swap candidates for each destination and their resulting makespans. |
+| `local_search.py` | `improvement_threshold` | Computes the strict improvement threshold with a floating-point margin. |
+| `local_search.py` | `apply_neighbor` | Applies a Move or Swap to the assignment and updates its two affected loads. |
 | `local_search.py` | `find_best_neighbor` | Scans the destinations and returns the best improving Move or Swap, or `None` if the sweep finds neither. |
 | `local_search.py` | `critical_machine_local_search` | Copies the initial assignment, commits improving operations, and returns the final `Schedule`, operation counts, sweep count, stop reason, and convergence history as a `LocalSearchResult`. |
+| `tabu_search.py` | `find_best_admissible_neighbor` | Applies tabu status and aspiration when choosing the lowest-makespan candidate. |
+| `tabu_search.py` | `tabu_search` | Updates tabu status after each accepted operation and returns the best schedule and both histories as a `TabuSearchResult`. |
 | `hybrid.py` | `run_hybrid` | Runs Min-Min and then local search, returning the initial `Schedule` and `LocalSearchResult`. |
+| `hybrid.py` | `run_tabu_hybrid` | Runs Min-Min and then Tabu Search, returning the initial `Schedule` and `TabuSearchResult`. |
 | `visualization.py` | `write_csv` | Writes a header and data rows to a CSV file. |
 | `visualization.py` | `export_results` | Computes the reference deviations and the improvement, then exports the metrics and schedules. |
 | `visualization.py` | `plot_results` | Saves the makespan comparison, machine load comparison, and convergence chart. |
@@ -79,14 +95,16 @@ For `[[2, 5], [3, 4], [7, 3], [6, 7]]`, the Min-Min placement order is task 0 on
 
 For `[[2, 3], [4, 5], [6, 4]]` and assignment `[0, 0, 0]`, the loads are `[12, 0]`. The three possible Moves have makespans 10, 8, and 6, so best-improvement moves task 2 to machine 1. The tests also check that an untouched machine with the maximum load can block an apparent improvement from changing the other two loads.
 
+For `[[5, 11, 5], [12, 12, 3], [4, 7, 12]]`, Min-Min gives assignment `[2, 2, 0]`, loads `[4, 0, 8]`, and makespan 8. Tabu Search first moves task 0 from machine 2 to machine 0, raising the makespan to 9. It then moves task 2 from machine 0 to machine 1, giving loads `[5, 7, 3]` and makespan 7. The current makespan history is `[8, 9, 7]` and the best-so-far history is `[8, 8, 7]`. A one-sweep limit returns the original Min-Min assignment in this example.
+
 ## Results files
 
 | File | Contents |
 | --- | --- |
-| `summary.csv` | Makespan, runtime, RPD, improvement, operation counts, local search sweeps, and stopping condition. |
+| `summary.csv` | Makespan, runtime, RPD, improvement, operation counts, sweeps, and stopping condition. Tabu runs also include `tabu_tenure`. |
 | `assignments.csv` | The machine assigned to each task in both schedules. |
 | `machine_loads.csv` and `machine_loads.png` | Per-machine loads for both schedules. |
-| `convergence.csv` and `convergence.png` | Min-Min makespan at step 0 followed by the makespan after each accepted operation. |
+| `convergence.csv` and `convergence.png` | Min-Min makespan at step 0 followed by the makespan after each accepted operation. Tabu runs report `current_makespan` and `best_makespan` at each `accepted_step` and plot both series. |
 | `makespan.png` | Min-Min and Hybrid makespans with the HCSP reference marked. |
 
-`RPD = 100 × (makespan − reference) / reference`. `Improvement = 100 × (Min-Min makespan − Hybrid makespan) / Min-Min makespan`. The Hybrid runtime includes both phases, and `local_search_runtime_seconds` shows the second phase on its own. Timings are wall-clock measurements of the algorithms and exclude benchmark loading, CSV export, and plotting. The iteration count includes the final unsuccessful sweep when the search stops because no improving neighbor exists.
+`RPD = 100 × (makespan − reference) / reference`. `Improvement = 100 × (Min-Min makespan − Hybrid makespan) / Min-Min makespan`. The Hybrid runtime includes both phases, and `local_search_runtime_seconds` shows the second phase on its own. Timings are wall-clock measurements of the algorithms and exclude benchmark loading, CSV export, and plotting. The iteration count includes the final unsuccessful sweep when local search reports `no_improving_neighbor` or Tabu Search reports `no_admissible_neighbor`. Tabu operation counts cover every accepted step, and its exported assignment, loads, and makespan describe the best schedule found.
