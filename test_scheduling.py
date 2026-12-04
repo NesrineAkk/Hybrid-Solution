@@ -1,16 +1,28 @@
 """Hand-calculated checks for the scheduling phases and their load formulas."""
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from numpy.testing import assert_array_equal
 
 from evaluation import calculate_ect, calculate_machine_loads, calculate_makespan
+from hybrid import run_comparison
 from local_search import critical_machine_local_search, move_makespans, swap_makespans
 from min_min import min_min
 
 
 class SchedulingTests(unittest.TestCase):
+    def test_comparison_shares_one_min_min_start(self):
+        """Both searches start from the original schedule rather than from each other."""
+        etc = np.array([[2, 5], [3, 4], [7, 3], [6, 7]])
+        with patch("hybrid.min_min", wraps=min_min) as baseline:
+            initial, local, tabu = run_comparison(etc, max_iterations=1)
+        baseline.assert_called_once()
+        assert_array_equal(initial.assignment, [0, 0, 1, 1])
+        self.assertEqual(local.history, [10, 8])
+        self.assertEqual(tabu.history, [10, 8])
+
     def test_min_min_and_ect(self):
         """Check ECT and the Min-Min assignment order on a four-task matrix."""
         etc = np.array([[2, 5], [3, 4], [7, 3], [6, 7]])

@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 
 from evaluation import calculate_machine_loads, calculate_makespan
+from hybrid import run_comparison
 from loader import load_hcsp_instance
-from local_search import DEFAULT_MAX_ITERATIONS, critical_machine_local_search
-from min_min import min_min
-from tabu_search import DEFAULT_TABU_TENURE, tabu_search
+from local_search import DEFAULT_MAX_ITERATIONS
+from tabu_search import DEFAULT_TABU_TENURE
 from visualization import plot_suite_rpd, write_csv
 
 
@@ -40,16 +40,15 @@ def load_case(instance):
     return etc, reference, solution_path.name
 
 
-def run_suite(instances, output_dir, max_iterations, tabu_tenure):
-    """Run the three methods serially and save the suite comparison and details."""
+def run_cases(cases, output_dir, max_iterations, tabu_tenure):
+    """Compare the methods on loaded cases, export their metrics, and return the results."""
     summary_rows, assignment_rows, load_rows, convergence_rows = [], [], [], []
     rpd_by_algorithm = {algorithm: [] for algorithm in ALGORITHMS}
+    results_by_instance = {}
 
-    for instance in instances:
-        etc, reference, reference_file = load_case(instance)
-        initial = min_min(etc)
-        local = critical_machine_local_search(etc, initial.assignment, max_iterations)
-        tabu = tabu_search(etc, initial.assignment, max_iterations, tabu_tenure)
+    for instance, etc, reference, reference_file in cases:
+        initial, local, tabu = run_comparison(etc, max_iterations, tabu_tenure)
+        results_by_instance[instance] = (initial, local, tabu)
         schedules = (initial, local.schedule, tabu.schedule)
         initial_makespan = round(initial.makespan, 2)
         task_count, machine_count = etc.shape
@@ -64,7 +63,9 @@ def run_suite(instances, output_dir, max_iterations, tabu_tenure):
             if makespan > initial_makespan:
                 raise RuntimeError(f"{algorithm} returned a worse schedule for {instance}.")
             rpd = 100 * (makespan - reference) / reference
-            improvement = 100 * (initial_makespan - makespan) / initial_makespan
+            improvement = None
+            if initial_makespan:
+                improvement = 100 * (initial_makespan - makespan) / initial_makespan
             rpd_by_algorithm[algorithm].append(rpd)
             case_makespans.append(makespan)
             if search is None:
@@ -115,7 +116,14 @@ def run_suite(instances, output_dir, max_iterations, tabu_tenure):
     write_csv(output_dir / "convergence.csv", (
         "instance", "algorithm", "accepted_step", "current_makespan", "best_makespan",
     ), convergence_rows)
-    plot_suite_rpd(output_dir / "rpd_comparison.png", instances, rpd_by_algorithm)
+    plot_suite_rpd(output_dir / "rpd_comparison.png", tuple(results_by_instance), rpd_by_algorithm)
+    return results_by_instance
+
+
+def run_suite(instances, output_dir, max_iterations, tabu_tenure):
+    """Load the selected suite cases and run the three methods on each."""
+    cases = ((instance, *load_case(instance)) for instance in instances)
+    run_cases(cases, output_dir, max_iterations, tabu_tenure)
 
 
 def main():

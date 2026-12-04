@@ -1,4 +1,4 @@
-"""Run Min-Min followed by one of the two search methods."""
+"""Run Min-Min followed by either or both search methods."""
 
 from local_search import DEFAULT_MAX_ITERATIONS, critical_machine_local_search
 from min_min import min_min
@@ -19,3 +19,13 @@ def run_tabu_hybrid(
     initial = min_min(etc)
     search = tabu_search(etc, initial.assignment, max_iterations, tabu_tenure)
     return initial, search
+
+
+def run_comparison(
+    etc, max_iterations=DEFAULT_MAX_ITERATIONS, tabu_tenure=DEFAULT_TABU_TENURE
+):
+    """Return Min-Min and both search results built from its assignment."""
+    initial = min_min(etc)
+    local = critical_machine_local_search(etc, initial.assignment, max_iterations)
+    tabu = tabu_search(etc, initial.assignment, max_iterations, tabu_tenure)
+    return initial, local, tabu

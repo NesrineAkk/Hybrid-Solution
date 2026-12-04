@@ -17,6 +17,7 @@ Hybrid_HCSP/
 ├── visualization.py
 ├── main.py
 ├── batch_experiment.py
+├── results_comparison/
 ├── results/
 ├── results_tabu/
 ├── results_suite/
@@ -38,12 +39,15 @@ python -B -m unittest -v
 python -B main.py
 ```
 
-`python -B main.py` runs Min-Min with critical-machine local search and writes to `results/`. Use `--search tabu` to run Min-Min with Tabu Search and write to `results_tabu/`. `--tabu-tenure` controls how many sweeps a return assignment stays tabu and defaults to 7.
+`python -B main.py` runs all three methods on `B.u_c_lolo`. It runs Min-Min once, then runs critical-machine local search and Tabu Search serially from that same assignment. The command prints the comparison and saves the combined files to `results_comparison/`. `--search all` selects the same mode explicitly.
+
+Use `--search local` to run Min-Min with critical-machine local search and write to `results/`. Use `--search tabu` to run Min-Min with Tabu Search and write to `results_tabu/`. The earlier command `python -B run_experiment.py` defaults to local search. `--tabu-tenure` controls how many sweeps a return assignment stays tabu and defaults to 7.
 
 `--max-iterations` defaults to 1,000 sweeps for either search. A limit of zero reports the Min-Min schedule unchanged. Use `--output-dir` for a different destination and `--instance` to point to another copy of the original benchmark file.
 
 ```powershell
 python -B main.py --max-iterations 20 --output-dir results_limit20
+python -B main.py --search local
 python -B main.py --search tabu
 python -B main.py --search tabu --tabu-tenure 5 --max-iterations 100 --output-dir results_tabu_100
 ```
@@ -74,8 +78,6 @@ The default `results_suite/` output includes `summary.csv` with metrics for each
 
 ## How the searches work
 
-Both modes use Min-Min to build the initial assignment and then run the selected search.
-
 - **Min-Min** starts with zero loads. For each remaining task, it computes `ECT[i, j] = load[j] + ETC[i, j]` and finds the machine that finishes it earliest. It commits the earliest of those task-machine pairs and updates that machine's load. Ties use the lowest machine index for a task and the lowest task index among equal earliest finishes.
 - **Critical-machine local search** starts from the Min-Min assignment. Each sweep chooses the lowest-index machine with the maximum load. For every other machine, it considers moving each critical-machine task there and swapping each critical-machine task with each task already there. It accepts the candidate with the smallest strictly lower makespan. Repeated sweeps stop when there is no improvement or the sweep limit is reached. Equal candidate scores keep the first candidate in machine order, with Moves checked before Swaps for each destination and task indices considered in ascending order.
 - **Tabu Search** uses the same critical-machine Moves, Swaps, and tie order. It chooses the admissible candidate with the smallest makespan, which can equal or exceed the current makespan. After a Move, returning the moved task to its former machine is tabu for the next `tabu_tenure` sweeps. A Swap makes both return assignments tabu. For example, a return assignment made tabu in sweep 1 with tenure 2 is tabu in sweeps 2 and 3 and eligible again in sweep 4. A candidate that uses any tabu assignment is admissible under aspiration if it strictly improves the best makespan seen so far. The search stops at the sweep limit or when it finds no admissible neighbor. It returns the best schedule seen, which is at least as good as the Min-Min start.
@@ -103,12 +105,15 @@ For a Move of task `i` from source `s` to destination `d`, the two new loads are
 | `tabu_search.py` | `tabu_search` | Updates tabu status after each accepted operation and returns the best schedule and both histories as a `TabuSearchResult`. |
 | `hybrid.py` | `run_hybrid` | Runs Min-Min and then local search, returning the initial `Schedule` and `LocalSearchResult`. |
 | `hybrid.py` | `run_tabu_hybrid` | Runs Min-Min and then Tabu Search, returning the initial `Schedule` and `TabuSearchResult`. |
+| `hybrid.py` | `run_comparison` | Runs Min-Min once and returns the initial schedule and the two search results from that starting assignment. |
 | `visualization.py` | `write_csv` | Writes a header and data rows to a CSV file. |
 | `visualization.py` | `export_results` | Computes the reference deviations and the improvement, then exports the metrics and schedules. |
 | `visualization.py` | `plot_results` | Saves the makespan comparison, machine load comparison, and convergence chart. |
+| `visualization.py` | `plot_comparison` | Plots the makespans, machine loads, and search trajectories for the combined comparison. |
 | `visualization.py` | `plot_suite_rpd` | Plots RPD for each of the three methods across the selected benchmarks. |
 | `main.py` | `main` | Parses the command-line options, loads the benchmark, and runs the hybrid and output functions. |
 | `batch_experiment.py` | `load_case` | Loads one ETC matrix and computes the reference makespan from its published assignment. |
+| `batch_experiment.py` | `run_cases` | Runs and exports the three-method comparison for the supplied cases. |
 | `batch_experiment.py` | `run_suite` | Runs both searches from the same Min-Min start for each selected instance and exports their results. |
 | `batch_experiment.py` | `main` | Parses the batch options and starts the suite run. |
 
@@ -124,10 +129,11 @@ For `[[5, 11, 5], [12, 12, 3], [4, 7, 12]]`, Min-Min gives assignment `[2, 2, 0]
 
 | File | Contents |
 | --- | --- |
-| `summary.csv` | Makespan, runtime, RPD, improvement, operation counts, sweeps, and stopping condition. Tabu runs also include `tabu_tenure`. |
-| `assignments.csv` | The machine assigned to each task in both schedules. |
-| `machine_loads.csv` and `machine_loads.png` | Per-machine loads for both schedules. |
-| `convergence.csv` and `convergence.png` | Min-Min makespan at step 0 followed by the makespan after each accepted operation. Tabu runs report `current_makespan` and `best_makespan` at each `accepted_step` and plot both series. |
-| `makespan.png` | Min-Min and Hybrid makespans with the HCSP reference marked. |
+| `summary.csv` | Makespan, runtime, RPD, improvement, operation counts, sweeps, and stopping condition. The combined comparison gives one row for each of the three methods and records `tabu_tenure` for Tabu Search. |
+| `assignments.csv` | The machine assigned to each task in each reported schedule. |
+| `machine_loads.csv` and `machine_loads.png` | Per-machine loads for the reported schedules. |
+| `convergence.csv` and `convergence.png` | Min-Min makespan at step 0 followed by the makespan after each accepted operation. The combined comparison identifies each search, and Tabu Search reports the current and best-so-far makespans. |
+| `makespan.png` | Makespans for the reported schedules with the HCSP reference marked. |
+| `rpd_comparison.png` | RPD of the three methods in the combined comparison. |
 
-`RPD = 100 × (makespan − reference) / reference`. `Improvement = 100 × (Min-Min makespan − Hybrid makespan) / Min-Min makespan`. The Hybrid runtime includes both phases, and `local_search_runtime_seconds` shows the second phase on its own. Timings are wall-clock measurements of the algorithms and exclude benchmark loading, CSV export, and plotting. The iteration count includes the final unsuccessful sweep when local search reports `no_improving_neighbor` or Tabu Search reports `no_admissible_neighbor`. Tabu operation counts cover every accepted step, and its exported assignment, loads, and makespan describe the best schedule found.
+`RPD = 100 × (makespan − reference) / reference`. `Improvement = 100 × (Min-Min makespan − Hybrid makespan) / Min-Min makespan`. The total runtime for each hybrid includes Min-Min and its search phase. `search_runtime_seconds` in combined results and `local_search_runtime_seconds` in single-hybrid results show the second phase on its own. Timings are wall-clock measurements of the algorithms and exclude benchmark loading, CSV export, and plotting. The iteration count includes the final unsuccessful sweep when local search reports `no_improving_neighbor` or Tabu Search reports `no_admissible_neighbor`. Tabu operation counts cover every accepted step, and its exported assignment, loads, and makespan describe the best schedule found.

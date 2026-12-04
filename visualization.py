@@ -15,6 +15,7 @@ from matplotlib.ticker import MaxNLocator
 REFERENCE_MAKESPAN = 2085.0
 MIN_MIN_COLOR = "#496780"
 HYBRID_COLOR = "#00796b"
+TABU_COLOR = "#ae5a23"
 
 
 def write_csv(path, header, rows):
@@ -126,11 +127,58 @@ def plot_results(output_dir, initial, search):
     plt.close(figure)
 
 
+def plot_comparison(output_dir, initial, local, tabu):
+    """Plot makespan, machine loads, and convergence for the shared-start comparison."""
+    schedules = (initial, local.schedule, tabu.schedule)
+    colors = (MIN_MIN_COLOR, HYBRID_COLOR, TABU_COLOR)
+    labels = ("Min-Min", "Min-Min + Local Search", "Min-Min + Tabu Search")
+
+    figure, ax = plt.subplots(figsize=(7.5, 4.5), layout="constrained")
+    bars = ax.bar(labels, [schedule.makespan for schedule in schedules], color=colors, width=0.55)
+    ax.bar_label(bars, fmt="%.2f", padding=4)
+    ax.axhline(
+        REFERENCE_MAKESPAN, color="#80572a", linestyle="--",
+        label=f"HCSP reference ({REFERENCE_MAKESPAN:g})",
+    )
+    ax.set_ylim(0, max(initial.makespan, REFERENCE_MAKESPAN) * 1.16)
+    ax.set(title="Makespan on B.u_c_lolo", ylabel="Makespan (ETC units)")
+    ax.legend(loc="upper center")
+    figure.savefig(output_dir / "makespan.png", dpi=160)
+    plt.close(figure)
+
+    figure, ax = plt.subplots(figsize=(12, 4.5), layout="constrained")
+    machines = np.arange(initial.loads.size)
+    for offset, schedule, color, label in zip((-0.26, 0, 0.26), schedules, colors, labels):
+        ax.bar(machines + offset, schedule.loads, width=0.26, label=label, color=color)
+    ax.set(
+        title="Machine loads by scheduling method", xlabel="Machine index",
+        ylabel="Load (ETC units)", xticks=machines,
+    )
+    ax.legend()
+    figure.savefig(output_dir / "machine_loads.png", dpi=160)
+    plt.close(figure)
+
+    figure, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
+    ax.step(
+        range(len(local.history)), local.history, where="post", color=HYBRID_COLOR,
+        label="Local Search", marker="o", markersize=2,
+    )
+    tabu_steps = range(len(tabu.history))
+    ax.plot(tabu_steps, tabu.history, color=MIN_MIN_COLOR, alpha=0.55, label="Tabu Search current")
+    ax.step(tabu_steps, tabu.best_history, where="post", color=TABU_COLOR, label="Tabu Search best")
+    ax.set(title="Search convergence", xlabel="Accepted search steps", ylabel="Makespan (ETC units)")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.grid(axis="y", alpha=0.3)
+    ax.legend()
+    figure.savefig(output_dir / "convergence.png", dpi=160)
+    plt.close(figure)
+
+
 def plot_suite_rpd(path, instances, rpd_by_algorithm):
     """Compare the percentage deviations from the case-specific references."""
     figure, ax = plt.subplots(figsize=(10, max(3.5, len(instances) * 0.36 + 1.7)), layout="constrained")
     positions = np.arange(len(instances))
-    colors = (MIN_MIN_COLOR, HYBRID_COLOR, "#ae5a23")
+    colors = (MIN_MIN_COLOR, HYBRID_COLOR, TABU_COLOR)
     for index, (algorithm, deviations) in enumerate(rpd_by_algorithm.items()):
         ax.barh(positions + 0.24 * (index - 1), deviations, height=0.22,
                 color=colors[index], label=algorithm)

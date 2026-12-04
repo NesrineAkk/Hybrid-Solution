@@ -26,4 +26,4 @@ __all__ = [
 
 
 if __name__ == "__main__":
-    main()
+    main(default_search="local")

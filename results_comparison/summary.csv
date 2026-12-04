@@ -1,0 +1,4 @@
+instance,tasks,machines,algorithm,makespan,reference_makespan,rpd_percent,improvement_percent,runtime_seconds,search_runtime_seconds,accepted_moves,accepted_swaps,search_iterations,stop_reason,iteration_limit,tabu_tenure,reference_solution
+B.u_c_lolo,1024,32,Min-Min,2386.28,2085.0,14.449880095923271,0.0,0.10016650008037686,0,0,0,0,,,,"B.u_c_lolo_CPR_2085,0.sol"
+B.u_c_lolo,1024,32,Min-Min + Local Search,2305.86,2085.0,10.592805755395691,3.3700990663291845,0.29489949997514486,0.194732999894768,27,18,46,no_improving_neighbor,1000,,"B.u_c_lolo_CPR_2085,0.sol"
+B.u_c_lolo,1024,32,Min-Min + Tabu Search,2267.69,2085.0,8.762110311750604,4.969659889032307,12.165223899995908,12.065057399915531,634,366,1000,iteration_limit,1000,7,"B.u_c_lolo_CPR_2085,0.sol"
