@@ -13,17 +13,23 @@ Hybrid_HCSP/
 ├── min_min.py
 ├── local_search.py
 ├── tabu_search.py
+├── search_measurement.py
 ├── hybrid.py
 ├── visualization.py
 ├── main.py
 ├── batch_experiment.py
+├── run_hcsp_study.py
+├── study_experiments.py
+├── study_analysis.py
 ├── docs/
 ├── results_comparison/
 ├── results/
 ├── results_tabu/
 ├── results_suite/
+├── results_study/
 ├── test_scheduling.py
 ├── test_tabu_search.py
+├── test_search_measurement.py
 ├── requirements.txt
 └── README.md
 ```
@@ -81,6 +87,78 @@ The default `results_suite/` output includes `summary.csv` with metrics for each
 
 - Compare all 24 instances by makespan, RPD, runtime, and search effort. [Benchmark comparison PDF](docs/HCSP_24_Instance_Report.pdf) · [LaTeX source](docs/HCSP_24_Instance_Report.tex)
 - Follow the implementation, worked examples, and complete source listings. [Code guide PDF](docs/HCSP_Code_Guide.pdf) · [LaTeX source](docs/HCSP_Code_Guide.tex)
+
+## Search behavior and budget study
+
+The tuning split and selection rule were fixed before running the new parameter grid. The six tuning cases are `A.u_c_hihi`, `B.u_c_lolo`, `A.u_i_hilo`, `B.u_i_lohi`, `A.u_s_lohi`, and `B.u_s_hilo`. This gives one Ali and one Braun case for each consistency type, covers all four task/machine heterogeneity combinations, and includes the original `B.u_c_lolo` case. The remaining eighteen cases form the held-out comparison set. The original `results_suite/` outputs describe the earlier 7-tenure, 1,000-sweep experiment.
+
+Tuning tests tenures 3, 5, 7, 10, 15, and 20 with sweep limits 100, 250, 500, 1,000, and 2,000. A configuration is eligible when its mean tuning RPD is within **0.50 percentage points** of the lowest grid mean. Among eligible configurations, selection minimizes median evaluated neighbors, then median search time, then sweep limit, then tenure. The half-point margin is a practical tolerance chosen before tuning; the candidate count is a deterministic measure of search work. Held-out outcomes play no role in the selection.
+
+The grid selected **tenure 20 and 2,000 sweeps**. This setting had mean tuning RPD of **5.941%** and a median of **165,065,210** evaluations. The minimum mean RPD was 5.928% at tenure 10 and 2,000 sweeps. That setting evaluated a median of 170,962,411 candidates. The former tenure 7 and 1,000 sweeps used a median of 87,019,952 evaluations for 7.534% mean tuning RPD. Every 1,000-sweep setting was outside the prescribed quality tolerance, so the trade-off favors the longer search for this study. The ordinary `main.py` experiment retains its original settings.
+
+### Reproduce the study
+
+```powershell
+python -B -m unittest -v
+python -B run_hcsp_study.py --stage tune
+python -B run_hcsp_study.py --stage evaluate --repeats 2
+python -B run_hcsp_study.py --stage analyze
+```
+
+`--stage all` runs these study stages in order. Use `--output-dir PATH` to keep a separate run, and use `--time-budgets` or `--evaluation-budgets` to change the resource ceilings before evaluation. The tuning stage saves the selected setting in `study_config.json`, which the evaluation stage reads. The 180 sensitivity rows are deterministic prefixes of 36 runs with the maximum sweep limit. Each timing repetition rebuilds one Min-Min start for both searches. Timing varies with machine and system load, while deterministic quality and evaluation counts can be compared across repetitions.
+
+### Comparison protocols
+
+| Protocol | Design |
+| --- | --- |
+| A · Natural stopping | Both searches start at the same Min-Min assignment. Each uses the selected sweep cap. Local Search can stop at a local optimum, and Tabu Search may stop when its tabu policy leaves no admissible candidate. The study reports all 24 cases descriptively and the 18 held-out cases separately. |
+| B · Equal search time | Held-out runs have deadlines of 0.5, 1, 2, 5, and 10 seconds, excluding Min-Min. The shorter deadlines are sampled from each independent trajectory at the longest deadline. A prefix returns the best accepted state available by its deadline. A smaller deadline records work at its last completed sweep, and the actual longest run records any counted work from its interrupted sweep. A natural early stop returns its observed runtime and final state. |
+| C · Equal candidate evaluations | Held-out cases share ceilings of 1, 5, 10, and 25 million scored neighbors, plus a case-specific ceiling equal to Local Search's work in protocol A. A sweep starts only if its entire Move and Swap neighborhood fits. The recorded work can be below the ceiling, and an early natural stop is valid. |
+
+B and C use resource-only ceilings instead of the sweep cap from A. The runner reuses a trajectory prefix when it spans the requested deterministic search budget. A timed search checks its deadline between destination batches and again at acceptance. A destination batch or final return can take the observed wall time slightly past the deadline, while the incumbent excludes an edit completed after it. No restarts are used. Runtime samples exclude detailed signature collection and sorting. The detailed passes and their sorting times are reported separately.
+
+### Correctness and behavior checks
+
+Both searches copy the shared Min-Min assignment. The common candidate scorer calculates new makespans from the two changed machine loads and the largest untouched load. For tied maximum loads, the smallest-index critical machine is selected. An untouched equally loaded machine still caps the candidate score. A strictly improving two-machine edit would have to reduce all tied maximum loads, so two tied critical machines must participate in the same edit and three or more ties cannot be resolved in one strict step. Tabu Search can accept a plateau step while keeping its earlier incumbent.
+
+The tests check candidate scores and committed loads against full load recomputation. The study also rebuilds the loads from returned assignments at the ETC file's hundredth-unit precision. The original searches keep their established Move, Swap, aspiration, tie-breaking, and incumbent policies. The new controls provide optional measurement, a timed cutoff that discards a late edit, and a whole-sweep evaluation ceiling.
+
+Each scored Move or Swap counts as an evaluation, including a candidate later rejected by Tabu memory. Signature tracking uses reproducible 64-bit fingerprints updated by XOR of the changed task/machine terms. Candidate fingerprints are counted across all sweeps. A repeated evaluation is a candidate seen in an earlier score, while a repeated acceptance is a state already visited, including the initial assignment. The fingerprint seed affects bookkeeping only. Collisions are possible, and the study treats these counts as fingerprint-based estimates. A tabu rejection is a forbidden candidate that failed aspiration. An aspiration activation is a forbidden candidate admitted by the global-incumbent threshold, whether or not it wins the sweep.
+
+Strictly improving Local Search cannot return to the same accepted state because that state has the same objective each time. It can still score the same rejected candidate in different sweeps. Tabu's short-term memory discourages immediate reversals and can still permit longer cycles. Its incumbent history is distinct from the trajectory of accepted scores. The escape analysis records the first time Tabu beats a naturally terminated Local Search objective and the equal or worsening steps preceding that crossing.
+
+### Study outputs and interpretation
+
+| Output under `results_study/` | What it records |
+| --- | --- |
+| `final_benchmark.csv`, `runtime_repetitions.csv` | Protocol A results and the underlying timing samples. |
+| `parameter_sensitivity.csv`, `parameter_sensitivity_summary.csv` | The 180 tuning observations and 30 configuration summaries. |
+| `equal_runtime.csv`, `equal_evaluations.csv` | Protocol B and C results, requested and consumed budgets, and prefix markers. |
+| `search_behavior.csv`, `convergence.csv` | Search counters and measured trajectories. Hash timing appears separately from algorithm timing. |
+| `statistical_analysis.csv`, `paired_differences.csv`, `local_optimum_escapes.csv` | Normalized statistics, paired outcomes, and trace evidence of crossing local optima. |
+| `machine_loads.csv`, `figures/` | Machine workload data and comparative figures. |
+
+The paired inference uses Local-minus-Tabu RPD differences on the held-out natural-stop comparison. The exact conditional Wilcoxon test omits zero differences and gives tied magnitudes average ranks. Positive rank-biserial effects favor Tabu. The result is exploratory because inference assumes independent pairs and sign symmetry around zero under the null, and this benchmark has structured factors. The paired sign test is reported as a sensitivity check. [Wilcoxon test and conditional inference](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html)
+
+### Measured results
+
+Natural stopping on the 18 held-out instances gave the following results. The runtime column is the median of the per-instance median total runtimes from two repetitions. SD is the sample standard deviation across the 18 instance RPDs.
+
+| Method | Mean RPD | Median RPD | RPD SD | Mean gain over Min-Min | Median total time | Mean evaluated neighbors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Min-Min | 20.06% | 18.54% | 7.19 pp | 0.00% | 0.072 s | 0 |
+| Min-Min + Local Search | 9.71% | 9.01% | 3.36 pp | 8.35% | 0.450 s | 57.33 million |
+| Min-Min + Tabu Search | 5.78% | 5.57% | 1.42 pp | 11.58% | 5.546 s | 156.96 million |
+
+Tabu won **16**, tied **two**, and lost **zero** among the held-out natural-stop comparisons. Across all 24 cases it won 22 and tied two. The held-out mean paired gap was 3.92 percentage points in Tabu's favor. The conditional signed-rank result was W = 0, two-sided p = 0.00003052, and rank-biserial effect = +1.00 across the 16 nonzero pairs. This describes the observed paired direction on the benchmark under the assumptions above.
+
+The budget comparison shows how strongly that result depends on the available search effort. Tabu won eight of 18 cases at 0.5 seconds and 17 of 18 at 10 seconds. It won 11 and tied seven at the common 25-million-neighbor ceiling. With the ceiling matched to each case's natural Local Search effort, Tabu tied 17 and lost one. In these runs most natural-stop gains emerged when Tabu could keep searching past the work used by Local Search. [Budget statistics](results_study/statistical_analysis.csv) · [Budget curves](results_study/figures/equal_budget_quality.png)
+
+On the held-out cases, Local Search scored 74,200 repeated candidates (0.0072% of evaluations), and Tabu Search scored 866,732 (0.0307%). Both had zero repeated accepted states on the 24 natural-stop cases. Tabu's filter rejected 23,665,350 scored candidates and admitted 106,095 otherwise tabu candidates through aspiration on the held-out runs. It accepted 29,474 improving, 4,372 equal, and 2,154 worsening steps there. The separate median fingerprint aggregation time was 0.390 s for Local and 6.524 s for Tabu. These counters show that avoiding an immediate return can coexist with repeatedly **scoring** candidates. [Behavior counts](results_study/search_behavior.csv)
+
+On held-out `A.u_i_lolo`, Local Search stopped at 57.30. Tabu accepted an equal step at 57.30 on sweep 5, reached 57.27 on sweep 6, and eventually reached 51.40. On `A.u_i_hihi`, Tabu's current makespan rose from 5,372,212.00 to 5,381,421.73 on sweep 589. The incumbent held at 5,372,212.00 until sweep 591, when it reached 5,372,094.91 and beat the Local Search stopping result. These trajectories show improvements after non-improving steps under this policy. The necessity of individual steps and the isolated effect of tenure remain untested. [Escape records](results_study/local_optimum_escapes.csv) · [Convergence by sweep, time, and evaluation count](results_study/figures/convergence_A.u_i_lolo.png)
+
+The experiments use synthetic ETC matrices and two established optimization strategies. Local Search can stop at a local optimum. Tabu Search can incur extra computational cost and revisit states. Global optimality and transfer to deployed cloud workloads remain unestablished. Conclusions apply to the measured instances, resource ceilings, and configuration.
 
 ## How the searches work
 

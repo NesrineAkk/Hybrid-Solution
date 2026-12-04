@@ -7,6 +7,7 @@ import numpy as np
 
 from evaluation import Schedule, calculate_machine_loads, calculate_makespan
 from loader import validate_etc
+from search_measurement import make_search_control
 from local_search import (
     DEFAULT_MAX_ITERATIONS,
     LocalSearchResult,
@@ -27,17 +28,22 @@ class TabuSearchResult(LocalSearchResult):
     tabu_tenure: int
 
 
-def find_best_admissible_neighbor(etc, assignment, loads, critical, tabu_until, iteration, incumbent):
+def find_best_admissible_neighbor(
+    etc, assignment, loads, critical, tabu_until, iteration, incumbent, *, control=None,
+):
     """Pick the lowest-scoring neighbor allowed by tabu memory or aspiration."""
     aspiration_cutoff = improvement_threshold(incumbent, assignment.size)
     best_makespan = np.inf
     best = None
 
     for destination, source_tasks, destination_tasks, moves, swaps in critical_neighborhoods(
-        etc, assignment, loads, critical
+        etc, assignment, loads, critical, control=control
     ):
         tabu_moves = tabu_until[source_tasks, destination] >= iteration
-        allowed_moves = np.where(~tabu_moves | (moves < aspiration_cutoff), moves, np.inf)
+        aspirational_moves = moves < aspiration_cutoff
+        if control is not None:
+            control.record_tabu(tabu_moves, aspirational_moves)
+        allowed_moves = np.where(~tabu_moves | aspirational_moves, moves, np.inf)
         move_index = allowed_moves.argmin()
         if allowed_moves[move_index] < best_makespan:
             best_makespan = float(allowed_moves[move_index])
@@ -46,7 +52,10 @@ def find_best_admissible_neighbor(etc, assignment, loads, critical, tabu_until, 
         if swaps.size:
             tabu_returns = tabu_until[destination_tasks, critical] >= iteration
             tabu_swaps = tabu_moves[:, None] | tabu_returns
-            allowed_swaps = np.where(~tabu_swaps | (swaps < aspiration_cutoff), swaps, np.inf)
+            aspirational_swaps = swaps < aspiration_cutoff
+            if control is not None:
+                control.record_tabu(tabu_swaps, aspirational_swaps)
+            allowed_swaps = np.where(~tabu_swaps | aspirational_swaps, swaps, np.inf)
             row, column = np.unravel_index(allowed_swaps.argmin(), swaps.shape)
             if allowed_swaps[row, column] < best_makespan:
                 best_makespan = float(allowed_swaps[row, column])
@@ -56,7 +65,8 @@ def find_best_admissible_neighbor(etc, assignment, loads, critical, tabu_until, 
 
 
 def tabu_search(
-    etc, initial_assignment, max_iterations=DEFAULT_MAX_ITERATIONS, tabu_tenure=DEFAULT_TABU_TENURE
+    etc, initial_assignment, max_iterations=DEFAULT_MAX_ITERATIONS, tabu_tenure=DEFAULT_TABU_TENURE, *,
+    measurement=None, time_limit_seconds=None, evaluation_limit=None,
 ):
     """Explore possibly worse neighbors and return the best schedule visited."""
     etc = validate_etc(etc)
@@ -73,16 +83,29 @@ def tabu_search(
     best_history = history.copy()
     # tabu_until[task, machine] is the last sweep where returning there is tabu.
     tabu_until = np.zeros(etc.shape, dtype=np.int64)
+    control = make_search_control(
+        measurement, time_limit_seconds, evaluation_limit, perf_counter, start,
+        assignment, loads.size, history[0],
+    )
     accepted_moves = accepted_swaps = iterations = 0
     stop_reason = "iteration_limit"
 
-    for iterations in range(1, int(max_iterations) + 1):
+    for sweep in range(1, int(max_iterations) + 1):
         critical = int(loads.argmax())
+        if control is not None:
+            limit = control.sweep_limit(assignment, loads.size, critical)
+            if limit is not None:
+                stop_reason = limit
+                break
+        iterations = sweep
         neighbor = find_best_admissible_neighbor(
-            etc, assignment, loads, critical, tabu_until, iterations, best_history[-1]
+            etc, assignment, loads, critical, tabu_until, sweep, best_history[-1], control=control,
         )
-        if neighbor is None:
-            stop_reason = "no_admissible_neighbor"
+        timed_out = control is not None and control.deadline_reached()
+        if timed_out or neighbor is None:
+            stop_reason = "time_limit" if timed_out else "no_admissible_neighbor"
+            if control is not None:
+                control.reject_sweep(sweep, stop_reason)
             break
 
         destination, task, exchange_task, _ = neighbor
@@ -92,7 +115,13 @@ def tabu_search(
         for machine in (critical, destination):
             loads[machine] = etc[assignment == machine, machine].sum()
         makespan = calculate_makespan(loads)
-        expires = min(iterations + int(tabu_tenure), int(max_iterations))
+        elapsed = control.elapsed() if control is not None and control.has_deadline else None
+        if elapsed is not None and control.deadline_reached(elapsed):
+            # The saved incumbent still describes the best admissible state before the cutoff.
+            stop_reason = "time_limit"
+            control.reject_sweep(sweep, stop_reason)
+            break
+        expires = min(sweep + int(tabu_tenure), int(max_iterations))
         tabu_until[task, critical] = expires
         if exchange_task is None:
             accepted_moves += 1
@@ -106,7 +135,12 @@ def tabu_search(
             best_assignment, best_loads = assignment.copy(), loads.copy()
             best_makespan = makespan
         best_history.append(best_makespan)
+        if control is not None:
+            reason = "iteration_limit" if sweep == max_iterations else None
+            control.accept(sweep, critical, neighbor, makespan, best_makespan, reason, elapsed)
 
+    if control is not None:
+        control.finish()
     schedule = Schedule(best_assignment, best_loads, best_history[-1], perf_counter() - start)
     return TabuSearchResult(
         schedule, accepted_moves, accepted_swaps, iterations, history, stop_reason,

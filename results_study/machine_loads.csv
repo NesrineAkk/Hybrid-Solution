@@ -1,0 +1,2305 @@
+instance,split,algorithm,tabu_tenure,iteration_limit,machine,load
+A.u_c_hihi,tuning,Min-Min,,,0,21465670.64
+A.u_c_hihi,tuning,Min-Min,,,1,22508062.4
+A.u_c_hihi,tuning,Min-Min,,,2,21361575.85
+A.u_c_hihi,tuning,Min-Min,,,3,21541128.84
+A.u_c_hihi,tuning,Min-Min,,,4,20407274.6
+A.u_c_hihi,tuning,Min-Min,,,5,19621816.9
+A.u_c_hihi,tuning,Min-Min,,,6,19409861.02
+A.u_c_hihi,tuning,Min-Min,,,7,19662928.37
+A.u_c_hihi,tuning,Min-Min,,,8,19870638.64
+A.u_c_hihi,tuning,Min-Min,,,9,19924627.34
+A.u_c_hihi,tuning,Min-Min,,,10,19628712.35
+A.u_c_hihi,tuning,Min-Min,,,11,20959820.86
+A.u_c_hihi,tuning,Min-Min,,,12,20007710.84
+A.u_c_hihi,tuning,Min-Min,,,13,20264736.24
+A.u_c_hihi,tuning,Min-Min,,,14,20743796.85
+A.u_c_hihi,tuning,Min-Min,,,15,21742635.2
+A.u_c_hihi,tuning,Min-Min,,,16,19549356.91
+A.u_c_hihi,tuning,Min-Min,,,17,18450538.29
+A.u_c_hihi,tuning,Min-Min,,,18,16599400.91
+A.u_c_hihi,tuning,Min-Min,,,19,19847580.78
+A.u_c_hihi,tuning,Min-Min,,,20,17255174.79
+A.u_c_hihi,tuning,Min-Min,,,21,19303638.5
+A.u_c_hihi,tuning,Min-Min,,,22,16221515.24
+A.u_c_hihi,tuning,Min-Min,,,23,18083934.06
+A.u_c_hihi,tuning,Min-Min,,,24,20734884.93
+A.u_c_hihi,tuning,Min-Min,,,25,16543444.25
+A.u_c_hihi,tuning,Min-Min,,,26,18276817.69
+A.u_c_hihi,tuning,Min-Min,,,27,20680687.44
+A.u_c_hihi,tuning,Min-Min,,,28,15016116.12
+A.u_c_hihi,tuning,Min-Min,,,29,15902843.0
+A.u_c_hihi,tuning,Min-Min,,,30,17249065.0
+A.u_c_hihi,tuning,Min-Min,,,31,19807837.12
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,0,20789356.82
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,1,20790122.45
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,2,20788330.01
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,3,20785886.66
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,4,20785703.02
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,5,20788573.76
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,6,20790066.87
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,7,20781222.88
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,8,20783321.64
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,9,20789830.76
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,10,20787996.0
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,11,20787240.04
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,12,20781873.69
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,13,20782777.81
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,14,20720495.03
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,15,20776825.56
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,16,20763379.11
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,17,20784853.22
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,18,20774714.08
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,19,20764626.4
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,20,20772988.95
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,21,20789966.41
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,22,20729639.21
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,23,20665492.84
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,24,20719305.43
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,25,20772274.55
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,26,20746251.94
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,27,20774145.74
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,28,20782958.75
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,29,20733904.75
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,30,20773202.69
+A.u_c_hihi,tuning,Min-Min + Local Search,,2000,31,20337675.06
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,0,20769674.71
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,1,20768118.32
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,2,20769225.83
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,3,20768217.69
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,4,20768000.81
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,5,20764307.25
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,6,20760020.24
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,7,20767705.92
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,8,20765750.5
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,9,20767550.55
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,10,20767024.5
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,11,20758850.81
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,12,20762971.04
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,13,20758535.66
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,14,20769655.48
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,15,20759495.0
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,16,20642016.58
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,17,20762541.12
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,18,20683783.78
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,19,20764626.4
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,20,20768160.26
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,21,20745696.28
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,22,20729639.21
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,23,20665492.84
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,24,20719305.43
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,25,20686465.65
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,26,20746251.94
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,27,20749317.12
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,28,20754939.73
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,29,20740069.38
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,30,20686796.32
+A.u_c_hihi,tuning,Min-Min + Tabu Search,20,2000,31,20654704.34
+A.u_c_hilo,held_out,Min-Min,,,0,2159968.63
+A.u_c_hilo,held_out,Min-Min,,,1,2255966.0
+A.u_c_hilo,held_out,Min-Min,,,2,2089500.85
+A.u_c_hilo,held_out,Min-Min,,,3,2214878.38
+A.u_c_hilo,held_out,Min-Min,,,4,2127231.71
+A.u_c_hilo,held_out,Min-Min,,,5,1998969.81
+A.u_c_hilo,held_out,Min-Min,,,6,2191033.43
+A.u_c_hilo,held_out,Min-Min,,,7,2055502.71
+A.u_c_hilo,held_out,Min-Min,,,8,2130429.69
+A.u_c_hilo,held_out,Min-Min,,,9,1896804.5
+A.u_c_hilo,held_out,Min-Min,,,10,1892866.57
+A.u_c_hilo,held_out,Min-Min,,,11,2122218.48
+A.u_c_hilo,held_out,Min-Min,,,12,1961970.48
+A.u_c_hilo,held_out,Min-Min,,,13,1770975.98
+A.u_c_hilo,held_out,Min-Min,,,14,2003697.98
+A.u_c_hilo,held_out,Min-Min,,,15,2099162.19
+A.u_c_hilo,held_out,Min-Min,,,16,2105797.06
+A.u_c_hilo,held_out,Min-Min,,,17,1888025.92
+A.u_c_hilo,held_out,Min-Min,,,18,1746045.62
+A.u_c_hilo,held_out,Min-Min,,,19,1921557.52
+A.u_c_hilo,held_out,Min-Min,,,20,1668376.77
+A.u_c_hilo,held_out,Min-Min,,,21,1993348.31
+A.u_c_hilo,held_out,Min-Min,,,22,1574418.05
+A.u_c_hilo,held_out,Min-Min,,,23,1787223.4
+A.u_c_hilo,held_out,Min-Min,,,24,2172004.29
+A.u_c_hilo,held_out,Min-Min,,,25,1664928.94
+A.u_c_hilo,held_out,Min-Min,,,26,1865682.73
+A.u_c_hilo,held_out,Min-Min,,,27,1949402.27
+A.u_c_hilo,held_out,Min-Min,,,28,1528184.83
+A.u_c_hilo,held_out,Min-Min,,,29,1604902.52
+A.u_c_hilo,held_out,Min-Min,,,30,1786751.51
+A.u_c_hilo,held_out,Min-Min,,,31,2188042.35
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,0,2117535.58
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,1,2117550.63
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,2,2117554.89
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,3,2117371.13
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,4,2117293.52
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,5,2116963.11
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,6,2117279.39
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,7,2117442.74
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,8,2115283.4
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,9,2115955.4
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,10,2115860.78
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,11,2117029.08
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,12,2117279.49
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,13,2117470.6
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,14,2114856.64
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,15,2115936.52
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,16,2116956.14
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,17,2113926.24
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,18,2116325.2
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,19,2110893.8
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,20,2111808.92
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,21,2117486.86
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,22,2115223.07
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,23,2112461.27
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,24,2099317.68
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,25,2112201.36
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,26,2070283.54
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,27,1949402.27
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,28,1528184.83
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,29,1604902.52
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,30,1786751.51
+A.u_c_hilo,held_out,Min-Min + Local Search,,2000,31,1685657.54
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,0,2117535.58
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,1,2117550.63
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,2,2117554.89
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,3,2117371.13
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,4,2117293.52
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,5,2116963.11
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,6,2117279.39
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,7,2117442.74
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,8,2115283.4
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,9,2115955.4
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,10,2115860.78
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,11,2117029.08
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,12,2117279.49
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,13,2117470.6
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,14,2114856.64
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,15,2115936.52
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,16,2116956.14
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,17,2113926.24
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,18,2116325.2
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,19,2110893.8
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,20,2111808.92
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,21,2117486.86
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,22,2115223.07
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,23,2112461.27
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,24,2099317.68
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,25,2112201.36
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,26,2070283.54
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,27,1949402.27
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,28,1528184.83
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,29,1604902.52
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,30,1786751.51
+A.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,31,1685657.54
+A.u_c_lohi,held_out,Min-Min,,,0,2084.71
+A.u_c_lohi,held_out,Min-Min,,,1,2083.12
+A.u_c_lohi,held_out,Min-Min,,,2,2154.95
+A.u_c_lohi,held_out,Min-Min,,,3,2033.43
+A.u_c_lohi,held_out,Min-Min,,,4,1951.27
+A.u_c_lohi,held_out,Min-Min,,,5,2060.5
+A.u_c_lohi,held_out,Min-Min,,,6,1845.74
+A.u_c_lohi,held_out,Min-Min,,,7,2112.56
+A.u_c_lohi,held_out,Min-Min,,,8,1897.81
+A.u_c_lohi,held_out,Min-Min,,,9,1794.94
+A.u_c_lohi,held_out,Min-Min,,,10,1869.64
+A.u_c_lohi,held_out,Min-Min,,,11,1807.77
+A.u_c_lohi,held_out,Min-Min,,,12,1906.93
+A.u_c_lohi,held_out,Min-Min,,,13,2054.04
+A.u_c_lohi,held_out,Min-Min,,,14,1741.52
+A.u_c_lohi,held_out,Min-Min,,,15,1674.61
+A.u_c_lohi,held_out,Min-Min,,,16,2006.22
+A.u_c_lohi,held_out,Min-Min,,,17,1852.27
+A.u_c_lohi,held_out,Min-Min,,,18,1635.62
+A.u_c_lohi,held_out,Min-Min,,,19,1967.16
+A.u_c_lohi,held_out,Min-Min,,,20,1702.78
+A.u_c_lohi,held_out,Min-Min,,,21,1827.36
+A.u_c_lohi,held_out,Min-Min,,,22,1561.45
+A.u_c_lohi,held_out,Min-Min,,,23,1800.04
+A.u_c_lohi,held_out,Min-Min,,,24,1454.63
+A.u_c_lohi,held_out,Min-Min,,,25,1672.69
+A.u_c_lohi,held_out,Min-Min,,,26,1825.5
+A.u_c_lohi,held_out,Min-Min,,,27,1369.51
+A.u_c_lohi,held_out,Min-Min,,,28,1527.02
+A.u_c_lohi,held_out,Min-Min,,,29,1615.4
+A.u_c_lohi,held_out,Min-Min,,,30,2037.04
+A.u_c_lohi,held_out,Min-Min,,,31,1333.16
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,0,2096.32
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,1,2096.24
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,2,2096.32
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,3,2082.26
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,4,1951.27
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,5,2060.5
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,6,1845.74
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,7,2089.38
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,8,1897.81
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,9,1794.94
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,10,1869.64
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,11,1807.77
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,12,1906.93
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,13,2054.04
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,14,1741.52
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,15,1674.61
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,16,2006.22
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,17,1852.27
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,18,1635.62
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,19,1967.16
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,20,1702.78
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,21,1827.36
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,22,1561.45
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,23,1800.04
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,24,1454.63
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,25,1672.69
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,26,1825.5
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,27,1369.51
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,28,1527.02
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,29,1615.4
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,30,2037.04
+A.u_c_lohi,held_out,Min-Min + Local Search,,2000,31,1333.16
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,0,2017.01
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,1,2016.84
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,2,2016.63
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,3,2017.0
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,4,2015.1
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,5,2016.1
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,6,2016.74
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,7,2015.0
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,8,2016.79
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,9,2016.28
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,10,2016.61
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,11,2016.56
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,12,2015.19
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,13,2016.69
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,14,2013.09
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,15,2015.02
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,16,2016.86
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,17,2015.85
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,18,2009.27
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,19,2014.38
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,20,2010.53
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,21,2009.28
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,22,2016.16
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,23,1989.95
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,24,1936.9
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,25,1672.69
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,26,1825.5
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,27,1369.51
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,28,1527.02
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,29,1615.4
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,30,1673.19
+A.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,31,1333.16
+A.u_c_lolo,held_out,Min-Min,,,0,216.65
+A.u_c_lolo,held_out,Min-Min,,,1,218.52
+A.u_c_lolo,held_out,Min-Min,,,2,221.42
+A.u_c_lolo,held_out,Min-Min,,,3,215.76
+A.u_c_lolo,held_out,Min-Min,,,4,208.9
+A.u_c_lolo,held_out,Min-Min,,,5,204.6
+A.u_c_lolo,held_out,Min-Min,,,6,201.47
+A.u_c_lolo,held_out,Min-Min,,,7,216.27
+A.u_c_lolo,held_out,Min-Min,,,8,213.22
+A.u_c_lolo,held_out,Min-Min,,,9,198.54
+A.u_c_lolo,held_out,Min-Min,,,10,202.05
+A.u_c_lolo,held_out,Min-Min,,,11,207.48
+A.u_c_lolo,held_out,Min-Min,,,12,200.04
+A.u_c_lolo,held_out,Min-Min,,,13,217.49
+A.u_c_lolo,held_out,Min-Min,,,14,212.27
+A.u_c_lolo,held_out,Min-Min,,,15,206.49
+A.u_c_lolo,held_out,Min-Min,,,16,201.3
+A.u_c_lolo,held_out,Min-Min,,,17,194.28
+A.u_c_lolo,held_out,Min-Min,,,18,225.87
+A.u_c_lolo,held_out,Min-Min,,,19,194.67
+A.u_c_lolo,held_out,Min-Min,,,20,178.48
+A.u_c_lolo,held_out,Min-Min,,,21,203.75
+A.u_c_lolo,held_out,Min-Min,,,22,167.63
+A.u_c_lolo,held_out,Min-Min,,,23,183.64
+A.u_c_lolo,held_out,Min-Min,,,24,200.61
+A.u_c_lolo,held_out,Min-Min,,,25,165.23
+A.u_c_lolo,held_out,Min-Min,,,26,182.98
+A.u_c_lolo,held_out,Min-Min,,,27,192.4
+A.u_c_lolo,held_out,Min-Min,,,28,151.85
+A.u_c_lolo,held_out,Min-Min,,,29,166.4
+A.u_c_lolo,held_out,Min-Min,,,30,172.83
+A.u_c_lolo,held_out,Min-Min,,,31,188.48
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,0,217.72
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,1,217.76
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,2,217.75
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,3,217.76
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,4,217.33
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,5,204.6
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,6,201.47
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,7,216.27
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,8,213.22
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,9,198.54
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,10,202.05
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,11,207.48
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,12,200.04
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,13,217.49
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,14,212.27
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,15,206.49
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,16,201.3
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,17,194.28
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,18,211.12
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,19,194.67
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,20,178.48
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,21,203.75
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,22,167.63
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,23,183.64
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,24,200.61
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,25,165.23
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,26,182.98
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,27,192.4
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,28,151.85
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,29,166.4
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,30,172.83
+A.u_c_lolo,held_out,Min-Min + Local Search,,2000,31,188.48
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,0,212.15
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,1,212.18
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,2,211.91
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,3,212.2
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,4,212.19
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,5,211.96
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,6,211.91
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,7,212.14
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,8,211.69
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,9,212.05
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,10,211.17
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,11,212.17
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,12,210.72
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,13,211.22
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,14,212.11
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,15,211.28
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,16,211.51
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,17,211.84
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,18,210.84
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,19,212.12
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,20,212.07
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,21,212.1
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,22,212.12
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,23,211.82
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,24,209.38
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,25,210.5
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,26,211.49
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,27,211.94
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,28,211.96
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,29,210.47
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,30,172.83
+A.u_c_lolo,held_out,Min-Min + Tabu Search,20,2000,31,188.48
+A.u_i_hihi,held_out,Min-Min,,,0,4781827.95
+A.u_i_hihi,held_out,Min-Min,,,1,4970573.06
+A.u_i_hihi,held_out,Min-Min,,,2,6367767.57
+A.u_i_hihi,held_out,Min-Min,,,3,5965663.17
+A.u_i_hihi,held_out,Min-Min,,,4,6086396.98
+A.u_i_hihi,held_out,Min-Min,,,5,4559732.99
+A.u_i_hihi,held_out,Min-Min,,,6,5128709.57
+A.u_i_hihi,held_out,Min-Min,,,7,4954300.33
+A.u_i_hihi,held_out,Min-Min,,,8,5220819.69
+A.u_i_hihi,held_out,Min-Min,,,9,4989509.4
+A.u_i_hihi,held_out,Min-Min,,,10,5774335.58
+A.u_i_hihi,held_out,Min-Min,,,11,5796803.01
+A.u_i_hihi,held_out,Min-Min,,,12,6122597.56
+A.u_i_hihi,held_out,Min-Min,,,13,4890625.76
+A.u_i_hihi,held_out,Min-Min,,,14,5647826.45
+A.u_i_hihi,held_out,Min-Min,,,15,4331675.39
+A.u_i_hihi,held_out,Min-Min,,,16,5069385.93
+A.u_i_hihi,held_out,Min-Min,,,17,4558986.93
+A.u_i_hihi,held_out,Min-Min,,,18,4678392.93
+A.u_i_hihi,held_out,Min-Min,,,19,5126261.28
+A.u_i_hihi,held_out,Min-Min,,,20,4296540.36
+A.u_i_hihi,held_out,Min-Min,,,21,5076127.65
+A.u_i_hihi,held_out,Min-Min,,,22,5535641.13
+A.u_i_hihi,held_out,Min-Min,,,23,4604841.05
+A.u_i_hihi,held_out,Min-Min,,,24,5028428.3
+A.u_i_hihi,held_out,Min-Min,,,25,5963913.64
+A.u_i_hihi,held_out,Min-Min,,,26,5228994.79
+A.u_i_hihi,held_out,Min-Min,,,27,4281109.13
+A.u_i_hihi,held_out,Min-Min,,,28,4747603.97
+A.u_i_hihi,held_out,Min-Min,,,29,4866022.88
+A.u_i_hihi,held_out,Min-Min,,,30,5001932.34
+A.u_i_hihi,held_out,Min-Min,,,31,4170392.66
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,0,5371871.29
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,1,5371567.59
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,2,5358837.66
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,3,5361904.98
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,4,5372003.15
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,5,5313265.56
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,6,5368027.7
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,7,5365999.9
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,8,5340505.56
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,9,5332532.6
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,10,5356644.08
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,11,5361673.44
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,12,5345905.56
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,13,5352701.44
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,14,5368176.99
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,15,5372094.91
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,16,5349590.27
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,17,5334621.71
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,18,5372212.0
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,19,5368839.51
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,20,5364310.64
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,21,5351668.07
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,22,5340654.34
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,23,5353519.13
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,24,5327163.61
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,25,5351438.17
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,26,5362472.4
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,27,5339461.23
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,28,5360484.61
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,29,5364732.44
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,30,5359847.16
+A.u_i_hihi,held_out,Min-Min + Local Search,,2000,31,5340764.54
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,0,5262328.01
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,1,5262586.83
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,2,5260606.49
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,3,5259635.7
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,4,5255188.84
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,5,5263000.54
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,6,5252550.47
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,7,5263469.04
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,8,5261779.53
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,9,5258516.13
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,10,5262741.49
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,11,5262029.93
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,12,5263331.28
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,13,5242342.05
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,14,5244553.84
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,15,5260109.58
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,16,5252248.72
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,17,5260104.0
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,18,5260536.44
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,19,5260653.16
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,20,5219275.32
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,21,5252801.22
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,22,5261425.34
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,23,5257756.76
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,24,5259841.1
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,25,5260408.5
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,26,5262194.05
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,27,5257295.31
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,28,5244438.98
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,29,5252408.42
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,30,5259247.77
+A.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,31,5248275.69
+A.u_i_hilo,tuning,Min-Min,,,0,414244.24
+A.u_i_hilo,tuning,Min-Min,,,1,476751.43
+A.u_i_hilo,tuning,Min-Min,,,2,557378.67
+A.u_i_hilo,tuning,Min-Min,,,3,457585.59
+A.u_i_hilo,tuning,Min-Min,,,4,432426.5
+A.u_i_hilo,tuning,Min-Min,,,5,512892.91
+A.u_i_hilo,tuning,Min-Min,,,6,473574.6
+A.u_i_hilo,tuning,Min-Min,,,7,529691.44
+A.u_i_hilo,tuning,Min-Min,,,8,527982.37
+A.u_i_hilo,tuning,Min-Min,,,9,641438.41
+A.u_i_hilo,tuning,Min-Min,,,10,483542.12
+A.u_i_hilo,tuning,Min-Min,,,11,490657.96
+A.u_i_hilo,tuning,Min-Min,,,12,454367.92
+A.u_i_hilo,tuning,Min-Min,,,13,492255.28
+A.u_i_hilo,tuning,Min-Min,,,14,471855.35
+A.u_i_hilo,tuning,Min-Min,,,15,414242.15
+A.u_i_hilo,tuning,Min-Min,,,16,426071.89
+A.u_i_hilo,tuning,Min-Min,,,17,422207.28
+A.u_i_hilo,tuning,Min-Min,,,18,536982.43
+A.u_i_hilo,tuning,Min-Min,,,19,439547.7
+A.u_i_hilo,tuning,Min-Min,,,20,407193.65
+A.u_i_hilo,tuning,Min-Min,,,21,481051.7
+A.u_i_hilo,tuning,Min-Min,,,22,498779.45
+A.u_i_hilo,tuning,Min-Min,,,23,501701.34
+A.u_i_hilo,tuning,Min-Min,,,24,449043.48
+A.u_i_hilo,tuning,Min-Min,,,25,451691.12
+A.u_i_hilo,tuning,Min-Min,,,26,525071.22
+A.u_i_hilo,tuning,Min-Min,,,27,443486.11
+A.u_i_hilo,tuning,Min-Min,,,28,485588.33
+A.u_i_hilo,tuning,Min-Min,,,29,550549.68
+A.u_i_hilo,tuning,Min-Min,,,30,493650.53
+A.u_i_hilo,tuning,Min-Min,,,31,490666.38
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,0,503081.52
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,1,503063.0
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,2,501988.03
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,3,502872.64
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,4,502065.45
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,5,501849.55
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,6,503319.88
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,7,503269.87
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,8,500297.3
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,9,503171.37
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,10,502717.67
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,11,502715.8
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,12,500806.92
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,13,503090.51
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,14,502576.44
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,15,503294.42
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,16,502782.15
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,17,500551.87
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,18,503208.33
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,19,502752.31
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,20,501792.17
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,21,503435.03
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,22,503033.97
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,23,501701.34
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,24,499156.5
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,25,495943.75
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,26,503171.47
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,27,496482.87
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,28,485588.33
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,29,491852.75
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,30,493650.53
+A.u_i_hilo,tuning,Min-Min + Local Search,,2000,31,490666.38
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,0,494390.64
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,1,494516.33
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,2,494864.77
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,3,494510.35
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,4,494869.69
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,5,494862.47
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,6,492895.24
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,7,494863.17
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,8,494821.54
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,9,494772.66
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,10,494712.44
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,11,494843.04
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,12,493652.38
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,13,492498.49
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,14,494587.55
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,15,494710.66
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,16,494389.96
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,17,494582.13
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,18,494646.77
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,19,494861.88
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,20,492000.19
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,21,494569.56
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,22,494606.85
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,23,491409.74
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,24,494610.86
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,25,494803.53
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,26,494808.43
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,27,494299.36
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,28,494746.08
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,29,494605.96
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,30,494295.52
+A.u_i_hilo,tuning,Min-Min + Tabu Search,20,2000,31,494482.08
+A.u_i_lohi,held_out,Min-Min,,,0,492.34
+A.u_i_lohi,held_out,Min-Min,,,1,533.64
+A.u_i_lohi,held_out,Min-Min,,,2,470.61
+A.u_i_lohi,held_out,Min-Min,,,3,506.58
+A.u_i_lohi,held_out,Min-Min,,,4,550.68
+A.u_i_lohi,held_out,Min-Min,,,5,546.47
+A.u_i_lohi,held_out,Min-Min,,,6,463.28
+A.u_i_lohi,held_out,Min-Min,,,7,664.71
+A.u_i_lohi,held_out,Min-Min,,,8,438.02
+A.u_i_lohi,held_out,Min-Min,,,9,456.36
+A.u_i_lohi,held_out,Min-Min,,,10,504.6
+A.u_i_lohi,held_out,Min-Min,,,11,501.9
+A.u_i_lohi,held_out,Min-Min,,,12,589.44
+A.u_i_lohi,held_out,Min-Min,,,13,501.06
+A.u_i_lohi,held_out,Min-Min,,,14,524.59
+A.u_i_lohi,held_out,Min-Min,,,15,555.99
+A.u_i_lohi,held_out,Min-Min,,,16,530.02
+A.u_i_lohi,held_out,Min-Min,,,17,434.23
+A.u_i_lohi,held_out,Min-Min,,,18,502.94
+A.u_i_lohi,held_out,Min-Min,,,19,623.58
+A.u_i_lohi,held_out,Min-Min,,,20,401.24
+A.u_i_lohi,held_out,Min-Min,,,21,498.3
+A.u_i_lohi,held_out,Min-Min,,,22,486.97
+A.u_i_lohi,held_out,Min-Min,,,23,485.15
+A.u_i_lohi,held_out,Min-Min,,,24,574.9
+A.u_i_lohi,held_out,Min-Min,,,25,515.32
+A.u_i_lohi,held_out,Min-Min,,,26,457.05
+A.u_i_lohi,held_out,Min-Min,,,27,553.93
+A.u_i_lohi,held_out,Min-Min,,,28,557.0
+A.u_i_lohi,held_out,Min-Min,,,29,556.24
+A.u_i_lohi,held_out,Min-Min,,,30,467.42
+A.u_i_lohi,held_out,Min-Min,,,31,465.5
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,0,559.36
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,1,545.83
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,2,559.96
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,3,559.08
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,4,559.89
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,5,559.96
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,6,556.94
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,7,545.68
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,8,557.56
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,9,556.91
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,10,557.97
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,11,501.9
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,12,557.8
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,13,501.06
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,14,524.59
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,15,555.99
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,16,530.02
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,17,434.23
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,18,502.94
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,19,548.91
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,20,401.24
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,21,498.3
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,22,486.97
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,23,485.15
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,24,556.55
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,25,515.32
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,26,457.05
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,27,553.93
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,28,557.0
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,29,556.24
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,30,467.42
+A.u_i_lohi,held_out,Min-Min + Local Search,,2000,31,465.5
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,0,529.01
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,1,529.05
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,2,528.49
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,3,529.13
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,4,526.86
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,5,528.66
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,6,528.28
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,7,528.38
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,8,529.18
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,9,527.87
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,10,528.08
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,11,528.6
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,12,528.31
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,13,527.59
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,14,527.72
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,15,528.37
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,16,529.19
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,17,526.74
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,18,527.56
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,19,528.09
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,20,528.12
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,21,526.44
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,22,528.78
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,23,527.92
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,24,526.82
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,25,527.93
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,26,528.17
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,27,528.56
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,28,528.32
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,29,529.08
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,30,527.96
+A.u_i_lohi,held_out,Min-Min + Tabu Search,20,2000,31,528.62
+A.u_i_lolo,held_out,Min-Min,,,0,47.93
+A.u_i_lolo,held_out,Min-Min,,,1,57.5
+A.u_i_lolo,held_out,Min-Min,,,2,53.18
+A.u_i_lolo,held_out,Min-Min,,,3,54.31
+A.u_i_lolo,held_out,Min-Min,,,4,44.14
+A.u_i_lolo,held_out,Min-Min,,,5,49.91
+A.u_i_lolo,held_out,Min-Min,,,6,46.23
+A.u_i_lolo,held_out,Min-Min,,,7,59.83
+A.u_i_lolo,held_out,Min-Min,,,8,43.7
+A.u_i_lolo,held_out,Min-Min,,,9,44.24
+A.u_i_lolo,held_out,Min-Min,,,10,46.83
+A.u_i_lolo,held_out,Min-Min,,,11,52.83
+A.u_i_lolo,held_out,Min-Min,,,12,46.32
+A.u_i_lolo,held_out,Min-Min,,,13,46.44
+A.u_i_lolo,held_out,Min-Min,,,14,51.16
+A.u_i_lolo,held_out,Min-Min,,,15,48.12
+A.u_i_lolo,held_out,Min-Min,,,16,47.74
+A.u_i_lolo,held_out,Min-Min,,,17,52.77
+A.u_i_lolo,held_out,Min-Min,,,18,47.17
+A.u_i_lolo,held_out,Min-Min,,,19,47.44
+A.u_i_lolo,held_out,Min-Min,,,20,55.6
+A.u_i_lolo,held_out,Min-Min,,,21,53.93
+A.u_i_lolo,held_out,Min-Min,,,22,55.58
+A.u_i_lolo,held_out,Min-Min,,,23,46.61
+A.u_i_lolo,held_out,Min-Min,,,24,54.79
+A.u_i_lolo,held_out,Min-Min,,,25,53.25
+A.u_i_lolo,held_out,Min-Min,,,26,47.14
+A.u_i_lolo,held_out,Min-Min,,,27,63.72
+A.u_i_lolo,held_out,Min-Min,,,28,41.64
+A.u_i_lolo,held_out,Min-Min,,,29,48.5
+A.u_i_lolo,held_out,Min-Min,,,30,49.42
+A.u_i_lolo,held_out,Min-Min,,,31,43.75
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,0,55.06
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,1,56.87
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,2,54.49
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,3,54.31
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,4,51.22
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,5,49.91
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,6,46.23
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,7,57.3
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,8,43.7
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,9,44.24
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,10,46.83
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,11,52.83
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,12,46.32
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,13,46.44
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,14,51.16
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,15,48.12
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,16,47.74
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,17,52.77
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,18,47.17
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,19,47.44
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,20,55.6
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,21,53.93
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,22,55.58
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,23,46.61
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,24,54.79
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,25,53.25
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,26,47.14
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,27,57.3
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,28,41.64
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,29,48.5
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,30,49.42
+A.u_i_lolo,held_out,Min-Min + Local Search,,2000,31,43.75
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,0,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,1,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,2,51.31
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,3,51.27
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,4,51.33
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,5,51.38
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,6,51.39
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,7,51.3
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,8,51.22
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,9,51.35
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,10,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,11,51.35
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,12,51.26
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,13,51.29
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,14,51.31
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,15,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,16,51.33
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,17,51.24
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,18,51.14
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,19,51.36
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,20,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,21,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,22,51.37
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,23,51.4
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,24,51.38
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,25,51.27
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,26,51.23
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,27,51.33
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,28,51.21
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,29,51.39
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,30,51.32
+A.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,31,51.32
+A.u_s_hihi,held_out,Min-Min,,,0,14125881.63
+A.u_s_hihi,held_out,Min-Min,,,1,12983628.79
+A.u_s_hihi,held_out,Min-Min,,,2,12617700.47
+A.u_s_hihi,held_out,Min-Min,,,3,12660399.73
+A.u_s_hihi,held_out,Min-Min,,,4,12883621.94
+A.u_s_hihi,held_out,Min-Min,,,5,12223365.69
+A.u_s_hihi,held_out,Min-Min,,,6,11840389.62
+A.u_s_hihi,held_out,Min-Min,,,7,13144011.58
+A.u_s_hihi,held_out,Min-Min,,,8,12235128.81
+A.u_s_hihi,held_out,Min-Min,,,9,12453476.19
+A.u_s_hihi,held_out,Min-Min,,,10,13530771.07
+A.u_s_hihi,held_out,Min-Min,,,11,10401378.38
+A.u_s_hihi,held_out,Min-Min,,,12,12262089.66
+A.u_s_hihi,held_out,Min-Min,,,13,12668948.0
+A.u_s_hihi,held_out,Min-Min,,,14,10529361.97
+A.u_s_hihi,held_out,Min-Min,,,15,10891899.75
+A.u_s_hihi,held_out,Min-Min,,,16,11057440.84
+A.u_s_hihi,held_out,Min-Min,,,17,9019222.84
+A.u_s_hihi,held_out,Min-Min,,,18,12957341.32
+A.u_s_hihi,held_out,Min-Min,,,19,11828988.83
+A.u_s_hihi,held_out,Min-Min,,,20,8924216.89
+A.u_s_hihi,held_out,Min-Min,,,21,8014745.36
+A.u_s_hihi,held_out,Min-Min,,,22,7805683.94
+A.u_s_hihi,held_out,Min-Min,,,23,11333851.53
+A.u_s_hihi,held_out,Min-Min,,,24,7006013.12
+A.u_s_hihi,held_out,Min-Min,,,25,7179951.23
+A.u_s_hihi,held_out,Min-Min,,,26,12022193.59
+A.u_s_hihi,held_out,Min-Min,,,27,8910608.33
+A.u_s_hihi,held_out,Min-Min,,,28,12883127.55
+A.u_s_hihi,held_out,Min-Min,,,29,7999219.48
+A.u_s_hihi,held_out,Min-Min,,,30,13557976.97
+A.u_s_hihi,held_out,Min-Min,,,31,9598832.22
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,0,12450641.86
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,1,12447196.84
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,2,12444404.71
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,3,12448549.94
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,4,12416262.18
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,5,12445789.17
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,6,12447807.53
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,7,12420692.56
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,8,12436002.45
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,9,12421441.57
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,10,12444869.98
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,11,12449221.72
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,12,12385946.03
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,13,12448268.47
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,14,12442279.08
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,15,12446213.2
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,16,12443766.41
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,17,12435646.91
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,18,12445883.76
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,19,12450501.35
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,20,12447587.18
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,21,12451399.03
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,22,12442537.75
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,23,12368319.04
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,24,12435214.12
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,25,12437319.77
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,26,12424426.03
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,27,12448439.42
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,28,12442685.74
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,29,12296795.9
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,30,12343840.02
+A.u_s_hihi,held_out,Min-Min + Local Search,,2000,31,12149255.72
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,0,12410252.76
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,1,12408958.03
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,2,12408295.92
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,3,12408107.62
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,4,12409684.76
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,5,12405827.86
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,6,12409921.57
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,7,12404330.96
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,8,12396457.46
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,9,12407600.48
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,10,12390381.94
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,11,12382309.4
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,12,12398546.14
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,13,12401581.15
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,14,12398890.03
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,15,12408076.77
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,16,12409486.85
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,17,12385895.55
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,18,12403135.92
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,19,12406663.62
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,20,12384761.68
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,21,12334504.07
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,22,12377067.85
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,23,12369556.64
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,24,12408702.49
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,25,12389420.66
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,26,12327259.25
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,27,12371439.23
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,28,12403657.68
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,29,12299479.04
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,30,12343840.02
+A.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,31,12354579.45
+A.u_s_hilo,held_out,Min-Min,,,0,1285425.45
+A.u_s_hilo,held_out,Min-Min,,,1,1244048.1
+A.u_s_hilo,held_out,Min-Min,,,2,1268011.98
+A.u_s_hilo,held_out,Min-Min,,,3,1305074.56
+A.u_s_hilo,held_out,Min-Min,,,4,1255148.24
+A.u_s_hilo,held_out,Min-Min,,,5,1219507.1
+A.u_s_hilo,held_out,Min-Min,,,6,1186364.85
+A.u_s_hilo,held_out,Min-Min,,,7,1139785.22
+A.u_s_hilo,held_out,Min-Min,,,8,1319050.56
+A.u_s_hilo,held_out,Min-Min,,,9,1198559.68
+A.u_s_hilo,held_out,Min-Min,,,10,1238506.96
+A.u_s_hilo,held_out,Min-Min,,,11,1300991.97
+A.u_s_hilo,held_out,Min-Min,,,12,1166351.39
+A.u_s_hilo,held_out,Min-Min,,,13,969257.02
+A.u_s_hilo,held_out,Min-Min,,,14,1135611.51
+A.u_s_hilo,held_out,Min-Min,,,15,948403.24
+A.u_s_hilo,held_out,Min-Min,,,16,1095510.55
+A.u_s_hilo,held_out,Min-Min,,,17,870885.69
+A.u_s_hilo,held_out,Min-Min,,,18,1176686.8
+A.u_s_hilo,held_out,Min-Min,,,19,1103955.04
+A.u_s_hilo,held_out,Min-Min,,,20,811106.35
+A.u_s_hilo,held_out,Min-Min,,,21,723295.75
+A.u_s_hilo,held_out,Min-Min,,,22,1317459.01
+A.u_s_hilo,held_out,Min-Min,,,23,832826.12
+A.u_s_hilo,held_out,Min-Min,,,24,750171.65
+A.u_s_hilo,held_out,Min-Min,,,25,1219457.44
+A.u_s_hilo,held_out,Min-Min,,,26,1158158.56
+A.u_s_hilo,held_out,Min-Min,,,27,786536.39
+A.u_s_hilo,held_out,Min-Min,,,28,839408.5
+A.u_s_hilo,held_out,Min-Min,,,29,545711.24
+A.u_s_hilo,held_out,Min-Min,,,30,867272.71
+A.u_s_hilo,held_out,Min-Min,,,31,1086033.27
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,0,1197766.49
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,1,1197725.78
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,2,1197738.82
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,3,1197783.39
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,4,1196984.17
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,5,1197331.1
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,6,1197196.98
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,7,1197264.2
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,8,1197325.15
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,9,1197436.39
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,10,1197094.83
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,11,1196017.16
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,12,1194944.41
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,13,1197435.8
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,14,1197355.08
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,15,1196705.1
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,16,1196861.95
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,17,1196723.53
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,18,1197735.1
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,19,1196902.61
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,20,1196867.52
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,21,1193048.18
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,22,1196266.88
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,23,1197415.39
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,24,1195889.95
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,25,1196567.18
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,26,1187260.03
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,27,1194076.32
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,28,1195458.67
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,29,1192040.22
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,30,1171302.46
+A.u_s_hilo,held_out,Min-Min + Local Search,,2000,31,1086033.27
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,0,1197647.61
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,1,1197725.78
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,2,1197560.52
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,3,1196543.34
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,4,1196984.17
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,5,1197331.1
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,6,1197196.98
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,7,1197264.2
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,8,1197325.15
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,9,1197436.39
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,10,1197094.83
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,11,1196017.16
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,12,1194944.41
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,13,1197435.8
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,14,1197355.08
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,15,1196705.1
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,16,1196861.95
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,17,1196723.53
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,18,1197735.1
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,19,1196902.61
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,20,1196867.52
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,21,1193048.18
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,22,1196266.88
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,23,1197415.39
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,24,1195889.95
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,25,1196567.18
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,26,1187260.03
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,27,1194076.32
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,28,1195458.67
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,29,1192040.22
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,30,1171302.46
+A.u_s_hilo,held_out,Min-Min + Tabu Search,20,2000,31,1086033.27
+A.u_s_lohi,tuning,Min-Min,,,0,1342.41
+A.u_s_lohi,tuning,Min-Min,,,1,1324.78
+A.u_s_lohi,tuning,Min-Min,,,2,1305.15
+A.u_s_lohi,tuning,Min-Min,,,3,1204.09
+A.u_s_lohi,tuning,Min-Min,,,4,1178.17
+A.u_s_lohi,tuning,Min-Min,,,5,1223.26
+A.u_s_lohi,tuning,Min-Min,,,6,1339.94
+A.u_s_lohi,tuning,Min-Min,,,7,1259.41
+A.u_s_lohi,tuning,Min-Min,,,8,1380.54
+A.u_s_lohi,tuning,Min-Min,,,9,1055.59
+A.u_s_lohi,tuning,Min-Min,,,10,1117.11
+A.u_s_lohi,tuning,Min-Min,,,11,1081.17
+A.u_s_lohi,tuning,Min-Min,,,12,1006.91
+A.u_s_lohi,tuning,Min-Min,,,13,1070.86
+A.u_s_lohi,tuning,Min-Min,,,14,1041.27
+A.u_s_lohi,tuning,Min-Min,,,15,900.05
+A.u_s_lohi,tuning,Min-Min,,,16,1272.3
+A.u_s_lohi,tuning,Min-Min,,,17,1141.22
+A.u_s_lohi,tuning,Min-Min,,,18,1287.89
+A.u_s_lohi,tuning,Min-Min,,,19,985.21
+A.u_s_lohi,tuning,Min-Min,,,20,984.33
+A.u_s_lohi,tuning,Min-Min,,,21,761.19
+A.u_s_lohi,tuning,Min-Min,,,22,1189.96
+A.u_s_lohi,tuning,Min-Min,,,23,954.95
+A.u_s_lohi,tuning,Min-Min,,,24,1354.55
+A.u_s_lohi,tuning,Min-Min,,,25,763.3
+A.u_s_lohi,tuning,Min-Min,,,26,718.39
+A.u_s_lohi,tuning,Min-Min,,,27,948.17
+A.u_s_lohi,tuning,Min-Min,,,28,672.55
+A.u_s_lohi,tuning,Min-Min,,,29,1009.69
+A.u_s_lohi,tuning,Min-Min,,,30,1063.39
+A.u_s_lohi,tuning,Min-Min,,,31,986.28
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,0,1337.29
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,1,1337.29
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,2,1337.08
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,3,1335.25
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,4,1178.17
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,5,1223.26
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,6,1319.53
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,7,1259.41
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,8,1333.73
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,9,1055.59
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,10,1117.11
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,11,1081.17
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,12,1006.91
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,13,1070.86
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,14,1041.27
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,15,900.05
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,16,1272.3
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,17,1141.22
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,18,1287.89
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,19,985.21
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,20,984.33
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,21,761.19
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,22,1189.96
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,23,954.95
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,24,1288.55
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,25,763.3
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,26,718.39
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,27,948.17
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,28,672.55
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,29,1009.69
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,30,1063.39
+A.u_s_lohi,tuning,Min-Min + Local Search,,2000,31,986.28
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,0,1232.77
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,1,1232.5
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,2,1232.81
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,3,1232.56
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,4,1232.09
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,5,1228.58
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,6,1232.46
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,7,1232.68
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,8,1232.31
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,9,1232.72
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,10,1231.78
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,11,1232.45
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,12,1230.39
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,13,1230.31
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,14,1228.12
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,15,1229.02
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,16,1224.05
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,17,1231.96
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,18,1232.18
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,19,1228.24
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,20,1228.72
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,21,1232.39
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,22,1231.54
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,23,1232.14
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,24,1231.37
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,25,1222.15
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,26,1223.33
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,27,1229.02
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,28,1204.99
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,29,1209.35
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,30,1063.39
+A.u_s_lohi,tuning,Min-Min + Tabu Search,20,2000,31,986.28
+A.u_s_lolo,held_out,Min-Min,,,0,134.83
+A.u_s_lolo,held_out,Min-Min,,,1,140.56
+A.u_s_lolo,held_out,Min-Min,,,2,136.93
+A.u_s_lolo,held_out,Min-Min,,,3,132.01
+A.u_s_lolo,held_out,Min-Min,,,4,132.08
+A.u_s_lolo,held_out,Min-Min,,,5,138.07
+A.u_s_lolo,held_out,Min-Min,,,6,122.7
+A.u_s_lolo,held_out,Min-Min,,,7,114.36
+A.u_s_lolo,held_out,Min-Min,,,8,113.31
+A.u_s_lolo,held_out,Min-Min,,,9,126.62
+A.u_s_lolo,held_out,Min-Min,,,10,118.74
+A.u_s_lolo,held_out,Min-Min,,,11,113.92
+A.u_s_lolo,held_out,Min-Min,,,12,98.22
+A.u_s_lolo,held_out,Min-Min,,,13,117.65
+A.u_s_lolo,held_out,Min-Min,,,14,98.44
+A.u_s_lolo,held_out,Min-Min,,,15,131.42
+A.u_s_lolo,held_out,Min-Min,,,16,108.59
+A.u_s_lolo,held_out,Min-Min,,,17,107.6
+A.u_s_lolo,held_out,Min-Min,,,18,128.71
+A.u_s_lolo,held_out,Min-Min,,,19,86.04
+A.u_s_lolo,held_out,Min-Min,,,20,93.54
+A.u_s_lolo,held_out,Min-Min,,,21,85.65
+A.u_s_lolo,held_out,Min-Min,,,22,105.37
+A.u_s_lolo,held_out,Min-Min,,,23,92.46
+A.u_s_lolo,held_out,Min-Min,,,24,78.27
+A.u_s_lolo,held_out,Min-Min,,,25,74.13
+A.u_s_lolo,held_out,Min-Min,,,26,119.13
+A.u_s_lolo,held_out,Min-Min,,,27,87.9
+A.u_s_lolo,held_out,Min-Min,,,28,102.14
+A.u_s_lolo,held_out,Min-Min,,,29,62.51
+A.u_s_lolo,held_out,Min-Min,,,30,103.48
+A.u_s_lolo,held_out,Min-Min,,,31,58.84
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,0,136.67
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,1,136.67
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,2,136.47
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,3,136.64
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,4,135.09
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,5,133.7
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,6,122.7
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,7,114.36
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,8,113.31
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,9,126.62
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,10,118.74
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,11,113.92
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,12,98.22
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,13,117.65
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,14,98.44
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,15,131.42
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,16,108.59
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,17,107.6
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,18,128.71
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,19,86.04
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,20,93.54
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,21,85.65
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,22,105.37
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,23,92.46
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,24,78.27
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,25,74.13
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,26,119.13
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,27,87.9
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,28,102.14
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,29,62.51
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,30,103.48
+A.u_s_lolo,held_out,Min-Min + Local Search,,2000,31,58.84
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,0,125.4
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,1,125.4
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,2,125.41
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,3,125.41
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,4,125.41
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,5,125.28
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,6,125.41
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,7,125.3
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,8,125.19
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,9,125.23
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,10,125.27
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,11,125.41
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,12,125.32
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,13,125.35
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,14,125.4
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,15,125.38
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,16,125.25
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,17,124.84
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,18,125.29
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,19,125.32
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,20,125.34
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,21,125.02
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,22,125.24
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,23,125.39
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,24,125.4
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,25,125.07
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,26,124.95
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,27,124.27
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,28,124.6
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,29,122.51
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,30,124.91
+A.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,31,124.4
+B.u_c_hihi,held_out,Min-Min,,,0,6708228.52
+B.u_c_hihi,held_out,Min-Min,,,1,6500726.07
+B.u_c_hihi,held_out,Min-Min,,,2,6224383.69
+B.u_c_hihi,held_out,Min-Min,,,3,6277270.19
+B.u_c_hihi,held_out,Min-Min,,,4,6225164.7
+B.u_c_hihi,held_out,Min-Min,,,5,6005365.81
+B.u_c_hihi,held_out,Min-Min,,,6,6403362.46
+B.u_c_hihi,held_out,Min-Min,,,7,6308710.7
+B.u_c_hihi,held_out,Min-Min,,,8,6214427.82
+B.u_c_hihi,held_out,Min-Min,,,9,5895834.85
+B.u_c_hihi,held_out,Min-Min,,,10,5768812.26
+B.u_c_hihi,held_out,Min-Min,,,11,6344459.91
+B.u_c_hihi,held_out,Min-Min,,,12,5933669.77
+B.u_c_hihi,held_out,Min-Min,,,13,6612854.2
+B.u_c_hihi,held_out,Min-Min,,,14,6614018.69
+B.u_c_hihi,held_out,Min-Min,,,15,5388006.37
+B.u_c_hihi,held_out,Min-Min,,,16,6594422.81
+B.u_c_hihi,held_out,Min-Min,,,17,5951325.41
+B.u_c_hihi,held_out,Min-Min,,,18,5486593.83
+B.u_c_hihi,held_out,Min-Min,,,19,4907779.58
+B.u_c_hihi,held_out,Min-Min,,,20,5433739.54
+B.u_c_hihi,held_out,Min-Min,,,21,6173461.15
+B.u_c_hihi,held_out,Min-Min,,,22,5080475.76
+B.u_c_hihi,held_out,Min-Min,,,23,5629919.48
+B.u_c_hihi,held_out,Min-Min,,,24,6637823.68
+B.u_c_hihi,held_out,Min-Min,,,25,4998684.18
+B.u_c_hihi,held_out,Min-Min,,,26,5381619.01
+B.u_c_hihi,held_out,Min-Min,,,27,6217965.78
+B.u_c_hihi,held_out,Min-Min,,,28,4613259.88
+B.u_c_hihi,held_out,Min-Min,,,29,4879145.08
+B.u_c_hihi,held_out,Min-Min,,,30,5471731.25
+B.u_c_hihi,held_out,Min-Min,,,31,5865599.84
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,0,6327055.7
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,1,6326019.42
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,2,6327172.43
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,3,6326637.7
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,4,6326956.33
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,5,6325765.27
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,6,6326593.74
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,7,6325029.4
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,8,6320498.09
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,9,6326938.39
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,10,6319559.77
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,11,6326019.63
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,12,6323345.5
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,13,6326082.93
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,14,6322620.91
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,15,6319860.06
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,16,6326307.09
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,17,6325628.29
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,18,6321060.79
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,19,6319484.73
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,20,6316109.11
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,21,6324661.18
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,22,6304546.03
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,23,6313813.33
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,24,6297758.82
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,25,6317985.26
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,26,6305782.79
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,27,6320030.62
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,28,6318827.64
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,29,6308650.13
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,30,6239422.76
+B.u_c_hihi,held_out,Min-Min + Local Search,,2000,31,6320720.18
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,0,6327055.7
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,1,6326019.42
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,2,6327172.43
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,3,6326637.7
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,4,6326956.33
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,5,6325765.27
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,6,6326593.74
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,7,6325029.4
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,8,6320498.09
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,9,6326938.39
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,10,6319559.77
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,11,6326019.63
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,12,6323345.5
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,13,6326082.93
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,14,6322620.91
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,15,6319860.06
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,16,6326307.09
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,17,6325628.29
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,18,6321060.79
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,19,6319484.73
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,20,6316109.11
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,21,6324661.18
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,22,6304546.03
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,23,6313813.33
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,24,6297758.82
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,25,6317985.26
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,26,6305782.79
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,27,6320030.62
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,28,6318827.64
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,29,6308650.13
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,30,6239422.76
+B.u_c_hihi,held_out,Min-Min + Tabu Search,20,2000,31,6320720.18
+B.u_c_hilo,held_out,Min-Min,,,0,66684.48
+B.u_c_hilo,held_out,Min-Min,,,1,64335.24
+B.u_c_hilo,held_out,Min-Min,,,2,63494.11
+B.u_c_hilo,held_out,Min-Min,,,3,62429.14
+B.u_c_hilo,held_out,Min-Min,,,4,61363.46
+B.u_c_hilo,held_out,Min-Min,,,5,58224.71
+B.u_c_hilo,held_out,Min-Min,,,6,62260.17
+B.u_c_hilo,held_out,Min-Min,,,7,59087.72
+B.u_c_hilo,held_out,Min-Min,,,8,57630.53
+B.u_c_hilo,held_out,Min-Min,,,9,62498.22
+B.u_c_hilo,held_out,Min-Min,,,10,64688.04
+B.u_c_hilo,held_out,Min-Min,,,11,55412.77
+B.u_c_hilo,held_out,Min-Min,,,12,61926.87
+B.u_c_hilo,held_out,Min-Min,,,13,59620.3
+B.u_c_hilo,held_out,Min-Min,,,14,62622.25
+B.u_c_hilo,held_out,Min-Min,,,15,61488.39
+B.u_c_hilo,held_out,Min-Min,,,16,59926.29
+B.u_c_hilo,held_out,Min-Min,,,17,56705.94
+B.u_c_hilo,held_out,Min-Min,,,18,52172.6
+B.u_c_hilo,held_out,Min-Min,,,19,62618.78
+B.u_c_hilo,held_out,Min-Min,,,20,55536.8
+B.u_c_hilo,held_out,Min-Min,,,21,65837.8
+B.u_c_hilo,held_out,Min-Min,,,22,50936.55
+B.u_c_hilo,held_out,Min-Min,,,23,56211.1
+B.u_c_hilo,held_out,Min-Min,,,24,65941.05
+B.u_c_hilo,held_out,Min-Min,,,25,48315.73
+B.u_c_hilo,held_out,Min-Min,,,26,56435.96
+B.u_c_hilo,held_out,Min-Min,,,27,60654.99
+B.u_c_hilo,held_out,Min-Min,,,28,43972.07
+B.u_c_hilo,held_out,Min-Min,,,29,49092.92
+B.u_c_hilo,held_out,Min-Min,,,30,52217.11
+B.u_c_hilo,held_out,Min-Min,,,31,57674.71
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,0,65225.97
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,1,65225.24
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,2,65225.66
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,3,65226.1
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,4,65226.1
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,5,58224.71
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,6,62260.17
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,7,59087.72
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,8,57630.53
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,9,62498.22
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,10,64688.04
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,11,55412.77
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,12,61926.87
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,13,59620.3
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,14,62622.25
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,15,61488.39
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,16,59926.29
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,17,56705.94
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,18,52172.6
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,19,62618.78
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,20,55536.8
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,21,64817.35
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,22,50936.55
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,23,56211.1
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,24,59975.58
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,25,48315.73
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,26,56435.96
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,27,60654.99
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,28,43972.07
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,29,49092.92
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,30,52217.11
+B.u_c_hilo,held_out,Min-Min + Local Search,,2000,31,57674.71
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,0,62948.72
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,1,62946.3
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,2,62947.65
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,3,62946.38
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,4,62941.19
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,5,62941.79
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,6,62946.94
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,7,62948.26
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,8,62946.04
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,9,62944.56
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,10,62946.64
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,11,62919.02
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,12,62942.86
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,13,62943.79
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,14,62937.66
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,15,62882.56
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,16,62909.47
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,17,62944.51
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,18,62934.0
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,19,62934.08
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,20,62944.59
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,21,62933.6
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,22,62850.79
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,23,62859.46
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,24,62882.56
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,25,62785.05
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,26,62890.23
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,27,62749.58
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,28,62614.25
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,29,62874.44
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,30,62723.73
+B.u_c_hilo,held_out,Min-Min + Tabu Search,20,2000,31,62809.3
+B.u_c_lohi,held_out,Min-Min,,,0,229233.52
+B.u_c_lohi,held_out,Min-Min,,,1,232011.77
+B.u_c_lohi,held_out,Min-Min,,,2,226033.76
+B.u_c_lohi,held_out,Min-Min,,,3,215021.09
+B.u_c_lohi,held_out,Min-Min,,,4,227273.58
+B.u_c_lohi,held_out,Min-Min,,,5,225987.75
+B.u_c_lohi,held_out,Min-Min,,,6,215639.45
+B.u_c_lohi,held_out,Min-Min,,,7,203049.18
+B.u_c_lohi,held_out,Min-Min,,,8,210293.44
+B.u_c_lohi,held_out,Min-Min,,,9,224155.58
+B.u_c_lohi,held_out,Min-Min,,,10,193166.49
+B.u_c_lohi,held_out,Min-Min,,,11,222896.26
+B.u_c_lohi,held_out,Min-Min,,,12,207892.09
+B.u_c_lohi,held_out,Min-Min,,,13,223083.26
+B.u_c_lohi,held_out,Min-Min,,,14,217860.82
+B.u_c_lohi,held_out,Min-Min,,,15,212571.92
+B.u_c_lohi,held_out,Min-Min,,,16,200543.83
+B.u_c_lohi,held_out,Min-Min,,,17,191207.85
+B.u_c_lohi,held_out,Min-Min,,,18,175246.81
+B.u_c_lohi,held_out,Min-Min,,,19,196631.72
+B.u_c_lohi,held_out,Min-Min,,,20,171260.19
+B.u_c_lohi,held_out,Min-Min,,,21,204019.23
+B.u_c_lohi,held_out,Min-Min,,,22,225313.14
+B.u_c_lohi,held_out,Min-Min,,,23,184485.65
+B.u_c_lohi,held_out,Min-Min,,,24,205534.71
+B.u_c_lohi,held_out,Min-Min,,,25,215734.42
+B.u_c_lohi,held_out,Min-Min,,,26,167175.67
+B.u_c_lohi,held_out,Min-Min,,,27,185376.22
+B.u_c_lohi,held_out,Min-Min,,,28,200681.23
+B.u_c_lohi,held_out,Min-Min,,,29,153882.42
+B.u_c_lohi,held_out,Min-Min,,,30,168878.13
+B.u_c_lohi,held_out,Min-Min,,,31,186226.87
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,0,225426.48
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,1,225423.31
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,2,225395.07
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,3,225383.68
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,4,225426.48
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,5,225417.69
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,6,225029.23
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,7,225409.49
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,8,224460.25
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,9,225222.08
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,10,225243.22
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,11,222896.26
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,12,207892.09
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,13,223083.26
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,14,217860.82
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,15,212571.92
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,16,200543.83
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,17,191207.85
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,18,175246.81
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,19,196631.72
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,20,171260.19
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,21,204019.23
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,22,225313.14
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,23,184485.65
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,24,205534.71
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,25,215734.42
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,26,167175.67
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,27,185376.22
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,28,200681.23
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,29,153882.42
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,30,168878.13
+B.u_c_lohi,held_out,Min-Min + Local Search,,2000,31,186226.87
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,0,220490.11
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,1,220460.83
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,2,220478.18
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,3,220487.54
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,4,220462.1
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,5,220402.85
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,6,220480.95
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,7,220484.93
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,8,220373.2
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,9,220374.79
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,10,220356.58
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,11,220489.43
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,12,220486.41
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,13,220255.33
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,14,220389.74
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,15,219886.84
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,16,220464.28
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,17,220161.29
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,18,219980.84
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,19,219909.54
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,20,220370.89
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,21,219735.3
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,22,220487.39
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,23,219033.88
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,24,220276.61
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,25,220393.03
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,26,220487.54
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,27,220311.89
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,28,220468.86
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,29,219959.35
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,30,220333.54
+B.u_c_lohi,held_out,Min-Min + Tabu Search,20,2000,31,220120.36
+B.u_c_lolo,tuning,Min-Min,,,0,2386.28
+B.u_c_lolo,tuning,Min-Min,,,1,2250.77
+B.u_c_lolo,tuning,Min-Min,,,2,2210.06
+B.u_c_lolo,tuning,Min-Min,,,3,2319.49
+B.u_c_lolo,tuning,Min-Min,,,4,2174.96
+B.u_c_lolo,tuning,Min-Min,,,5,2221.15
+B.u_c_lolo,tuning,Min-Min,,,6,2132.08
+B.u_c_lolo,tuning,Min-Min,,,7,2086.32
+B.u_c_lolo,tuning,Min-Min,,,8,2061.64
+B.u_c_lolo,tuning,Min-Min,,,9,1962.91
+B.u_c_lolo,tuning,Min-Min,,,10,2043.52
+B.u_c_lolo,tuning,Min-Min,,,11,1978.89
+B.u_c_lolo,tuning,Min-Min,,,12,2209.42
+B.u_c_lolo,tuning,Min-Min,,,13,2137.87
+B.u_c_lolo,tuning,Min-Min,,,14,1941.26
+B.u_c_lolo,tuning,Min-Min,,,15,1826.12
+B.u_c_lolo,tuning,Min-Min,,,16,2206.23
+B.u_c_lolo,tuning,Min-Min,,,17,1903.81
+B.u_c_lolo,tuning,Min-Min,,,18,2382.82
+B.u_c_lolo,tuning,Min-Min,,,19,2192.49
+B.u_c_lolo,tuning,Min-Min,,,20,1901.47
+B.u_c_lolo,tuning,Min-Min,,,21,2160.66
+B.u_c_lolo,tuning,Min-Min,,,22,2319.84
+B.u_c_lolo,tuning,Min-Min,,,23,1880.93
+B.u_c_lolo,tuning,Min-Min,,,24,2104.72
+B.u_c_lolo,tuning,Min-Min,,,25,1752.68
+B.u_c_lolo,tuning,Min-Min,,,26,1935.68
+B.u_c_lolo,tuning,Min-Min,,,27,2032.51
+B.u_c_lolo,tuning,Min-Min,,,28,2224.08
+B.u_c_lolo,tuning,Min-Min,,,29,1753.76
+B.u_c_lolo,tuning,Min-Min,,,30,1860.28
+B.u_c_lolo,tuning,Min-Min,,,31,1957.31
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,0,2305.86
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,1,2305.73
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,2,2305.86
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,3,2305.13
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,4,2280.02
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,5,2221.15
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,6,2132.08
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,7,2086.32
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,8,2061.64
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,9,1962.91
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,10,2043.52
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,11,1978.89
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,12,2209.42
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,13,2137.87
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,14,1941.26
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,15,1826.12
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,16,2206.23
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,17,1903.81
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,18,2277.86
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,19,2192.49
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,20,1901.47
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,21,2160.66
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,22,2262.59
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,23,1880.93
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,24,2104.72
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,25,1752.68
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,26,1935.68
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,27,2032.51
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,28,2224.08
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,29,1753.76
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,30,1860.28
+B.u_c_lolo,tuning,Min-Min + Local Search,,2000,31,1957.31
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,0,2232.54
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,1,2232.59
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,2,2232.37
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,3,2232.44
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,4,2229.62
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,5,2231.77
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,6,2230.71
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,7,2232.28
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,8,2232.32
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,9,2227.29
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,10,2231.12
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,11,2228.36
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,12,2230.19
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,13,2230.43
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,14,2232.07
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,15,2230.27
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,16,2231.37
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,17,2229.9
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,18,2231.12
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,19,2216.63
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,20,2231.33
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,21,2231.93
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,22,2223.81
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,23,2228.84
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,24,2217.37
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,25,1752.68
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,26,1935.68
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,27,2032.51
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,28,2224.08
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,29,1753.76
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,30,1860.28
+B.u_c_lolo,tuning,Min-Min + Tabu Search,20,2000,31,1957.31
+B.u_i_hihi,held_out,Min-Min,,,0,1684353.58
+B.u_i_hihi,held_out,Min-Min,,,1,1632790.51
+B.u_i_hihi,held_out,Min-Min,,,2,2164576.68
+B.u_i_hihi,held_out,Min-Min,,,3,1705036.14
+B.u_i_hihi,held_out,Min-Min,,,4,1346138.77
+B.u_i_hihi,held_out,Min-Min,,,5,1384109.64
+B.u_i_hihi,held_out,Min-Min,,,6,1812875.72
+B.u_i_hihi,held_out,Min-Min,,,7,1465788.17
+B.u_i_hihi,held_out,Min-Min,,,8,1517589.0
+B.u_i_hihi,held_out,Min-Min,,,9,1467643.12
+B.u_i_hihi,held_out,Min-Min,,,10,1853920.9
+B.u_i_hihi,held_out,Min-Min,,,11,1818686.6
+B.u_i_hihi,held_out,Min-Min,,,12,1572331.51
+B.u_i_hihi,held_out,Min-Min,,,13,1269339.18
+B.u_i_hihi,held_out,Min-Min,,,14,1618003.52
+B.u_i_hihi,held_out,Min-Min,,,15,1425371.76
+B.u_i_hihi,held_out,Min-Min,,,16,1718800.3
+B.u_i_hihi,held_out,Min-Min,,,17,1485393.36
+B.u_i_hihi,held_out,Min-Min,,,18,1615195.76
+B.u_i_hihi,held_out,Min-Min,,,19,1474072.53
+B.u_i_hihi,held_out,Min-Min,,,20,1627109.34
+B.u_i_hihi,held_out,Min-Min,,,21,1627408.51
+B.u_i_hihi,held_out,Min-Min,,,22,1448785.69
+B.u_i_hihi,held_out,Min-Min,,,23,1678170.91
+B.u_i_hihi,held_out,Min-Min,,,24,1730123.59
+B.u_i_hihi,held_out,Min-Min,,,25,1876222.63
+B.u_i_hihi,held_out,Min-Min,,,26,1390717.68
+B.u_i_hihi,held_out,Min-Min,,,27,1332913.99
+B.u_i_hihi,held_out,Min-Min,,,28,1644457.47
+B.u_i_hihi,held_out,Min-Min,,,29,1507918.29
+B.u_i_hihi,held_out,Min-Min,,,30,1795317.27
+B.u_i_hihi,held_out,Min-Min,,,31,1703811.28
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,0,1689682.26
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,1,1686946.42
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,2,1688872.96
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,3,1681847.49
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,4,1688977.26
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,5,1684209.52
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,6,1682643.84
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,7,1689662.51
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,8,1684436.24
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,9,1689679.55
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,10,1686494.45
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,11,1689268.33
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,12,1675010.86
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,13,1686903.74
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,14,1688888.54
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,15,1685590.61
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,16,1690025.04
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,17,1688069.01
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,18,1689044.46
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,19,1687380.34
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,20,1672811.84
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,21,1688857.84
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,22,1690203.23
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,23,1687912.11
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,24,1689594.79
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,25,1688396.4
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,26,1678006.49
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,27,1652099.51
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,28,1679424.65
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,29,1655996.68
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,30,1647291.43
+B.u_i_hihi,held_out,Min-Min + Local Search,,2000,31,1676333.2
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,0,1657601.32
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,1,1654150.57
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,2,1657749.83
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,3,1656326.27
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,4,1655155.64
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,5,1657817.89
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,6,1657982.48
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,7,1653364.74
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,8,1657631.52
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,9,1658007.32
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,10,1658099.34
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,11,1656845.46
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,12,1655410.43
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,13,1657013.6
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,14,1657717.89
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,15,1647762.48
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,16,1656620.32
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,17,1649278.04
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,18,1657841.41
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,19,1654123.32
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,20,1655364.16
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,21,1656954.77
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,22,1650708.76
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,23,1653425.07
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,24,1656302.72
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,25,1652856.18
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,26,1658038.47
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,27,1657311.91
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,28,1650866.3
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,29,1658019.57
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,30,1656526.77
+B.u_i_hihi,held_out,Min-Min + Tabu Search,20,2000,31,1656965.03
+B.u_i_hilo,held_out,Min-Min,,,0,14848.33
+B.u_i_hilo,held_out,Min-Min,,,1,16509.78
+B.u_i_hilo,held_out,Min-Min,,,2,15056.82
+B.u_i_hilo,held_out,Min-Min,,,3,15852.85
+B.u_i_hilo,held_out,Min-Min,,,4,14356.83
+B.u_i_hilo,held_out,Min-Min,,,5,13592.89
+B.u_i_hilo,held_out,Min-Min,,,6,13520.0
+B.u_i_hilo,held_out,Min-Min,,,7,14780.34
+B.u_i_hilo,held_out,Min-Min,,,8,15014.66
+B.u_i_hilo,held_out,Min-Min,,,9,13765.02
+B.u_i_hilo,held_out,Min-Min,,,10,13165.74
+B.u_i_hilo,held_out,Min-Min,,,11,16260.72
+B.u_i_hilo,held_out,Min-Min,,,12,13457.0
+B.u_i_hilo,held_out,Min-Min,,,13,13783.09
+B.u_i_hilo,held_out,Min-Min,,,14,15311.24
+B.u_i_hilo,held_out,Min-Min,,,15,14939.74
+B.u_i_hilo,held_out,Min-Min,,,16,17007.65
+B.u_i_hilo,held_out,Min-Min,,,17,14932.69
+B.u_i_hilo,held_out,Min-Min,,,18,15679.94
+B.u_i_hilo,held_out,Min-Min,,,19,15998.73
+B.u_i_hilo,held_out,Min-Min,,,20,13716.94
+B.u_i_hilo,held_out,Min-Min,,,21,13966.67
+B.u_i_hilo,held_out,Min-Min,,,22,13046.31
+B.u_i_hilo,held_out,Min-Min,,,23,12253.5
+B.u_i_hilo,held_out,Min-Min,,,24,17083.14
+B.u_i_hilo,held_out,Min-Min,,,25,16497.51
+B.u_i_hilo,held_out,Min-Min,,,26,15437.33
+B.u_i_hilo,held_out,Min-Min,,,27,15091.56
+B.u_i_hilo,held_out,Min-Min,,,28,16034.86
+B.u_i_hilo,held_out,Min-Min,,,29,15180.09
+B.u_i_hilo,held_out,Min-Min,,,30,14511.12
+B.u_i_hilo,held_out,Min-Min,,,31,15121.01
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,0,15797.47
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,1,16008.48
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,2,15971.39
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,3,15917.75
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,4,15971.29
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,5,16008.48
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,6,15606.35
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,7,15196.3
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,8,15727.56
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,9,13765.02
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,10,13165.74
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,11,15930.28
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,12,13457.0
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,13,13783.09
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,14,15311.24
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,15,14939.74
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,16,15996.64
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,17,14932.69
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,18,15679.94
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,19,15998.73
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,20,13716.94
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,21,13966.67
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,22,13046.31
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,23,12253.5
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,24,15791.43
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,25,16006.66
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,26,15437.33
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,27,15091.56
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,28,15979.0
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,29,15180.09
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,30,14511.12
+B.u_i_hilo,held_out,Min-Min + Local Search,,2000,31,15121.01
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,0,15254.49
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,1,15257.41
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,2,15254.41
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,3,15245.3
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,4,15257.63
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,5,15225.44
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,6,15253.6
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,7,15241.2
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,8,15230.15
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,9,15252.56
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,10,15255.28
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,11,15248.97
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,12,15254.58
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,13,15239.32
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,14,15246.69
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,15,15254.75
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,16,15252.79
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,17,15251.02
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,18,15240.11
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,19,15257.09
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,20,15245.67
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,21,15193.52
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,22,15242.5
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,23,15179.13
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,24,15256.24
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,25,15237.45
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,26,15147.24
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,27,15224.82
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,28,15257.82
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,29,15253.65
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,30,15201.72
+B.u_i_hilo,held_out,Min-Min + Tabu Search,20,2000,31,15224.28
+B.u_i_lohi,tuning,Min-Min,,,0,44145.62
+B.u_i_lohi,tuning,Min-Min,,,1,51129.04
+B.u_i_lohi,tuning,Min-Min,,,2,37547.53
+B.u_i_lohi,tuning,Min-Min,,,3,46053.86
+B.u_i_lohi,tuning,Min-Min,,,4,44535.83
+B.u_i_lohi,tuning,Min-Min,,,5,47018.61
+B.u_i_lohi,tuning,Min-Min,,,6,55274.88
+B.u_i_lohi,tuning,Min-Min,,,7,44141.17
+B.u_i_lohi,tuning,Min-Min,,,8,48969.84
+B.u_i_lohi,tuning,Min-Min,,,9,49912.76
+B.u_i_lohi,tuning,Min-Min,,,10,44770.35
+B.u_i_lohi,tuning,Min-Min,,,11,39638.2
+B.u_i_lohi,tuning,Min-Min,,,12,56571.69
+B.u_i_lohi,tuning,Min-Min,,,13,42590.35
+B.u_i_lohi,tuning,Min-Min,,,14,55027.33
+B.u_i_lohi,tuning,Min-Min,,,15,51814.35
+B.u_i_lohi,tuning,Min-Min,,,16,49067.64
+B.u_i_lohi,tuning,Min-Min,,,17,44548.87
+B.u_i_lohi,tuning,Min-Min,,,18,54152.91
+B.u_i_lohi,tuning,Min-Min,,,19,55842.23
+B.u_i_lohi,tuning,Min-Min,,,20,45804.65
+B.u_i_lohi,tuning,Min-Min,,,21,50511.79
+B.u_i_lohi,tuning,Min-Min,,,22,56601.21
+B.u_i_lohi,tuning,Min-Min,,,23,45758.17
+B.u_i_lohi,tuning,Min-Min,,,24,52798.82
+B.u_i_lohi,tuning,Min-Min,,,25,51690.54
+B.u_i_lohi,tuning,Min-Min,,,26,50899.52
+B.u_i_lohi,tuning,Min-Min,,,27,43734.49
+B.u_i_lohi,tuning,Min-Min,,,28,53863.41
+B.u_i_lohi,tuning,Min-Min,,,29,43025.11
+B.u_i_lohi,tuning,Min-Min,,,30,55031.87
+B.u_i_lohi,tuning,Min-Min,,,31,42061.5
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,0,50548.28
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,1,50556.89
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,2,50494.04
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,3,50540.35
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,4,50548.28
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,5,50523.78
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,6,50501.92
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,7,50550.92
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,8,50420.5
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,9,50532.36
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,10,50395.27
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,11,50523.61
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,12,50537.34
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,13,50466.82
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,14,50133.14
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,15,50494.78
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,16,50505.16
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,17,50198.23
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,18,50487.8
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,19,50518.36
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,20,50333.27
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,21,50493.59
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,22,50494.37
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,23,50460.4
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,24,50437.28
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,25,50337.41
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,26,50470.18
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,27,50348.27
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,28,50160.08
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,29,50479.02
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,30,50068.19
+B.u_i_lohi,tuning,Min-Min + Local Search,,2000,31,50516.69
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,0,49785.58
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,1,49821.33
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,2,49729.38
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,3,49798.93
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,4,49823.5
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,5,49753.06
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,6,49744.39
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,7,49739.28
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,8,49769.7
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,9,49824.72
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,10,49779.93
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,11,49766.33
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,12,49752.91
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,13,49507.49
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,14,49764.99
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,15,49760.36
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,16,49706.63
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,17,49818.11
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,18,49769.91
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,19,49809.36
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,20,49766.48
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,21,49800.72
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,22,49771.83
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,23,49747.73
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,24,49732.45
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,25,49672.25
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,26,49806.34
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,27,49495.7
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,28,49780.9
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,29,49730.5
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,30,49629.7
+B.u_i_lohi,tuning,Min-Min + Tabu Search,20,2000,31,49724.71
+B.u_i_lolo,held_out,Min-Min,,,0,477.72
+B.u_i_lolo,held_out,Min-Min,,,1,560.38
+B.u_i_lolo,held_out,Min-Min,,,2,415.05
+B.u_i_lolo,held_out,Min-Min,,,3,584.96
+B.u_i_lolo,held_out,Min-Min,,,4,533.17
+B.u_i_lolo,held_out,Min-Min,,,5,461.86
+B.u_i_lolo,held_out,Min-Min,,,6,472.22
+B.u_i_lolo,held_out,Min-Min,,,7,345.6
+B.u_i_lolo,held_out,Min-Min,,,8,488.65
+B.u_i_lolo,held_out,Min-Min,,,9,509.49
+B.u_i_lolo,held_out,Min-Min,,,10,583.23
+B.u_i_lolo,held_out,Min-Min,,,11,489.21
+B.u_i_lolo,held_out,Min-Min,,,12,419.04
+B.u_i_lolo,held_out,Min-Min,,,13,490.01
+B.u_i_lolo,held_out,Min-Min,,,14,486.53
+B.u_i_lolo,held_out,Min-Min,,,15,538.11
+B.u_i_lolo,held_out,Min-Min,,,16,459.44
+B.u_i_lolo,held_out,Min-Min,,,17,535.26
+B.u_i_lolo,held_out,Min-Min,,,18,514.61
+B.u_i_lolo,held_out,Min-Min,,,19,433.98
+B.u_i_lolo,held_out,Min-Min,,,20,408.33
+B.u_i_lolo,held_out,Min-Min,,,21,378.26
+B.u_i_lolo,held_out,Min-Min,,,22,423.06
+B.u_i_lolo,held_out,Min-Min,,,23,475.05
+B.u_i_lolo,held_out,Min-Min,,,24,512.46
+B.u_i_lolo,held_out,Min-Min,,,25,500.19
+B.u_i_lolo,held_out,Min-Min,,,26,469.44
+B.u_i_lolo,held_out,Min-Min,,,27,484.13
+B.u_i_lolo,held_out,Min-Min,,,28,520.58
+B.u_i_lolo,held_out,Min-Min,,,29,484.24
+B.u_i_lolo,held_out,Min-Min,,,30,510.59
+B.u_i_lolo,held_out,Min-Min,,,31,556.46
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,0,533.41
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,1,528.57
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,2,531.51
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,3,529.66
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,4,533.62
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,5,532.19
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,6,530.87
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,7,530.58
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,8,492.53
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,9,509.49
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,10,533.62
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,11,489.21
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,12,419.04
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,13,490.01
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,14,486.53
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,15,531.53
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,16,459.44
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,17,533.53
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,18,514.61
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,19,433.98
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,20,408.33
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,21,378.26
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,22,423.06
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,23,475.05
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,24,512.46
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,25,500.19
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,26,469.44
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,27,484.13
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,28,520.58
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,29,484.24
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,30,510.59
+B.u_i_lolo,held_out,Min-Min + Local Search,,2000,31,519.98
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,0,501.28
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,1,501.38
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,2,499.52
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,3,501.33
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,4,501.38
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,5,501.29
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,6,501.31
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,7,501.26
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,8,501.4
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,9,500.6
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,10,501.09
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,11,501.22
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,12,500.95
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,13,501.35
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,14,501.25
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,15,500.1
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,16,499.67
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,17,500.28
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,18,501.28
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,19,500.78
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,20,500.98
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,21,499.56
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,22,501.29
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,23,501.27
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,24,500.86
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,25,501.34
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,26,500.67
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,27,501.4
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,28,501.13
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,29,500.07
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,30,500.96
+B.u_i_lolo,held_out,Min-Min + Tabu Search,20,2000,31,500.03
+B.u_s_hihi,held_out,Min-Min,,,0,3967265.87
+B.u_s_hihi,held_out,Min-Min,,,1,3845729.1
+B.u_s_hihi,held_out,Min-Min,,,2,3324640.7
+B.u_s_hihi,held_out,Min-Min,,,3,3486356.37
+B.u_s_hihi,held_out,Min-Min,,,4,3391170.39
+B.u_s_hihi,held_out,Min-Min,,,5,3156240.94
+B.u_s_hihi,held_out,Min-Min,,,6,3638460.14
+B.u_s_hihi,held_out,Min-Min,,,7,2992512.78
+B.u_s_hihi,held_out,Min-Min,,,8,3312541.27
+B.u_s_hihi,held_out,Min-Min,,,9,3491372.09
+B.u_s_hihi,held_out,Min-Min,,,10,3651078.28
+B.u_s_hihi,held_out,Min-Min,,,11,3101389.42
+B.u_s_hihi,held_out,Min-Min,,,12,2901818.5
+B.u_s_hihi,held_out,Min-Min,,,13,3518438.8
+B.u_s_hihi,held_out,Min-Min,,,14,3231932.8
+B.u_s_hihi,held_out,Min-Min,,,15,3117148.7
+B.u_s_hihi,held_out,Min-Min,,,16,3684778.59
+B.u_s_hihi,held_out,Min-Min,,,17,2481896.91
+B.u_s_hihi,held_out,Min-Min,,,18,2689971.09
+B.u_s_hihi,held_out,Min-Min,,,19,3064960.81
+B.u_s_hihi,held_out,Min-Min,,,20,3597934.01
+B.u_s_hihi,held_out,Min-Min,,,21,2140446.04
+B.u_s_hihi,held_out,Min-Min,,,22,2545963.31
+B.u_s_hihi,held_out,Min-Min,,,23,3134718.29
+B.u_s_hihi,held_out,Min-Min,,,24,2544158.18
+B.u_s_hihi,held_out,Min-Min,,,25,2045434.46
+B.u_s_hihi,held_out,Min-Min,,,26,1991539.5
+B.u_s_hihi,held_out,Min-Min,,,27,2987873.63
+B.u_s_hihi,held_out,Min-Min,,,28,1907098.91
+B.u_s_hihi,held_out,Min-Min,,,29,2730870.03
+B.u_s_hihi,held_out,Min-Min,,,30,2332989.06
+B.u_s_hihi,held_out,Min-Min,,,31,2808735.17
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,0,3471602.26
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,1,3471602.01
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,2,3471726.47
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,3,3471570.06
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,4,3467670.61
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,5,3471476.86
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,6,3471363.85
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,7,3466546.79
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,8,3471313.96
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,9,3471154.53
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,10,3467386.91
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,11,3467530.26
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,12,3471627.71
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,13,3471057.04
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,14,3470862.4
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,15,3463644.46
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,16,3467711.5
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,17,3468510.05
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,18,3465544.24
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,19,3467300.06
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,20,3466417.92
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,21,3470601.13
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,22,3436381.38
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,23,3423372.67
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,24,3429058.98
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,25,3463622.38
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,26,3453380.44
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,27,3469634.17
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,28,3422637.18
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,29,3461927.06
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,30,3442255.73
+B.u_s_hihi,held_out,Min-Min + Local Search,,2000,31,3437929.86
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,0,3468407.46
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,1,3468415.3
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,2,3468338.57
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,3,3467292.22
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,4,3468360.94
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,5,3466170.05
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,6,3466875.13
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,7,3467382.02
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,8,3465920.2
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,9,3467141.23
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,10,3467934.66
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,11,3461446.16
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,12,3468138.08
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,13,3464525.49
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,14,3462039.27
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,15,3463644.46
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,16,3467711.5
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,17,3464045.51
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,18,3465544.24
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,19,3467377.45
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,20,3466417.92
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,21,3458642.9
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,22,3466948.44
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,23,3457732.88
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,24,3467091.57
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,25,3463622.38
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,26,3460983.39
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,27,3455027.17
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,28,3422650.83
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,29,3445102.99
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,30,3438485.93
+B.u_s_hihi,held_out,Min-Min + Tabu Search,20,2000,31,3437929.86
+B.u_s_hilo,tuning,Min-Min,,,0,40267.99
+B.u_s_hilo,tuning,Min-Min,,,1,37155.44
+B.u_s_hilo,tuning,Min-Min,,,2,38902.46
+B.u_s_hilo,tuning,Min-Min,,,3,40691.59
+B.u_s_hilo,tuning,Min-Min,,,4,38229.29
+B.u_s_hilo,tuning,Min-Min,,,5,34127.58
+B.u_s_hilo,tuning,Min-Min,,,6,36669.28
+B.u_s_hilo,tuning,Min-Min,,,7,31852.87
+B.u_s_hilo,tuning,Min-Min,,,8,36475.22
+B.u_s_hilo,tuning,Min-Min,,,9,30574.75
+B.u_s_hilo,tuning,Min-Min,,,10,39193.92
+B.u_s_hilo,tuning,Min-Min,,,11,36282.66
+B.u_s_hilo,tuning,Min-Min,,,12,35458.83
+B.u_s_hilo,tuning,Min-Min,,,13,38948.84
+B.u_s_hilo,tuning,Min-Min,,,14,31956.89
+B.u_s_hilo,tuning,Min-Min,,,15,33728.94
+B.u_s_hilo,tuning,Min-Min,,,16,36596.2
+B.u_s_hilo,tuning,Min-Min,,,17,29351.3
+B.u_s_hilo,tuning,Min-Min,,,18,26846.33
+B.u_s_hilo,tuning,Min-Min,,,19,35790.64
+B.u_s_hilo,tuning,Min-Min,,,20,24201.07
+B.u_s_hilo,tuning,Min-Min,,,21,24279.76
+B.u_s_hilo,tuning,Min-Min,,,22,32183.54
+B.u_s_hilo,tuning,Min-Min,,,23,27417.66
+B.u_s_hilo,tuning,Min-Min,,,24,20161.16
+B.u_s_hilo,tuning,Min-Min,,,25,26859.73
+B.u_s_hilo,tuning,Min-Min,,,26,32415.11
+B.u_s_hilo,tuning,Min-Min,,,27,26194.61
+B.u_s_hilo,tuning,Min-Min,,,28,26914.66
+B.u_s_hilo,tuning,Min-Min,,,29,29809.61
+B.u_s_hilo,tuning,Min-Min,,,30,24473.17
+B.u_s_hilo,tuning,Min-Min,,,31,27722.34
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,0,38225.12
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,1,38179.84
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,2,38216.53
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,3,38219.12
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,4,38225.12
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,5,38210.32
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,6,38210.58
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,7,38210.93
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,8,38135.91
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,9,38219.73
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,10,38146.09
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,11,38020.32
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,12,35458.83
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,13,37071.14
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,14,31956.89
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,15,33728.94
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,16,36596.2
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,17,29351.3
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,18,26846.33
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,19,35790.64
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,20,24201.07
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,21,24279.76
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,22,32183.54
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,23,27417.66
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,24,20161.16
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,25,26859.73
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,26,32415.11
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,27,26194.61
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,28,26914.66
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,29,29809.61
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,30,24473.17
+B.u_s_hilo,tuning,Min-Min + Local Search,,2000,31,27722.34
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,0,36289.07
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,1,36288.38
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,2,36284.07
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,3,36290.0
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,4,36288.12
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,5,36252.18
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,6,36263.32
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,7,36270.58
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,8,36266.36
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,9,36258.32
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,10,36268.57
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,11,36217.81
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,12,36266.02
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,13,36276.17
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,14,36184.31
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,15,36089.32
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,16,36246.36
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,17,35974.53
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,18,36217.38
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,19,36282.85
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,20,36261.52
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,21,36265.4
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,22,36143.7
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,23,36048.09
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,24,36257.54
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,25,36051.51
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,26,36141.88
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,27,36214.81
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,28,36251.59
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,29,36091.85
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,30,36255.62
+B.u_s_hilo,tuning,Min-Min + Tabu Search,20,2000,31,36286.09
+B.u_s_lohi,held_out,Min-Min,,,0,125546.85
+B.u_s_lohi,held_out,Min-Min,,,1,122230.36
+B.u_s_lohi,held_out,Min-Min,,,2,130104.04
+B.u_s_lohi,held_out,Min-Min,,,3,118543.16
+B.u_s_lohi,held_out,Min-Min,,,4,135624.57
+B.u_s_lohi,held_out,Min-Min,,,5,125210.71
+B.u_s_lohi,held_out,Min-Min,,,6,105773.0
+B.u_s_lohi,held_out,Min-Min,,,7,110565.95
+B.u_s_lohi,held_out,Min-Min,,,8,102115.16
+B.u_s_lohi,held_out,Min-Min,,,9,126660.86
+B.u_s_lohi,held_out,Min-Min,,,10,108982.83
+B.u_s_lohi,held_out,Min-Min,,,11,98773.62
+B.u_s_lohi,held_out,Min-Min,,,12,131295.98
+B.u_s_lohi,held_out,Min-Min,,,13,103207.49
+B.u_s_lohi,held_out,Min-Min,,,14,89907.81
+B.u_s_lohi,held_out,Min-Min,,,15,85333.51
+B.u_s_lohi,held_out,Min-Min,,,16,93220.52
+B.u_s_lohi,held_out,Min-Min,,,17,96449.2
+B.u_s_lohi,held_out,Min-Min,,,18,100808.85
+B.u_s_lohi,held_out,Min-Min,,,19,81385.39
+B.u_s_lohi,held_out,Min-Min,,,20,122055.82
+B.u_s_lohi,held_out,Min-Min,,,21,98436.6
+B.u_s_lohi,held_out,Min-Min,,,22,101402.44
+B.u_s_lohi,held_out,Min-Min,,,23,87281.71
+B.u_s_lohi,held_out,Min-Min,,,24,67899.11
+B.u_s_lohi,held_out,Min-Min,,,25,90785.2
+B.u_s_lohi,held_out,Min-Min,,,26,84217.95
+B.u_s_lohi,held_out,Min-Min,,,27,64901.85
+B.u_s_lohi,held_out,Min-Min,,,28,80920.18
+B.u_s_lohi,held_out,Min-Min,,,29,96661.28
+B.u_s_lohi,held_out,Min-Min,,,30,82899.02
+B.u_s_lohi,held_out,Min-Min,,,31,76800.13
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,0,125023.12
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,1,125003.09
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,2,124863.94
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,3,125023.12
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,4,125013.55
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,5,124960.24
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,6,124803.41
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,7,124871.68
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,8,122206.78
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,9,123933.67
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,10,108982.83
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,11,98773.62
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,12,106492.12
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,13,103207.49
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,14,89907.81
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,15,85333.51
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,16,93220.52
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,17,96449.2
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,18,100808.85
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,19,81385.39
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,20,122055.82
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,21,98436.6
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,22,101402.44
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,23,87281.71
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,24,67899.11
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,25,90785.2
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,26,84217.95
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,27,64901.85
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,28,80920.18
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,29,96661.28
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,30,82899.02
+B.u_s_lohi,held_out,Min-Min + Local Search,,2000,31,76800.13
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,0,117437.15
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,1,117637.91
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,2,117537.55
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,3,117637.53
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,4,117598.25
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,5,117625.31
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,6,117385.33
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,7,116845.61
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,8,117376.81
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,9,117601.79
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,10,117374.83
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,11,117574.96
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,12,117586.6
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,13,117522.68
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,14,117479.37
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,15,117566.57
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,16,117315.68
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,17,117163.98
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,18,117635.15
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,19,116743.98
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,20,117194.89
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,21,117114.56
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,22,117417.04
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,23,117625.0
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,24,117593.48
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,25,117415.39
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,26,116687.24
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,27,116576.56
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,28,116204.5
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,29,113441.44
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,30,99307.63
+B.u_s_lohi,held_out,Min-Min + Tabu Search,20,2000,31,76800.13
+B.u_s_lolo,held_out,Min-Min,,,0,1270.03
+B.u_s_lolo,held_out,Min-Min,,,1,1247.65
+B.u_s_lolo,held_out,Min-Min,,,2,1242.65
+B.u_s_lolo,held_out,Min-Min,,,3,1172.05
+B.u_s_lolo,held_out,Min-Min,,,4,1314.35
+B.u_s_lolo,held_out,Min-Min,,,5,1143.54
+B.u_s_lolo,held_out,Min-Min,,,6,1333.21
+B.u_s_lolo,held_out,Min-Min,,,7,1232.35
+B.u_s_lolo,held_out,Min-Min,,,8,1120.54
+B.u_s_lolo,held_out,Min-Min,,,9,1210.84
+B.u_s_lolo,held_out,Min-Min,,,10,1079.81
+B.u_s_lolo,held_out,Min-Min,,,11,1171.95
+B.u_s_lolo,held_out,Min-Min,,,12,1155.47
+B.u_s_lolo,held_out,Min-Min,,,13,1271.33
+B.u_s_lolo,held_out,Min-Min,,,14,1042.07
+B.u_s_lolo,held_out,Min-Min,,,15,1187.85
+B.u_s_lolo,held_out,Min-Min,,,16,1299.97
+B.u_s_lolo,held_out,Min-Min,,,17,1101.47
+B.u_s_lolo,held_out,Min-Min,,,18,950.7
+B.u_s_lolo,held_out,Min-Min,,,19,1121.72
+B.u_s_lolo,held_out,Min-Min,,,20,1014.49
+B.u_s_lolo,held_out,Min-Min,,,21,740.44
+B.u_s_lolo,held_out,Min-Min,,,22,913.35
+B.u_s_lolo,held_out,Min-Min,,,23,1134.86
+B.u_s_lolo,held_out,Min-Min,,,24,1330.24
+B.u_s_lolo,held_out,Min-Min,,,25,840.24
+B.u_s_lolo,held_out,Min-Min,,,26,1245.08
+B.u_s_lolo,held_out,Min-Min,,,27,1169.72
+B.u_s_lolo,held_out,Min-Min,,,28,1042.5
+B.u_s_lolo,held_out,Min-Min,,,29,786.84
+B.u_s_lolo,held_out,Min-Min,,,30,762.11
+B.u_s_lolo,held_out,Min-Min,,,31,723.67
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,0,1271.46
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,1,1271.45
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,2,1271.46
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,3,1270.95
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,4,1270.46
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,5,1266.9
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,6,1262.21
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,7,1232.35
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,8,1120.54
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,9,1210.84
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,10,1079.81
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,11,1171.95
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,12,1155.47
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,13,1271.33
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,14,1042.07
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,15,1187.85
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,16,1252.15
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,17,1101.47
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,18,950.7
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,19,1121.72
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,20,1014.49
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,21,740.44
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,22,913.35
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,23,1134.86
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,24,1009.48
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,25,840.24
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,26,1245.08
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,27,1169.72
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,28,1042.5
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,29,786.84
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,30,762.11
+B.u_s_lolo,held_out,Min-Min + Local Search,,2000,31,723.67
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,0,1196.35
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,1,1196.34
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,2,1194.52
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,3,1194.74
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,4,1194.79
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,5,1195.93
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,6,1195.29
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,7,1193.74
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,8,1194.11
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,9,1196.35
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,10,1195.71
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,11,1195.78
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,12,1196.06
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,13,1193.88
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,14,1193.52
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,15,1192.88
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,16,1196.22
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,17,1195.42
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,18,1193.4
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,19,1195.16
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,20,1195.07
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,21,1195.32
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,22,1191.88
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,23,1195.15
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,24,1195.97
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,25,1195.67
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,26,1193.21
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,27,1195.19
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,28,1193.97
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,29,1193.24
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,30,1196.03
+B.u_s_lolo,held_out,Min-Min + Tabu Search,20,2000,31,1190.42

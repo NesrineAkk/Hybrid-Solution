@@ -7,6 +7,7 @@ import numpy as np
 
 from evaluation import Schedule, calculate_machine_loads, calculate_makespan
 from loader import validate_etc
+from search_measurement import improvement_threshold, make_search_control
 
 
 DEFAULT_MAX_ITERATIONS = 1000
@@ -47,7 +48,7 @@ def swap_makespans(
     return np.maximum(np.maximum(new_source, new_destination), unchanged_max)
 
 
-def critical_neighborhoods(etc, assignment, loads, critical):
+def critical_neighborhoods(etc, assignment, loads, critical, *, control=None):
     """Yield each destination, its task lists, and all Move and Swap scores."""
     source_tasks = np.flatnonzero(assignment == critical)
     if not source_tasks.size:
@@ -57,6 +58,8 @@ def critical_neighborhoods(etc, assignment, loads, critical):
     for destination in machines:
         if destination == critical:
             continue
+        if control is not None and control.deadline_reached():
+            break
         unchanged_max = loads[(machines != critical) & (machines != destination)].max(
             initial=0.0
         )
@@ -65,21 +68,18 @@ def critical_neighborhoods(etc, assignment, loads, critical):
         swaps = swap_makespans(
             etc, loads, critical, destination, source_tasks, destination_tasks, unchanged_max
         )
+        if control is not None:
+            control.record_batch(critical, destination, source_tasks, destination_tasks)
         yield destination, source_tasks, destination_tasks, moves, swaps
 
 
-def improvement_threshold(makespan, task_count):
-    """Return the cutoff for a strict improvement after floating-point roundoff."""
-    return makespan - np.finfo(float).eps * task_count * makespan
-
-
-def find_best_neighbor(etc, assignment, loads, critical):
+def find_best_neighbor(etc, assignment, loads, critical, *, control=None):
     """Return (destination, task, exchange task, makespan) for the best improvement."""
     best_makespan = improvement_threshold(float(loads[critical]), assignment.size)
     best = None
 
     for destination, source_tasks, destination_tasks, moves, swaps in critical_neighborhoods(
-        etc, assignment, loads, critical
+        etc, assignment, loads, critical, control=control
     ):
         move_index = moves.argmin()
         if moves[move_index] < best_makespan:
@@ -106,7 +106,10 @@ def apply_neighbor(etc, assignment, loads, critical, neighbor):
     assignment[task] = destination
 
 
-def critical_machine_local_search(etc, initial_assignment, max_iterations=DEFAULT_MAX_ITERATIONS):
+def critical_machine_local_search(
+    etc, initial_assignment, max_iterations=DEFAULT_MAX_ITERATIONS, *,
+    measurement=None, time_limit_seconds=None, evaluation_limit=None,
+):
     """Improve a copy of the initial schedule using strict best-improvement steps."""
     etc = validate_etc(etc)
     if not isinstance(max_iterations, (int, np.integer)) or max_iterations < 0:
@@ -116,24 +119,54 @@ def critical_machine_local_search(etc, initial_assignment, max_iterations=DEFAUL
     assignment = np.array(initial_assignment, copy=True)
     loads = calculate_machine_loads(etc, assignment)
     history = [calculate_makespan(loads)]
+    control = make_search_control(
+        measurement, time_limit_seconds, evaluation_limit, perf_counter, start,
+        assignment, loads.size, history[0],
+    )
     accepted_moves = accepted_swaps = iterations = 0
     stop_reason = "iteration_limit"
 
-    for _ in range(max_iterations):
-        iterations += 1
+    for sweep in range(1, int(max_iterations) + 1):
         critical = int(loads.argmax())
-        best = find_best_neighbor(etc, assignment, loads, critical)
-        if best is None:
-            stop_reason = "no_improving_neighbor"
+        if control is not None:
+            limit = control.sweep_limit(assignment, loads.size, critical)
+            if limit is not None:
+                stop_reason = limit
+                break
+
+        iterations = sweep
+        best = find_best_neighbor(etc, assignment, loads, critical, control=control)
+        timed_out = control is not None and control.deadline_reached()
+        if timed_out or best is None:
+            stop_reason = "time_limit" if timed_out else "no_improving_neighbor"
+            if control is not None:
+                control.reject_sweep(sweep, stop_reason)
             break
 
-        _, _, exchange_task, makespan = best
+        destination, task, exchange_task, makespan = best
+        timed = control is not None and control.has_deadline
+        if timed:
+            old_source, old_destination = loads[critical], loads[destination]
         apply_neighbor(etc, assignment, loads, critical, best)
+        elapsed = control.elapsed() if timed else None
+        if timed and control.deadline_reached(elapsed):
+            assignment[task] = critical
+            if exchange_task is not None:
+                assignment[exchange_task] = destination
+            loads[critical], loads[destination] = old_source, old_destination
+            stop_reason = "time_limit"
+            control.reject_sweep(sweep, stop_reason)
+            break
         if exchange_task is None:
             accepted_moves += 1
         else:
             accepted_swaps += 1
         history.append(makespan)
+        if control is not None:
+            reason = "iteration_limit" if sweep == max_iterations else None
+            control.accept(sweep, critical, best, makespan, makespan, reason, elapsed)
 
+    if control is not None:
+        control.finish()
     schedule = Schedule(assignment, loads, history[-1], perf_counter() - start)
     return LocalSearchResult(schedule, accepted_moves, accepted_swaps, iterations, history, stop_reason)
