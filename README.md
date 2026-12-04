@@ -17,6 +17,7 @@ Hybrid_HCSP/
 ├── visualization.py
 ├── main.py
 ├── batch_experiment.py
+├── docs/
 ├── results_comparison/
 ├── results/
 ├── results_tabu/
@@ -75,6 +76,11 @@ python -B batch_experiment.py --instance A.u_c_hihi --instance B.u_i_lolo --max-
 ```
 
 The default `results_suite/` output includes `summary.csv` with metrics for each instance and method, `assignments.csv` and `machine_loads.csv` with the resulting schedules, `convergence.csv` with each search trajectory, and `rpd_comparison.png` with the RPD comparison across the suite.
+
+## Project reports
+
+- Compare all 24 instances by makespan, RPD, runtime, and search effort. [Benchmark comparison PDF](docs/HCSP_24_Instance_Report.pdf) · [LaTeX source](docs/HCSP_24_Instance_Report.tex)
+- Follow the implementation, worked examples, and complete source listings. [Code guide PDF](docs/HCSP_Code_Guide.pdf) · [LaTeX source](docs/HCSP_Code_Guide.tex)
 
 ## How the searches work
 

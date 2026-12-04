@@ -1,0 +1,1192 @@
+% Build from the project root with tectonic docs/HCSP_Code_Guide.tex.
+% The guide reads the repository's Python files and saved PNG figures.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem,listings,fancyhdr}
+\usepackage{hyperref}
+\usepackage{iftex}
+\newcommand{\guidecodefont}{\ttfamily}
+\ifPDFTeX\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Consolas}{%
+    \newfontfamily\guidelistingfamily{Consolas}%
+    \renewcommand{\guidecodefont}{\guidelistingfamily}%
+  }{%
+    \IfFontExistsTF{DejaVu Sans Mono}{%
+      \newfontfamily\guidelistingfamily{DejaVu Sans Mono}%
+      \renewcommand{\guidecodefont}{\guidelistingfamily}%
+    }{}%
+  }
+\fi
+
+\definecolor{ink}{HTML}{172E3D}
+\definecolor{teal}{HTML}{116A62}
+\definecolor{slate}{HTML}{49637A}
+\definecolor{paperblue}{HTML}{F1F6F8}
+\definecolor{lineblue}{HTML}{CBDCE3}
+\definecolor{codegreen}{HTML}{28674B}
+\definecolor{codebrown}{HTML}{8C491D}
+
+\hypersetup{
+  colorlinks=true, linkcolor=teal, urlcolor=teal, citecolor=teal,
+  pdftitle={Hybrid HCSP Code Guide},
+  pdfsubject={Min-Min, critical-machine local search and Tabu Search}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{slate}{Hybrid HCSP}}
+\rhead{\small\textcolor{slate}{Implementation guide}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\renewcommand{\arraystretch}{1.16}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\emergencystretch=2em
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\secfile}[1]{\textcolor{teal}{\code{#1}}}
+\newcommand{\note}[2]{%
+  \par\smallskip\noindent
+  \colorbox{paperblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\textcolor{teal}{#1}}\par\vspace{2pt}#2}}%
+  \par\smallskip
+}
+\newcommand{\role}[2]{\par\noindent\textbf{#1}\hfill{\small\textcolor{slate}{#2}}\par\nobreak}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\IfFileExists{../main.py}{\newcommand{\projectroot}{../}}{\newcommand{\projectroot}{}}
+
+\lstdefinestyle{plaincode}{%
+  basicstyle=\guidecodefont\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true, breakatwhitespace=false,
+  backgroundcolor=\color{paperblue}, frame=single, rulecolor=\color{lineblue},
+  framesep=5pt, aboveskip=9pt, belowskip=7pt,
+  literate={×}{{$\times$}}1 {→}{{$\to$}}2
+}
+\lstdefinestyle{source}{%
+  style=plaincode, language=Python, basicstyle=\guidecodefont\footnotesize,
+  keywordstyle=\color{teal}\bfseries, commentstyle=\color{codegreen},
+  stringstyle=\color{codebrown}, numbers=left,
+  numberstyle=\scriptsize\color{slate}, numbersep=8pt, xleftmargin=2.3em,
+  captionpos=t
+}
+\newcommand{\sourcefile}[1]{%
+  \lstinputlisting[style=source,caption={\code{#1}}]{\projectroot#1}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{2cm}
+  {\large\bfseries\color{teal} OPERATIONS RESEARCH PROJECT\par}
+  \vspace{0.8cm}
+  {\color{ink}\fontsize{34}{39}\selectfont\bfseries Hybrid HCSP\par}
+  \vspace{0.25cm}
+  {\Large\color{slate} An implementation guide for static scheduling\par}
+  \vspace{0.5cm}
+  {\color{teal}\rule{\linewidth}{1.2pt}\par}
+  \vspace{0.55cm}
+  {\large Min-Min, critical-machine local search, and Tabu Search\par}
+  \vspace{0.8cm}
+  This guide connects the unrelated-machines scheduling model
+  \(R\|\!C_{\max}\) to the actual Python program. It follows an ETC matrix
+  from the input file through construction, neighborhood evaluation,
+  search, validation, and reporting. Small worked examples show how the
+  same calculations appear in code and in tests.
+
+  \vspace{0.55cm}
+  \begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}Y@{}}
+  \toprule
+  \textbf{Default experiment} & \code{B.u_c_lolo}, with 1,024 tasks and 32 machines\\
+  \textbf{Suite experiment} & 24 HCSP instances of the same dimensions\\
+  \textbf{Reading path} & Model, file-by-file walkthrough, test cases, recorded results, complete Python listings\\
+  \bottomrule
+  \end{tabularx}
+  \vfill
+  {\small\color{slate}
+  The examples and reported runs come from the current project files.
+  Source line numbers refer to the Python listing snapshot in the appendix.}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+
+\section{Running the project and finding the right file}\label{sec:running}
+
+From the project directory, install the dependencies, run the hand-calculated
+tests, and then run the default comparison.
+
+\begin{lstlisting}[style=plaincode]
+python -m pip install -r requirements.txt
+python -B -m unittest -v
+python -B main.py
+\end{lstlisting}
+
+The default experiment builds Min-Min once. Local Search and Tabu Search each
+receive that same starting assignment and make their own working copy. They run
+one after the other in one process, with a separate time measurement for each
+phase. The combined report is written to \code{results_comparison/}.
+
+\begin{center}
+\begin{tabular}{@{}c@{}}
+\fbox{\strut \code{loader.py} reads the ETC matrix} \\
+\(\downarrow\)\\
+\fbox{\strut \code{min_min.py} builds the starting assignment once}\\
+\(\swarrow\hspace{10em}\searrow\)\\
+\fbox{\strut Local Search from Min-Min}\quad
+\fbox{\strut Tabu Search from Min-Min}\\
+\(\searrow\hspace{10em}\swarrow\)\\
+\fbox{\strut Compare the baseline and both search outcomes}
+\end{tabular}
+\end{center}
+
+The following map covers the Python source and the repository files a reader
+uses to run the experiments. The appendix includes every Python file in full.
+
+\begin{longtable}{@{}p{0.30\linewidth}p{0.66\linewidth}@{}}
+\toprule
+\textbf{File or location} & \textbf{Responsibility}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{File or location} & \textbf{Responsibility}\\
+\midrule
+\endhead
+\secfile{main.py} & Command-line entry point for one benchmark and one or both searches.\\
+\secfile{batch_experiment.py} & Full-suite or subset experiments, result validation, and the combined CSV schema.\\
+\secfile{hybrid.py} & Calls construction and search functions in the required order.\\
+\secfile{loader.py} & Parses and validates an ETC matrix.\\
+\secfile{evaluation.py} & Schedule data model and shared numerical helpers.\\
+\secfile{min_min.py} & Constructs an assignment from empty machine loads.\\
+\secfile{local_search.py} & Shared Move and Swap operations and strictly improving search.\\
+\secfile{tabu_search.py} & Tabu memory, aspiration, and best-so-far schedule tracking.\\
+\secfile{visualization.py} & Writes CSV files and draws the experiment figures.\\
+\secfile{test_scheduling.py} & Hand-calculated checks for the baseline, shared start, and neighborhood operations.\\
+\secfile{test_tabu_search.py} & Checks worsening steps, aspiration, tenure, stopping, and load accuracy.\\
+\secfile{scheduling.py} & Compatibility imports for the original scheduling module.\\
+\secfile{run_experiment.py} & Compatibility entry point for the earlier single-search command.\\
+\secfile{requirements.txt} & Minimum versions of NumPy and Matplotlib.\\
+\secfile{README.md} & Setup, commands, benchmark provenance, formulas, and function index.\\
+\secfile{.gitattributes} & Marks the benchmark paths as \code{-text} so Git preserves upstream bytes during checkout.\\
+\secfile{data/} & Original ETC files, published reference assignments, source revision, and upstream license.\\
+\secfile{results*/} & Generated CSV and PNG outputs. See Section~\ref{sec:outputs} for the four layouts.\\
+\bottomrule
+\end{longtable}
+
+The \code{.git/} directory stores version-control metadata. Python may create
+\code{__pycache__/} for compiled bytecode on a regular run. Both are tooling
+directories outside the scheduling data flow. The \code{-B} option prevents
+Python from writing new bytecode files during the commands in this guide.
+
+\section{The model and its representation}\label{sec:model}
+
+There are \(n\) independent, non-preemptive tasks and \(m\) machines. Every
+task is available at time zero and goes to exactly one machine. Each machine
+executes its assigned tasks one at a time. The ETC entry \(p_{ij}\) gives the
+estimated execution time of task \(i\) on machine \(j\). The machines are
+\emph{unrelated} in the scheduling sense because those times can vary by
+both indices.
+
+The OR formulation uses binary decision variables \(x_{ij}\) and a
+makespan variable \(C_{\max}\).
+\begin{align*}
+  \min\quad &C_{\max}\\
+  \text{subject to}\quad
+    &\sum_{j=0}^{m-1}x_{ij}=1 &&(i=0,\ldots,n-1),\\
+    &\sum_{i=0}^{n-1}p_{ij}x_{ij}\le C_{\max} &&(j=0,\ldots,m-1),\\
+    &x_{ij}\in\{0,1\}. &&
+\end{align*}
+The implementation represents the same decision compactly as
+\(a_i=\code{assignment[i]}\), the selected zero-based machine index for task
+\(i\). For a fixed assignment,
+\[
+  L_j = \sum_{\{i:a_i=j\}} p_{ij},
+  \qquad C_{\max}(a)=\max_j L_j.
+\]
+Every valid assignment can be realized by running each machine's tasks
+consecutively from time zero. Any task order on one machine gives the same
+total load under these assumptions, so the code can evaluate the objective
+without start times or a sequence variable.
+
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}p{0.18\linewidth}Y@{}}
+\toprule
+\textbf{Code value} & \textbf{Shape} & \textbf{Meaning}\\
+\midrule
+\code{etc} & \((n,m)\) & Task rows, machine columns, execution times in ETC units.\\
+\code{assignment} & \((n,)\) & Each element is an integer machine index in \(0,\ldots,m-1\).\\
+\code{loads} & \((m,)\) & Accumulated ETC units per machine, including zero for an empty machine.\\
+\code{ect} & \((r,m)\) & Expected completion times for \(r\) candidate tasks at the current loads.\\
+\code{makespan} & scalar & Maximum of the machine loads.\\
+\code{runtime_seconds} & scalar & Wall-clock time spent in a Python algorithm phase.\\
+\bottomrule
+\end{tabularx}
+
+Expected completion time (ECT) is a construction score. If task \(i\) were
+placed after the work currently on machine \(j\), it would finish at
+\(\operatorname{ECT}_{ij}=L_j+p_{ij}\). ETC supplies the input duration.
+ECT changes after a placement. The solver's wall-clock time measures how long
+the experiment code takes, while makespan measures how long the modeled
+assignment takes.
+
+\subsection{Benchmark files and their provenance}\label{sec:data}
+
+\code{data/B.u_c_lolo} is the default ETC file. The project bundles a copy
+of that file in \code{data/1024x32/} with the other 23 cases and all 24
+published CPR assignments.\cite{hcsp,gogos} Both copies of the default file
+have the same SHA-256 digest.
+
+\begin{lstlisting}[style=plaincode]
+3eaf21fe2eefcfb1c15759241c1c23207896c587e53d68983ed39473016488df
+\end{lstlisting}
+
+The first line of the default instance is \code{1024 32 0}. The following
+32,768 lines each supply one ETC value. Values are stored in task-major
+order. The first 32 values are task 0 on machines 0 through 31. The next
+32 are task 1, and so on. For example, task 0 starts with 20.49 and 44.44
+for machines 0 and 1, and task 1 starts with 10.52 on machine 0.
+
+The suite combines two generation parameter sets (\code{A} for Ali,
+\code{B} for Braun), a uniform distribution (\code{u}), three consistency
+types (\code{c} consistent, \code{i} inconsistent, \code{s} semiconsistent),
+and four high/low combinations for task and machine heterogeneity.\cite{instances}
+\code{B.u_c_lolo} is consistent with low task and low machine heterogeneity.
+In the bundled files, header field three is 0 for \code{c}, 2 for \code{i},
+and 1 for \code{s}. The loader reads that field as an integer without needing
+it for the optimization.
+
+Each \code{.sol} file contains one zero-based machine index per task. The
+file name records a published rounded makespan with a decimal comma.
+For example, \code{A.u_i_lolo_CPR_49,4.sol} corresponds to a recomputed
+makespan of 49.43. The suite evaluates the reference assignment using the
+same ETC matrix and rounds that result to two decimals for reporting.
+For the default case, the recomputed value is 2085.00.
+\code{data/1024x32/SOURCE.txt} gives the pinned revision
+\code{6bcdd85199b65fbeb591a4a795214ec026c4acc4}.
+\code{data/LICENSE} records the upstream Apache 2.0 license.
+
+\subsection{Reading an ETC file}\label{sec:loader}
+
+\secfile{loader.py} owns the conversion from the benchmark's text
+format to an array ready for the numerical routines.
+
+\role{\code{validate_etc(etc)}}{Lines 8--15}
+\code{np.asarray(etc, dtype=float)} converts compatible input to a NumPy
+floating-point matrix. The guard checks that it is two-dimensional and
+that both dimensions are nonzero. \code{np.isfinite} rejects NaN and
+infinite values. The comparison against zero rejects negative service
+times while permitting zero-length tasks. The function returns the
+matrix or raises \code{ValueError} when these checks fail.
+
+\role{\code{load_hcsp_instance(path)}}{Lines 18--31}
+The context manager opens the file in ASCII. It splits the first line and
+unpacks exactly three integers into task count, machine count, and an unused
+field. Invalid headers give a descriptive \code{ValueError}. Positive sizes
+are required. \code{np.loadtxt(..., ndmin=2)} preserves a two-dimensional
+column shape even in a one-entry example. The shape must match
+\((n\,m,1)\), which checks the number of entries and the column layout.
+The final reshape to \((n,m)\) keeps values in their original sequence.
+The loader then calls \code{validate_etc}. File-not-found and other
+file-system errors propagate to the caller.
+
+\subsection{Schedule evaluation}\label{sec:evaluation}
+
+\secfile{evaluation.py} defines the shared schedule and the operations
+used to measure it.
+
+\role{\code{Schedule}}{Lines 9--15}
+This dataclass travels between algorithms and exporters. It carries
+\code{assignment}, \code{loads}, \code{makespan}, and \code{runtime_seconds}
+together. Its runtime is the phase that produced it. A schedule returned by
+Tabu Search therefore carries the time spent searching even when its
+assignment was found earlier in the search.
+
+\role{\code{calculate_machine_loads(etc, assignment)}}{Lines 18--29}
+The function checks that the assignment has length \(n\), has integer
+dtype, and has no index outside \(0,\ldots,m-1\). Indexing with
+\code{etc[np.arange(task_count), assignment]} selects exactly one ETC
+entry from each task row. Weighted \code{np.bincount} adds the selected
+durations by machine index. \code{minlength=machine_count} keeps empty
+machines in the load vector, which is important for feasibility checks
+and for moves to idle machines. This aggregation is also the independent
+recalculation used by the report runner.
+
+\role{\code{calculate_ect(etc, loads)} and \code{calculate_makespan(loads)}}{Lines 32--39}
+\code{np.add(etc, loads)} broadcasts the machine vector across every
+task row. The caller supplies compatible shapes. \code{calculate_makespan}
+uses \code{np.max(loads)} and returns a Python float. For example, loads
+\([8,7]\) give a makespan of 8 ETC units.
+
+\clearpage
+\section{Min-Min builds the starting assignment}\label{sec:minmin}
+
+\secfile{min_min.py} implements the constructive Min-Min rule used in
+heterogeneous scheduling.\cite{braun} There are two minimizations at each
+placement. First, find the earliest machine for each remaining task.
+Second, choose the task whose earliest completion time is smallest.
+
+\role{\code{min_min(etc)}}{Lines 11--33}
+\begin{enumerate}
+  \item Validate the ETC matrix. Start the timer and allocate zero loads,
+  a task-index array \code{remaining} in ascending order, and an
+  uninitialized integer \code{assignment} that the loop fills.
+  \item Build ECT for \code{etc[remaining]} with
+  \code{calculate_ect}. \code{ect.argmin(axis=1)} returns one machine
+  per row. Advanced indexing with these machines retrieves each row's
+  minimum completion time.
+  \item \code{best_completion_times.argmin()} chooses a row of the
+  remaining-task matrix. Look up the original task as
+  \code{remaining[row]}. This index conversion matters after the first
+  removal because a row position and a task ID can differ.
+  \item Store the chosen machine in the assignment and increase that
+  machine's load by its ETC. Use \code{np.delete} to remove the chosen
+  row position from \code{remaining}, then repeat.
+  \item Recompute loads from the complete assignment, take their maximum,
+  and return a timed \code{Schedule}. The recomputation also checks that
+  the assignment contains valid machine indices.
+\end{enumerate}
+
+\lstinputlisting[style=source,firstline=21,lastline=29,firstnumber=21,
+caption={The Min-Min placement loop in \code{min_min.py}}]{\projectroot min_min.py}
+
+For exactly equal floating-point ECT values, NumPy's first-minimum rule
+selects the smaller machine index for each task. If multiple tasks have
+that same earliest finish, the first remaining row wins. Because
+\code{np.delete} preserves order, this is the smaller task index.
+
+\subsection{Four tasks, two machines}
+
+Consider the hand-calculated matrix used in \code{test_scheduling.py}.
+\[
+P=
+\begin{pmatrix}
+2&5\\
+3&4\\
+7&3\\
+6&7
+\end{pmatrix}.
+\]
+
+\begin{tabularx}{\linewidth}{@{}rp{0.21\linewidth}p{0.21\linewidth}rY@{}}
+\toprule
+\textbf{Step} & \textbf{Loads before} & \textbf{Chosen placement} &
+\textbf{ECT} & \textbf{Loads after}\\
+\midrule
+1 & \([0,0]\) & task 0 to machine 0 & 2 & \([2,0]\)\\
+2 & \([2,0]\) & task 2 to machine 1 & 3 & \([2,3]\)\\
+3 & \([2,3]\) & task 1 to machine 0 & 5 & \([5,3]\)\\
+4 & \([5,3]\) & task 3 to machine 1 & 10 & \([5,10]\)\\
+\bottomrule
+\end{tabularx}
+
+After step 2, task 1 has ECT \([5,7]\) and task 3 has \([8,10]\). Both
+would finish earliest on machine 0 at that point. The outer minimum
+chooses task 1 because 5 is smaller than 8. The final assignment is
+\([0,0,1,1]\), with loads \([2+3,3+7]=[5,10]\) and makespan 10.
+
+\note{Cost of construction}{When \(r\) tasks remain, Min-Min builds and
+scans \(r\,m\) ECT values. The sum over \(r=n,n-1,\ldots,1\) yields
+\(O(n^2m)\) time. Peak working space is \(O(nm)\) for the selected rows
+and ECT array. Removing a task also creates a shorter index array.}
+
+\section{Critical-machine local search}\label{sec:local}
+
+\secfile{local_search.py} defines the shared neighborhood, applies edits
+to a schedule, and implements the improving-only search. It picks the
+first machine with maximum load as the critical machine \(c\). A sweep
+examines Moves and Swaps involving tasks on \(c\) and every other
+machine \(d\).
+
+\subsection{A candidate changes two loads}
+
+Write \(U_{cd}=\max_{j\notin\{c,d\}}L_j\), using 0 when there are no
+untouched machines. This term matters because a load left unchanged
+can still be the largest after an edit.
+
+\role{\code{move_makespans}}{Lines 27--31}
+For a Move of task \(i\) from \(c\) to \(d\), remove \(p_{ic}\) from
+the source and add \(p_{id}\) to the destination.
+\[
+ L'_c=L_c-p_{ic},\qquad L'_d=L_d+p_{id},\qquad
+ C'_{\max}=\max(L'_c,L'_d,U_{cd}).
+\]
+\code{source_tasks} is a vector of task IDs, so NumPy computes one
+score per source task for a fixed destination. A destination with no
+assigned tasks is a valid Move target.
+
+\role{\code{swap_makespans}}{Lines 34--47}
+For a Swap of \(i\) on \(c\) with \(k\) on \(d\), apply both transfers.
+\[
+ L'_c=L_c-p_{ic}+p_{kc},\qquad
+ L'_d=L_d-p_{kd}+p_{id},\qquad
+ C'_{\max}=\max(L'_c,L'_d,U_{cd}).
+\]
+The score array has one row per source task and one column per
+destination task. Appending \code{[:, None]} to the source vector turns
+it into a column. NumPy broadcasts that column with the one-dimensional
+destination vector to obtain every pair. The search skips the empty
+Swap array when there are no destination tasks.
+
+\role{\code{critical_neighborhoods}}{Lines 50--68}
+\code{np.flatnonzero(assignment == critical)} gives the source task
+indices in ascending order. For each other machine, the generator
+computes \(U_{cd}\), gathers the task indices at the destination, and
+yields the destination, both task lists, and their Move and Swap
+scores. Only one destination's score arrays need to be examined at a
+time. An empty critical task list ends the generator immediately.
+
+\subsection{Selecting and applying a candidate}
+
+\role{\code{LocalSearchResult}}{Lines 16--24}
+This dataclass pairs a schedule with measurements from a search.
+Its counters describe the whole run and its history includes the
+initial makespan. \code{TabuSearchResult} extends the same fields
+with the best-so-far trajectory and tenure.
+
+\role{\code{improvement_threshold(makespan, task_count)}}{Lines 71--73}
+The threshold is \(C-\epsilon n C\), where \(\epsilon\) is the
+machine epsilon for \code{float}. A candidate must score strictly
+below that threshold to count as an improvement. The margin helps
+keep subtraction and addition of decimal ETC entries from turning
+roundoff-sized differences into accepted improvements.
+
+\role{\code{find_best_neighbor}}{Lines 76--94}
+The first upper bound is the improvement threshold for the current
+makespan. For each destination it checks the minimum Move score, then
+the minimum Swap score if the Swap array is nonempty.
+\code{np.unravel_index} maps the flattened Swap minimum to the source
+row and destination column. Each new best tightens the bound. The
+returned tuple contains the destination machine, the source task,
+the exchange task or \code{None}, and the new score. A sweep without
+an improving candidate returns \code{None}.
+
+Equal computed scores keep the already selected candidate. Destinations
+are considered in increasing machine order. For a fixed destination,
+Moves are considered before Swaps, and equal entries in an array follow
+the task-index order, with Swap rows considered in row-major order.
+This tie policy concerns the actual floating-point scores.
+
+\role{\code{apply_neighbor}}{Lines 97--106}
+The function edits the supplied assignment and load arrays in place.
+For a Move, it subtracts the original source execution time and adds
+the new destination execution time. For a Swap, it also handles the
+exchange task and its two different ETC values. Updating one or two
+machine indices leaves every task assigned exactly once. Only the
+selected edit changes the schedule. The trial scores considered
+earlier leave these arrays untouched.
+
+\role{\code{critical_machine_local_search}}{Lines 109--139}
+After validating the matrix and sweep limit, the function starts timing,
+copies the caller's assignment, calculates its loads, and records the
+starting makespan in \code{history}. On every sweep it selects
+\code{loads.argmax()}, searches for the best improvement, and applies
+it if one exists. A terminal unsuccessful sweep sets
+\code{no_improving_neighbor}. Exhausting the sweep budget leaves
+\code{iteration_limit}. The returned \code{LocalSearchResult}
+contains the final \code{Schedule}, accepted Move and Swap counts,
+attempted sweeps, history, and stop reason. A zero sweep limit preserves
+the starting assignment and records just the initial makespan.
+
+\subsection{A Swap that Min-Min leaves available}
+
+Continue the four-task example from Section~\ref{sec:minmin}.
+The critical machine is 1, with tasks 2 and 3 and load 10. Machine 0
+holds tasks 0 and 1 and has load 5. Applying the Move formula gives
+makespans 12 and 11 for source tasks 2 and 3. Applying the Swap
+formula gives the following matrix.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \textbf{Exchange with task 0} & \textbf{Exchange with task 1}\\
+\midrule
+\textbf{Source task 2} & 12 & 11\\
+\textbf{Source task 3} & 9 & \textbf{8}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The best edit exchanges tasks 3 and 1. The machine loads become
+\([5-3+6,\ 10-7+4]=[8,7]\), and the assignment is \([0,1,1,0]\).
+The next sweep finds no improvement, so the result records
+one accepted Swap, zero accepted Moves, two attempted sweeps,
+and history \([10,8]\).
+
+For a Move-only example, use ETC rows \((2,3),(4,5),(6,4)\)
+and the starting assignment \([0,0,0]\). Moving tasks 0, 1, or 2
+to machine 1 gives load pairs \([10,3]\), \([8,5]\), and
+\([6,4]\). The respective scores are 10, 8, and 6. The winning
+Move transfers task 2, illustrating how an empty machine first
+receives work.
+
+\note{Scope of a stop}{The stopping message concerns the current
+critical-machine Move and Swap neighborhood. Multi-task changes and
+other paths through assignment space can lead to better schedules.}
+
+\section{Tabu Search uses memory and keeps the best schedule}\label{sec:tabu}
+
+\secfile{tabu_search.py} reuses the same neighborhood scores and edit
+operation. Its selection policy permits equal or worsening steps when
+they are best among the admissible candidates. Short-term memory
+temporarily restricts return assignments, while aspiration can admit
+an otherwise tabu edit that improves the incumbent. These are
+standard Tabu Search ideas.\cite{glover}
+
+\subsection{Read the current state and the incumbent separately}
+
+\role{\code{TabuSearchResult}}{Lines 23--27}
+This dataclass inherits the operation counters, sweeps, stop reason,
+and \code{history} fields from \code{LocalSearchResult}. The inherited
+\code{history} records the current makespan after each accepted edit.
+\code{best_history} records the incumbent's makespan at the same steps.
+\code{schedule} holds the incumbent assignment and loads, and
+\code{tabu_tenure} records the configured memory duration.
+
+\role{\code{find_best_admissible_neighbor}}{Lines 30--55}
+The function computes the aspiration cutoff from the best makespan
+seen so far. The best admissible score starts at infinity, so an
+admissible candidate can win even when its score exceeds the current
+makespan. For a Move of \(i\) to \(d\), the code reads
+\code{tabu_until[i, d]} and compares it with the current sweep.
+A Swap is tabu if either task's new \((\text{task},\text{machine})\)
+pair is still restricted. NumPy broadcasts the two tabu vectors
+across the Swap matrix.
+
+The mask admits a candidate if its assignment is allowed or if its
+score falls below the aspiration cutoff. \code{np.where} replaces
+every forbidden score with infinity. This keeps the same numerical
+minimum-selection logic for both candidate types. If every candidate
+is forbidden and none qualifies for aspiration, the sweep returns
+\code{None}.
+
+\role{\code{tabu_search}}{Lines 58--114}
+The driver validates a nonnegative sweep limit and a positive tenure.
+It copies the input assignment, computes current loads, saves an
+independent copy as the initial incumbent, and initializes both histories
+with the same makespan. The \(n\times m\) integer memory table starts
+at zero, and applied sweeps are numbered from 1.
+
+After selecting a neighbor, the code applies the edit and recomputes
+the two affected loads from the current assignment. The local candidate
+scores still use incremental formulas. This post-acceptance re-sum
+keeps repeated edits from carrying numerical cancellation into the
+reported loads. The code then marks each departed machine for the
+corresponding task. If a task leaves a machine in sweep \(r\) and
+tenure is \(\tau\), returning is tabu through the last relevant sweep
+\(\min(r+\tau,\text{limit})\), unless aspiration applies. For tenure
+2, departure in sweep 1 blocks returns in sweeps 2 and 3, and the
+restriction expires for sweep 4.
+
+The driver appends the actual current makespan to \code{history}.
+When that makespan improves the incumbent by the same
+floating-point margin, it copies the current assignment and the loads
+and updates \code{best_history}. This independent copy survives later
+worsening edits. The search ends at the sweep cap or with
+\code{no_admissible_neighbor}. The default tenure is 7. The search
+can return the Min-Min starting schedule when that is the best one
+visited.
+
+\subsection{Two small Tabu traces}
+
+For ETC rows \((5,11,5),(12,12,3),(4,7,12)\), Min-Min gives assignment
+\([2,2,0]\) and loads \([4,0,8]\). The first accepted Move sends task 0
+from machine 2 to machine 0, giving \([9,0,3]\) and makespan 9.
+The next Move transfers task 2 from machine 0 to machine 1, giving
+\([5,7,3]\) and makespan 7.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \textbf{Start} & \textbf{Accepted step 1} & \textbf{Accepted step 2}\\
+\midrule
+Current makespan & 8 & 9 & 7\\
+Best makespan & 8 & 8 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A one-sweep budget returns the initial assignment with makespan 8.
+A two-sweep budget returns the improved assignment \([0,2,1]\).
+This distinction explains why the final summary uses the returned
+incumbent and the convergence CSV keeps both histories.
+
+In the aspiration test, ETC rows \((2,3,6),(6,10,4),(8,7,3)\) start
+at makespan 7. Tenure 2 blocks a candidate in sweep 2 that returns
+task 2 to its former machine and merely ties the incumbent. A
+different edit reaches makespan 8. In sweep 3 a Swap sends task 2
+back to the same restricted machine, while moving task 1 out.
+Its makespan is 6, so aspiration admits it. The current trace is
+\([7,7,8,6]\) and the incumbent trace is \([7,7,7,6]\).
+
+\subsection{Cost and termination of the two searches}
+
+If the critical machine has \(k\) tasks, the sweep scores
+\(k(m-1)\) Moves and \(k(n-k)\) Swaps. For each destination, the
+generator also scans the assignment to gather task indices and the
+load vector to identify the largest untouched load. Thus a sweep
+costs \(O(m(n+m)+k(m-1)+k(n-k))\) under this implementation. Vectorizing
+the candidates changes how work is performed while preserving that
+candidate count. The score arrays for one destination have size
+proportional to \(k\) plus \(k\) times that destination's task count.
+
+Tabu Search adds \(O(nm)\) entries for its expiry table, applies a mask
+to score arrays, and re-sums the two affected loads for accepted
+edits. Both searches record one history point at step 0 and one
+after each accepted edit. Attempted sweeps include a terminal
+unsuccessful sweep when it occurs. The cap limits sweeps independently
+for each method.
+
+\clearpage
+\section{How the experiment enters and leaves the solvers}\label{sec:orchestration}
+
+\subsection{Solver orchestration}
+
+\secfile{hybrid.py} connects Min-Min with the two search functions.
+
+\role{\code{run_hybrid(etc, max_iterations=...)}}{Lines 8--12}
+Build the Min-Min schedule, pass its assignment to critical-machine
+local search, and return \code{(initial, search)}. The caller decides
+what to print or save. The two phase runtimes stay in their respective
+\code{Schedule} objects.
+
+\role{\code{run_tabu_hybrid(etc, max_iterations=..., tabu_tenure=...)}}{Lines 15--21}
+Build Min-Min and run Tabu Search using the given sweep cap and tenure.
+The return has the same pair shape, with a \code{TabuSearchResult}
+for the second element.
+
+\role{\code{run_comparison(etc, max_iterations=..., tabu_tenure=...)}}{Lines 24--31}
+Build Min-Min once and pass \code{initial.assignment} to both algorithms.
+Each solver copies the array before editing, so the second search begins
+at Min-Min even when the first search improved it. The return is
+\code{(initial, local, tabu)}. This helper is used for the default
+experiment and for each case in a batch.
+
+\subsection{One-instance entry point}
+
+\secfile{main.py} handles the default case and the choice of search mode.
+
+\role{\code{main(default_search="all")}}{Lines 19--82}
+\code{argparse} turns command-line arguments into a configuration.
+The default ETC path is built relative to \code{main.py}, so that file
+can be found when the command is launched from another directory.
+The function validates the sweep cap and tenure and requires a
+\(1024\times32\) matrix.
+
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}p{0.25\linewidth}Y@{}}
+\toprule
+\textbf{Option} & \textbf{Default} & \textbf{Effect}\\
+\midrule
+\code{--search} & \code{all} & Choose \code{all}, \code{local}, or \code{tabu}.\\
+\code{--max-iterations} & 1000 & Maximum sweeps per search. Zero keeps the Min-Min starting schedule.\\
+\code{--tabu-tenure} & 7 & Positive number of following sweeps for a tabu return.\\
+\code{--instance} & \code{data/B.u_c_lolo} & Path to a copy of the default ETC file.\\
+\code{--output-dir} & By mode & Change where CSV and PNG outputs are written.\\
+\bottomrule
+\end{tabularx}
+
+In \code{all} mode, the entry point wraps the loaded matrix and its
+reference metadata in a case tuple, calls \code{run_cases}, then
+passes the returned schedules and histories to \code{plot_comparison}.
+The output is \code{results_comparison/} by default. The single-search
+branches use \code{run_hybrid} or \code{run_tabu_hybrid}, create the
+output directory, and call \code{export_results} and
+\code{plot_results}. Their default locations are \code{results/} and
+\code{results_tabu/}, respectively.
+
+\note{Which command to use for another HCSP instance}{The
+\code{main.py} interface assumes the \code{B.u_c_lolo} reference and
+plot label. Its \code{--instance} flag is for a relocated copy of
+that input. Use \code{batch_experiment.py --instance NAME} for a
+different catalog case and its matching reference assignment.}
+
+The module guard \code{if __name__ == "__main__"} runs \code{main()}
+on direct execution. Importing the function makes it available to
+another module without automatically starting the benchmark.
+
+\subsection{The full-suite runner}
+
+\secfile{batch_experiment.py} handles case selection, case-specific
+references, and batch-level exports.
+
+\role{\code{load_case(instance)}}{Lines 27--40}
+Read the ETC file from \code{data/1024x32/}, confirm its dimensions,
+and require one matching \code{_CPR_*.sol} file. Load its zero-based
+machine indices and pass them through the assignment load helper.
+Use the maximum load, rounded to two decimal places, as the reference.
+A positive reference is required for the RPD denominator. The
+function returns the ETC matrix, the reference makespan, and the
+source solution filename.
+
+\role{\code{run_cases(cases, output_dir, max_iterations, tabu_tenure)}}{Lines 43--120}
+Each incoming case carries its name, ETC matrix, reference makespan,
+and reference filename. This function performs both searches serially
+from Min-Min and keeps the result triple by instance name. For each
+returned assignment it recalculates the load vector. The recorded
+loads must agree within 0.005 ETC units in absolute terms, and the
+rounded recorded and recalculated makespans must match. It raises an
+error if a returned schedule is worse than the baseline at the ETC
+precision. These checks give the report an independent validation
+step after the incremental search.
+
+The function builds one summary row per method, one assignment row
+per task, one load row per machine, and one convergence row per
+accepted step plus step 0 for each search. It appends the appropriate
+phase timing, operation counts, stop reason, and tenure, then writes
+the four CSVs and the RPD chart. It returns the result dictionary,
+which lets the single-instance caller draw its extra charts from the
+same runs.
+
+\role{\code{run_suite(instances, output_dir, max_iterations, tabu_tenure)}}{Lines 123--126}
+Create a generator of loaded cases and pass it to \code{run_cases}.
+This keeps the suite's filename discovery and reference loading separate
+from the shared computation and exports.
+
+\role{\code{main()}}{Lines 129--148}
+Select all 24 catalog names by default. Repeat \code{--instance} to
+select a subset. Duplicate selections are collapsed, and explicitly
+selected names are sorted. The sweep and tenure options apply to each
+case. Outputs go to \code{results_suite/} unless another directory is
+supplied.
+
+\begin{lstlisting}[style=plaincode]
+python -B main.py --search local
+python -B main.py --search tabu --max-iterations 100
+python -B batch_experiment.py
+python -B batch_experiment.py --instance A.u_c_hihi --instance B.u_i_lolo --output-dir results_subset
+\end{lstlisting}
+
+\subsection{Compatibility files and support files}
+
+\secfile{scheduling.py} imports and explicitly re-exports the original
+scheduling interface through \code{__all__}. Older code can still import
+\code{Schedule}, \code{LocalSearchResult}, \code{min_min}, the ETC
+and load helpers, and the original local-search functions from one
+place. Their definitions live in the modular source files.
+
+\secfile{run_experiment.py} preserves earlier experiment imports and the
+old command. When executed as a script, it calls
+\code{main(default_search="local")}. The parser still accepts explicit
+\code{--search} choices. The module also re-exports the original
+loader, report helpers, project directory, and display constants.
+
+\secfile{requirements.txt} lists \code{numpy>=2.0} for array handling
+and \code{matplotlib>=3.8} for figures. The rest of the application
+uses the Python standard library for argument parsing, paths, CSV,
+timing, dataclasses, and tests. \secfile{README.md} is the concise
+runbook for this code. The longer explanations here use the same
+commands and directory names.
+
+\section{Exports, metrics, and how to read the plots}\label{sec:outputs}
+
+\subsection{CSV and plot writers}
+
+\secfile{visualization.py} converts in-memory results into tables and
+figures using the appropriate single-mode or combined layout.
+
+\role{\code{write_csv(path, header, rows)}}{Lines 21--26}
+Open a UTF-8 text file with \code{newline=""}, then use
+\code{csv.writer} for the header and the iterable of rows. The CSV
+writer quotes a field containing a comma, including a reference
+solution filename such as \code{B.u_c_lolo_CPR_2085,0.sol}.
+\code{None} becomes an empty field.
+
+\role{\code{export_results(output_dir, initial, search)}}{Lines 29--76}
+This is the single-search exporter. It compares the initial
+\code{Schedule} with the search's reported schedule and writes two
+summary rows. It computes RPD and the improvement, reports the search
+runtime and iteration count, and adds the tenure field for Tabu
+Search. It writes \code{hybrid_machine} and \code{hybrid_load} columns
+for the selected method. It also chooses the history format according
+to the type of search. The legacy names
+\code{local_search_runtime_seconds} and
+\code{local_search_iterations} are used in both single-search modes.
+
+\role{\code{plot_results(output_dir, initial, search)}}{Lines 79--127}
+Draw the two makespan bars with the fixed 2085 reference, a pair of
+load bars for each machine, and a convergence plot. The local plot
+has one improving trace. The Tabu plot draws current makespan
+and best-so-far makespan. These graphs use ETC units on their vertical
+axes.
+
+\role{\code{plot_comparison(output_dir, initial, local, tabu)}}{Lines 130--174}
+Draw three makespan bars, three load bars per machine, and a common
+convergence figure. Each search uses its own accepted-step index.
+The local line ends when that search ends. The Tabu plots distinguish
+the current and incumbent scores, and both begin at the Min-Min
+makespan. The horizontal axis counts accepted steps.
+
+\role{\code{plot_suite_rpd(path, instances, rpd_by_algorithm)}}{Lines 177--196}
+Draw horizontal groups of three RPD bars for each instance, with a
+vertical line for zero deviation. The chart height adapts to the
+instance count. This function serves both the 24-case suite and the
+single-case combined comparison. Matplotlib uses the \code{Agg}
+backend for file output. Plot functions save PNGs at 160 DPI and
+close the figure afterwards.
+
+\subsection{What the files contain}
+
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}Y@{}}
+\toprule
+\textbf{File} & \textbf{Unit of observation and fields}\\
+\midrule
+\code{summary.csv} & One row per method per instance. The combined
+schema includes dimensions, makespan, reference, RPD, improvement,
+total and search-only seconds, accepted Moves and Swaps, sweeps,
+stop reason, iteration cap, Tabu tenure, and reference filename.\\
+\code{assignments.csv} & One row per task. Compare the zero-based machine indices
+for two methods in single mode or three in combined and suite mode.\\
+\code{machine_loads.csv} & One row per machine, with the modeled load for
+each reported assignment. The maximum of a load column is its makespan.\\
+\code{convergence.csv} & One row per accepted step plus step 0. Combined
+and suite rows identify the method and store current and best
+makespans. The local current and best columns agree.\\
+\code{makespan.png} & Default-instance makespan bars and the reference line.\\
+\code{machine_loads.png} & Loads on each default-instance machine before
+and after the selected search or searches.\\
+\code{convergence.png} & Default-instance search trace or overlay for
+the selected methods.\\
+\code{rpd_comparison.png} & RPD comparison for the combined single case
+or the suite.\\
+\bottomrule
+\end{tabularx}
+
+\code{results_comparison/} contains all eight files above.
+\code{results_suite/} contains four CSVs and the RPD chart.
+\code{results/} and \code{results_tabu/} contain four CSVs and the
+three default-instance figures for their respective searches.
+Selected single-search CSVs have shorter headers and history
+formats because they use the earlier exporter.
+
+\subsection{Interpreting quality, time, and operation counts}
+
+For a reference makespan \(C_{\mathrm{ref}}\) and Min-Min baseline
+\(C_{\mathrm{MM}}\), the two percentages are
+\[
+  \mathrm{RPD} = 100\,\frac{C-C_{\mathrm{ref}}}{C_{\mathrm{ref}}},
+  \qquad
+  \mathrm{improvement} = 100\,\frac{C_{\mathrm{MM}}-C}{C_{\mathrm{MM}}}.
+\]
+Positive RPD is a gap above the published reference. Positive
+improvement is a reduction from the project's own starting point.
+For example, the Tabu schedule at 2267.69 gives
+\(100(2267.69-2085.00)/2085.00\approx 8.76\%\) RPD and
+\(100(2386.28-2267.69)/2386.28\approx 4.97\%\) improvement.
+The reference is the objective of a supplied schedule. A claim of
+global optimality would require a separate certificate or proof.
+
+Each hybrid's total runtime is Min-Min seconds plus that hybrid's
+own search seconds. Both totals in a combined run include the same
+single baseline measurement. Matrix loading, result export, and
+plotting are outside the algorithm timings. Run times can vary by
+machine and by run even with the same reported objective.
+
+A successful sweep adds one accepted Move or one accepted Swap
+and one history row. The stop reasons identify why the next step
+was absent or why the budget ended. In Tabu Search, the counts
+include all accepted exploration steps. The reported assignment
+is the best schedule found.
+
+\clearpage
+\section{Validation by hand and in the test suite}\label{sec:tests}
+
+Run \code{python -B -m unittest -v} to discover the 11 tests. They
+use small ETC matrices with expected outcomes derived in advance.
+\code{numpy.testing.assert_array_equal} compares the task
+assignments and load arrays element by element. The usual
+\code{unittest} assertions check scores, histories, operation
+counts, and stop reasons.
+
+\subsection{Construction and local-search tests}
+
+\secfile{test_scheduling.py} checks the baseline and both neighborhood
+operations, along with their use in the combined run.
+
+\begin{tabularx}{\linewidth}{@{}P{0.27\linewidth}Y@{}}
+\toprule
+\textbf{Test focus} & \textbf{What the test checks and why it matters}\\
+\midrule
+Shared Min-Min start, line 16 &
+\code{patch("hybrid.min_min", wraps=min_min)} keeps the real function
+and counts its calls. The test expects one construction and identical
+starting scores for both searches. It catches an orchestration error
+where Tabu starts from the local result.\\
+ECT and construction, line 26 &
+Checks the broadcast ECT matrix, expected Min-Min assignment
+\([0,0,1,1]\), loads \([5,10]\), and makespan 10.
+This checks that the machine index for each row is used correctly.\\
+Best Move, line 38 &
+Compares all three scores for moving tasks off a machine with
+load 12. With a one-sweep cap, task 2 moves, the makespan
+becomes 6, and the caller's assignment is preserved.\\
+Best Swap and local stop, line 55 &
+Checks the two Move scores and four Swap scores from the
+four-task example. It verifies the chosen Swap, recomputed
+loads, history \([10,8]\), and the final unsuccessful sweep.\\
+Tied critical loads, line 73 &
+Start with \([5,5,1]\). Moving task 0 to machine 2 gives
+\([0,5,2]\), so the untouched machine still sets the makespan
+to 5. Swapping tasks 0 and 1 gives \([4,4,1]\). The test
+checks that all untouched loads are considered.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Tabu memory and incumbent tests}
+
+\secfile{test_tabu_search.py} checks the policy that controls exploration
+and the schedule that the algorithm returns.
+
+\begin{tabularx}{\linewidth}{@{}P{0.27\linewidth}Y@{}}
+\toprule
+\textbf{Test focus} & \textbf{Expected behavior}\\
+\midrule
+Worsening escape, line 13 &
+Current trace \([8,9,7]\) and incumbent trace \([8,8,7]\).
+At a cap of one sweep the returned schedule still has
+makespan 8. At a cap of two it has makespan 7.\\
+Aspiration, line 31 &
+A tabu candidate that ties the incumbent stays blocked.
+A tabu Swap that improves the incumbent is admitted.
+The current and best traces are \([7,7,8,6]\) and \([7,7,7,6]\).\\
+No admissible neighbor, line 43 &
+The first Swap improves 8 to 6. The only relevant return
+assignment is tabu on the next sweep. The test expects
+one accepted Swap and two attempted sweeps.\\
+Tenure expiry, line 54 &
+Tenure 1 permits a return one sweep earlier than tenure 2.
+The traces are \([9,9,8,9]\) and \([9,9,8,11]\), with the same
+best-so-far makespans.\\
+Zero budget, line 62 &
+Both histories consist of step 0, with zero accepted
+operations and zero sweeps.\\
+Large load changes, line 69 &
+An ETC matrix containing \(10^{18}\)-scale durations exercises
+cancellation after large load updates. The reported incumbent
+loads and makespan agree with a fresh evaluation of its assignment.\\
+\bottomrule
+\end{tabularx}
+
+Together these tests distinguish three levels of correctness. The assignment
+must stay feasible, the score must describe the assignment, and the search
+must choose or reject candidates according to its policy. The suite exporter
+also recomputes the loads and makespan of each returned assignment at
+benchmark precision.
+
+\clearpage
+\section{What the recorded experiments show}\label{sec:results}
+
+\subsection{The default one-run comparison}
+
+The following values come from \code{results_comparison/summary.csv}.
+Both searches used a cap of 1,000 sweeps. Tabu tenure was 7.
+The published reference assignment gives a makespan of 2085.00.
+
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Makespan} & \textbf{RPD} & \textbf{Gain} &
+\textbf{Total s} & \textbf{Search s}\\
+\midrule
+Min-Min & 2386.28 & 14.45\% & 0.00\% & 0.106 & 0.000\\
+Min-Min + Local Search & 2305.86 & 10.59\% & 3.37\% & 0.369 & 0.264\\
+Min-Min + Tabu Search & 2267.69 & 8.76\% & 4.97\% & 6.507 & 6.401\\
+\bottomrule
+\end{tabularx}
+
+Local Search accepted 27 Moves and 18 Swaps. Its 46th sweep found no
+improving candidate, so its trace has 45 accepted steps after the
+initial point. Tabu Search accepted 634 Moves and 366 Swaps before
+reaching the 1,000-sweep cap. The best Tabu schedule appears at
+accepted step 1,000 in this recorded run.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\linewidth]{\projectroot results_comparison/makespan.png}\hfill
+  \includegraphics[width=0.48\linewidth]{\projectroot results_comparison/convergence.png}
+  \caption{Default experiment. The makespan bars show the three returned
+  schedules. The convergence chart separates the strictly improving local
+  trace from the current and best Tabu traces.}
+  \label{fig:default}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{\projectroot results_comparison/machine_loads.png}
+  \caption{Machine loads for all three returned assignments on the default
+  instance. The tallest bar of each color gives that method's makespan.}
+  \label{fig:loads}
+\end{figure}
+
+\subsection{The full 24-instance suite}
+
+\code{results_suite/summary.csv} contains 72 method rows. The table
+uses the same 24 instances for all methods. The mean RPD
+and mean improvement are unweighted means of the per-instance
+percentages. The runtime column is the median of the recorded total
+algorithm times.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Mean RPD} & \textbf{Mean improvement} & \textbf{Median s}\\
+\midrule
+Min-Min & 20.16\% & 0.00\% & 0.091\\
+Min-Min + Local Search & 10.21\% & 7.99\% & 0.888\\
+Min-Min + Tabu Search & 7.50\% & 10.21\% & 3.618\\
+\bottomrule
+\end{tabularx}
+
+Both hybrids improved the Min-Min makespan in all 24 cases. Tabu Search
+had a smaller makespan than Local Search on 18 instances and matched it
+on six. Local Search reached the cap in six cases and reported no
+improving neighbor in the other 18. All 24 Tabu runs reached the
+cap. The observed solution-quality advantage therefore came with a
+larger number of sweeps on many cases and a longer measured runtime.
+The comparison is specific to this suite, these operators, and these
+search budgets.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{\projectroot results_suite/rpd_comparison.png}
+  \caption{Percentage gap to the corresponding published schedule for
+  every instance. Each set of three bars uses the same case-specific
+  reference makespan.}
+  \label{fig:suite}
+\end{figure}
+
+\clearpage
+\subsection{Case-by-case makespans}
+
+All values below come from the saved suite summary. The \emph{Local} and
+\emph{Tabu} columns show the Min-Min hybrids' makespans. Makespans are in
+ETC units. The final column is the Tabu schedule's RPD.
+
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}lrrrrr@{}}
+\toprule
+\textbf{Instance} & \textbf{Reference} & \textbf{Min-Min} & \textbf{Local} &
+\textbf{Tabu} & \textbf{RPD (\%)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Instance} & \textbf{Reference} & \textbf{Min-Min} & \textbf{Local} &
+\textbf{Tabu} & \textbf{RPD (\%)}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\code{A.u_c_hihi} & 19,517,000.91 & 22,508,062.40 & 20,971,596.88 & 20,971,596.88 & 7.45\\
+\code{A.u_c_hilo} & 1,958,623.47 & 2,255,966.00 & 2,145,376.86 & 2,145,376.86 & 9.53\\
+\code{A.u_c_lohi} & 1,872.64 & 2,154.95 & 2,096.32 & 2,048.55 & 9.39\\
+\code{A.u_c_lolo} & 199.58 & 225.87 & 217.76 & 215.41 & 7.93\\
+\code{A.u_i_hihi} & 5,052,796.96 & 6,367,767.57 & 5,372,212.00 & 5,285,371.45 & 4.60\\
+\code{A.u_i_hilo} & 477,555.60 & 641,438.41 & 503,435.03 & 496,437.76 & 3.95\\
+\code{A.u_i_lohi} & 507.13 & 664.71 & 559.96 & 532.08 & 4.92\\
+\code{A.u_i_lolo} & 49.43 & 63.72 & 57.30 & 51.39 & 3.97\\
+\code{A.u_s_hihi} & 11,674,835.24 & 14,125,881.63 & 12,777,536.06 & 12,777,536.06 & 9.45\\
+\code{A.u_s_hilo} & 1,135,426.11 & 1,319,050.56 & 1,235,649.63 & 1,235,649.63 & 8.83\\
+\code{A.u_s_lohi} & 1,130.94 & 1,380.54 & 1,337.29 & 1,274.71 & 12.71\\
+\code{A.u_s_lolo} & 117.49 & 140.56 & 136.67 & 130.28 & 10.89\\
+\code{B.u_c_hihi} & 6,002,312.34 & 6,708,228.52 & 6,413,015.61 & 6,413,015.61 & 6.84\\
+\code{B.u_c_hilo} & 59,127.71 & 66,684.48 & 65,226.10 & 63,825.37 & 7.94\\
+\code{B.u_c_lohi} & 208,678.18 & 232,011.77 & 225,426.48 & 223,428.36 & 7.07\\
+\code{B.u_c_lolo} & 2,085.00 & 2,386.28 & 2,305.86 & 2,267.69 & 8.76\\
+\code{B.u_i_hihi} & 1,582,264.55 & 2,164,576.68 & 1,690,203.23 & 1,665,174.35 & 5.24\\
+\code{B.u_i_hilo} & 14,698.09 & 17,083.14 & 16,008.48 & 15,319.73 & 4.23\\
+\code{B.u_i_lohi} & 48,096.56 & 56,601.21 & 50,556.89 & 50,028.58 & 4.02\\
+\code{B.u_i_lolo} & 481.75 & 584.96 & 533.62 & 502.13 & 4.23\\
+\code{B.u_s_hihi} & 3,220,439.40 & 3,967,265.87 & 3,568,115.20 & 3,568,115.20 & 10.80\\
+\code{B.u_s_hilo} & 34,260.90 & 40,691.59 & 38,225.12 & 37,106.44 & 8.31\\
+\code{B.u_s_lohi} & 109,311.27 & 135,624.57 & 125,023.12 & 121,496.58 & 11.15\\
+\code{B.u_s_lolo} & 1,135.24 & 1,333.21 & 1,271.46 & 1,224.23 & 7.84\\
+\end{longtable}
+}
+
+\subsection{Reading a result back into the model}
+
+\begin{enumerate}
+  \item For a case and method, read its machine indices from
+  \code{assignments.csv}. Check that there is one index per task.
+  \item Look up the selected ETC values in the task rows. Sum values
+  that share a machine index, then compare your sums with
+  \code{machine_loads.csv}.
+  \item Take the maximum load and compare it with \code{summary.csv}.
+  For Tabu, compare it with the final \code{best_makespan} in the
+  trajectory. The final \code{current_makespan} describes the
+  last accepted state.
+  \item Use the reference named in the summary for the RPD, and the
+  Min-Min row for the percentage improvement. Read the sweep count
+  and stop reason alongside the quality and runtime.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{braun}
+T. D. Braun et al.
+\emph{A Comparison of Eleven Static Heuristics for Mapping a Class of
+Independent Tasks onto Heterogeneous Distributed Computing Systems}.
+Journal of Parallel and Distributed Computing, 61(6), 810--837, 2001.
+\href{https://doi.org/10.1006/jpdc.2000.1714}{Journal article}.
+
+\bibitem{glover}
+F. Glover.
+\emph{Tabu Search---Part I}.
+ORSA Journal on Computing, 1(3), 190--206, 1989.
+\href{https://doi.org/10.1287/ijoc.1.3.190}{Journal article}.
+
+\bibitem{gogos}
+C. Gogos et al.
+\emph{Scheduling independent tasks on heterogeneous processors using
+heuristics and Column Pricing}.
+Future Generation Computer Systems, 60, 48--66, 2016.
+\href{https://www.sciencedirect.com/science/article/abs/pii/S0167739X16000297}{Journal article}.
+
+\bibitem{hcsp}
+HCSP dataset and published solutions, \code{chgogos/hcsp}.
+\href{https://github.com/chgogos/hcsp/tree/6bcdd85199b65fbeb591a4a795214ec026c4acc4/1024x32}{Pinned \(1024\times32\) directory}.
+
+\bibitem{instances}
+Universidad de la República, Facultad de Ingeniería.
+\emph{HCSP instances}.
+\href{https://www.fing.edu.uy/inco/grupos/cecal/hpc/HCSP/HCSP_inst.htm}{Benchmark generation and file format}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete Python source listings}\label{sec:listings}
+
+The listings below include the entire project Python source, with
+the original line numbers. Line wrapping in the PDF is for reading
+purposes. The repository files remain the executable source.
+
+\subsection{Commands and orchestration}
+\sourcefile{main.py}
+\sourcefile{batch_experiment.py}
+\sourcefile{hybrid.py}
+
+\subsection{Input and evaluation}
+\sourcefile{loader.py}
+\sourcefile{evaluation.py}
+
+\subsection{Scheduling algorithms}
+\sourcefile{min_min.py}
+\sourcefile{local_search.py}
+\sourcefile{tabu_search.py}
+
+\subsection{Reporting and compatibility}
+\sourcefile{visualization.py}
+\sourcefile{scheduling.py}
+\sourcefile{run_experiment.py}
+
+\subsection{Tests}
+\sourcefile{test_scheduling.py}
+\sourcefile{test_tabu_search.py}
+
+\end{document}
