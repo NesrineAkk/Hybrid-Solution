@@ -1,3 +1,0 @@
-algorithm,makespan,runtime_seconds,local_search_runtime_seconds,reference_makespan,rpd_percent,improvement_percent,accepted_moves,accepted_swaps,local_search_iterations,stop_reason
-Min-Min,2386.28,0.11130400002002716,0,2085.0,14.449880095923271,0,0,0,0,
-Hybrid,2305.860000000001,0.35649449983611703,0.24519049981608987,2085.0,10.592805755395732,3.3700990663291464,27,18,46,no_improving_neighbor
