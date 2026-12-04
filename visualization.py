@@ -124,3 +124,25 @@ def plot_results(output_dir, initial, search):
     ax.grid(axis="y", alpha=0.3)
     figure.savefig(output_dir / "convergence.png", dpi=160)
     plt.close(figure)
+
+
+def plot_suite_rpd(path, instances, rpd_by_algorithm):
+    """Compare the percentage deviations from the case-specific references."""
+    figure, ax = plt.subplots(figsize=(10, max(3.5, len(instances) * 0.36 + 1.7)), layout="constrained")
+    positions = np.arange(len(instances))
+    colors = (MIN_MIN_COLOR, HYBRID_COLOR, "#ae5a23")
+    for index, (algorithm, deviations) in enumerate(rpd_by_algorithm.items()):
+        ax.barh(positions + 0.24 * (index - 1), deviations, height=0.22,
+                color=colors[index], label=algorithm)
+
+    ax.axvline(0, color="#555555", linewidth=0.8)
+    ax.set(
+        title="HCSP 1024×32 benchmark comparison", xlabel="Relative percentage deviation from reference (%)",
+        yticks=positions, yticklabels=instances,
+    )
+    ax.invert_yaxis()
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", alpha=0.25)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.04), ncol=3, frameon=False)
+    figure.savefig(path, dpi=160)
+    plt.close(figure)

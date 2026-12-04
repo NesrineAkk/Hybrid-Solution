@@ -7,6 +7,7 @@ This Python project solves the static scheduling problem `R||Cmax`. Each row of 
 ```text
 Hybrid_HCSP/
 ├── data/
+│   └── 1024x32/
 ├── loader.py
 ├── evaluation.py
 ├── min_min.py
@@ -15,8 +16,10 @@ Hybrid_HCSP/
 ├── hybrid.py
 ├── visualization.py
 ├── main.py
+├── batch_experiment.py
 ├── results/
 ├── results_tabu/
+├── results_suite/
 ├── test_scheduling.py
 ├── test_tabu_search.py
 ├── requirements.txt
@@ -53,6 +56,22 @@ The bundled [instance file](data/B.u_c_lolo) is a byte-for-byte copy from HCSP. 
 
 The instance SHA-256 is `3eaf21fe2eefcfb1c15759241c1c23207896c587e53d68983ed39473016488df`. The HCSP repository publishes an assignment with reference makespan **2085**. [Published reference assignment](https://github.com/chgogos/hcsp/blob/master/1024x32/B.u_c_lolo_CPR_2085%2C0.sol)
 
+## Run the full HCSP suite
+
+The `data/1024x32/` directory includes all 24 original ETC files and their published CPR assignments. Each instance has 1,024 tasks and 32 machines. The batch runner recomputes the reference makespan to the hundredth from the published assignment for each instance and uses it for RPD. The summary records the source solution filename. [Pinned HCSP source](https://github.com/chgogos/hcsp/tree/6bcdd85199b65fbeb591a4a795214ec026c4acc4/1024x32)
+
+```powershell
+python -B batch_experiment.py
+```
+
+The runner builds Min-Min once per instance and passes that assignment to both search methods. Runs are serial and algorithm runtimes exclude file I/O. The two searches each default to a maximum of 1,000 sweeps and Tabu Search defaults to a tenure of 7. The summary reports the actual sweep count for each run. Repeat `--instance` to select a subset, and use `--max-iterations`, `--tabu-tenure`, and `--output-dir` to configure the run.
+
+```powershell
+python -B batch_experiment.py --instance A.u_c_hihi --instance B.u_i_lolo --max-iterations 100 --tabu-tenure 5 --output-dir results_subset
+```
+
+The default `results_suite/` output includes `summary.csv` with metrics for each instance and method, `assignments.csv` and `machine_loads.csv` with the resulting schedules, `convergence.csv` with each search trajectory, and `rpd_comparison.png` with the RPD comparison across the suite.
+
 ## How the searches work
 
 Both modes use Min-Min to build the initial assignment and then run the selected search.
@@ -87,7 +106,11 @@ For a Move of task `i` from source `s` to destination `d`, the two new loads are
 | `visualization.py` | `write_csv` | Writes a header and data rows to a CSV file. |
 | `visualization.py` | `export_results` | Computes the reference deviations and the improvement, then exports the metrics and schedules. |
 | `visualization.py` | `plot_results` | Saves the makespan comparison, machine load comparison, and convergence chart. |
+| `visualization.py` | `plot_suite_rpd` | Plots RPD for each of the three methods across the selected benchmarks. |
 | `main.py` | `main` | Parses the command-line options, loads the benchmark, and runs the hybrid and output functions. |
+| `batch_experiment.py` | `load_case` | Loads one ETC matrix and computes the reference makespan from its published assignment. |
+| `batch_experiment.py` | `run_suite` | Runs both searches from the same Min-Min start for each selected instance and exports their results. |
+| `batch_experiment.py` | `main` | Parses the batch options and starts the suite run. |
 
 ## Hand validation
 
